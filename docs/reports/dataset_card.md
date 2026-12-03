@@ -1,0 +1,49 @@
+# Dataset card — Privacy Slate
+
+Ngày kiểm tra: 02/12/2026. Nguồn: [NVIDIA Nemotron-PII trên Hugging Face](https://huggingface.co/datasets/nvidia/Nemotron-PII). Chủ sở hữu: NVIDIA. License theo card: **CC BY 4.0**; giữ attribution khi phân phối bản dẫn xuất.
+
+Revision cố định: `b70ffaf5ff39e079776134c5bf4381f00a9fd1ed`. File gốc và README đã tải về `data/raw/nemotron-pii/`; URL, SHA-256 và dung lượng kiểm chứng trong `artifacts/dataset_manifest.json`.
+
+Theo card của chủ nguồn, đây là văn bản **tiếng Anh synthetic**, có persona và nhãn span cho nhiều loại PII/PHI. `locale` là quy ước định dạng `us/intl`, không phải nhãn ngôn ngữ. Mỗi split thực tế có 50.000 `us` và 50.000 `intl`.
+
+**Khác biệt đã đo:** README nguồn ghi 100.000 total (50k/50k), nhưng hai Parquet của revision đã pin thực sự có **100.000 train + 100.000 test = 200.000 bản ghi**. Không thay số đo bằng số mô tả. Ngoài ra cột `spans` thực tế là string chứa Python literal list, không phải native nested Arrow list như có thể suy ra từ bảng mô tả.
+
+| Cột | Dùng trong dự án |
+|---|---|
+| `uid` | Định danh, dedup và lưu split manifest |
+| `text` | Input nguyên gốc; không lower/strip trước khi dùng offsets |
+| `spans` | Target nguồn: start/end/text/label; kiểm tra substring đúng tuyệt đối |
+| `domain` | Metadata lĩnh vực, chưa dùng làm feature |
+| `locale` | Metadata định dạng; US và international |
+| `document_type`, `document_description`, `document_format` | Metadata nguồn, chưa dùng làm feature |
+| `text_tagged` | Chỉ giữ ở raw; không đưa vào input để tránh lộ nhãn |
+
+Target P0: `first_name/last_name → PERSON`, `email → EMAIL`, `phone_number → PHONE`. Ghép phần tên liền nhau nếu chỉ ngăn bởi whitespace. Không ghép các tên cách bởi dấu câu. Các loại như address, SSN, fax, password vẫn ngoài phạm vi, không được gọi là không nhạy cảm.
+
+| Kết quả audit toàn nguồn | Official train | Official test |
+|---|---:|---:|
+| Raw | 100.000 | 100.000 |
+| Loại vì substring span không khớp text | 9.128 | 9.973 |
+| Loại vì UID hoặc văn bản trùng | 41.723 | 40.774 |
+| Giữ sau kiểm tra và dedup | 49.149 | 49.253 |
+| Trong số giữ, không có entity thuộc P0 | 21.347 | 16.366 |
+
+Đếm duplicate áp dụng sau kiểm tra annotation, across/within split, train được ưu tiên trước. Hash dedup dùng casefold và gộp whitespace **chỉ để so trùng**, không chỉnh text huấn luyện. Đây không phải phát hiện near-duplicate theo ngữ nghĩa/template/persona; không thể khẳng định đã loại mọi kiểu leakage.
+
+Quarantine chỉ lưu uid/split/reason trong processed; không sửa offset hoặc đoán nhãn. Bản ghi có một annotation sai ở nhãn ngoài P0 cũng bị loại toàn bộ theo policy strict. Việc loại dữ liệu có thể thay đổi phân bố; nên trình bày rõ khi báo cáo kết quả.
+
+| Tập con sử dụng | Document | PERSON | EMAIL | PHONE |
+|---|---:|---:|---:|---:|
+| Train | 6.000 | 4.111 | 2.485 | 1.504 |
+| Validation | 1.000 | 622 | 421 | 253 |
+| Test | 1.000 | 986 | 467 | 271 |
+
+Seed 42, hash-ranked sampling. Trong prefix mẫu kiểm tra, strict alignment loại 18 document nguồn train và 4 nguồn test. Số này chỉ thuộc quá trình lấy mẫu, không phải toàn bộ nguồn. Train/validation lấy từ official train; test giữ nguồn official test. Có kiểm tra group ID không giao nhau. Dữ liệu không stratify; các tập có phân bố nhãn khác nhau như bảng.
+
+Chất lượng synthetic và nhãn nguồn không đại diện đầy đủ văn bản thực tế người dùng. Benchmark ba nhãn không đo khả năng loại bỏ toàn bộ thông tin cá nhân. UI không được tuyên bố văn bản đã an toàn tuyệt đối sau masking.
+
+Sau khi khóa checkpoint và đánh giá test, quan sát được một số annotation đáng nghi về ngữ nghĩa, như gold EMAIL cho chuỗi `email provided`. Kiểm tra substring/offset trước đó không phát hiện được loại vấn đề này. Không sửa hoặc loại các mẫu đó sau khi đã xem kết quả để tăng metric. Các số benchmark giữ nguyên gold đã khóa; ví dụ lỗi và giới hạn được trình bày trong `training_evaluation.md`.
+
+## Holdout bổ sung v2
+
+Ngày 03/12/2026: reserve thêm 1.000 document cho policy v2, loại UID/group của mọi train/validation/test v1. Tập test trong bảng cũ là test v1, không bị thay đổi. UID và checksum mới: `artifacts/evaluation_manifest.json`; protocol tại `docs/review_2026-12-03.md`.

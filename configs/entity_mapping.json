@@ -1,0 +1,9 @@
+{
+  "version": "pii-mapping-v1",
+  "labels": {"first_name": "PERSON", "last_name": "PERSON", "email": "EMAIL", "phone_number": "PHONE"},
+  "merge_adjacent_person_parts": true,
+  "merge_separator": "whitespace only; no intervening entity",
+  "offset_unit": "unicode_code_point",
+  "end_convention": "exclusive",
+  "other_labels": "outside P0; preserve in source, do not call them non-sensitive"
+}

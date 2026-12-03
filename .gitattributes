@@ -1,0 +1,15 @@
+* text=auto eol=lf
+# These files are byte-hashed as frozen model/evaluation provenance.
+# Preserve their exact bytes across Windows and Linux checkouts.
+artifacts/** -text
+configs/** -text
+reports/*.json -text
+backend/app/nlp/** -text
+*.png -text
+*.bin -text
+*.msgpack -text
+*.spacy -text
+artifacts/** linguist-generated=true
+reports/** linguist-generated=true
+frontend/package-lock.json linguist-generated=true
+docs/notices/** linguist-vendored=true

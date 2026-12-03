@@ -1,0 +1,10 @@
+{
+  "version": "privacy-slate-rules-v2",
+  "implementation": "backend/app/nlp/engine.py",
+  "selected_policy": "phone_context",
+  "selection_source": "reports/policy_selection.json; validation only",
+  "supported_types": ["EMAIL", "PHONE"],
+  "phone_policy": "8-15 digits; strict character set; exclude dates, SSN and IP; rule augmentation requires immediate phone cue",
+  "confidence": null,
+  "limitations": ["Not full RFC email validation", "Phone-like IDs may be false positives", "PERSON requires trained NER"]
+}

@@ -1,0 +1,26 @@
+{
+  "repository": "nvidia/Nemotron-PII",
+  "revision": "b70ffaf5ff39e079776134c5bf4381f00a9fd1ed",
+  "downloaded_at_utc": "2026-12-02T07:39:17.152759+00:00",
+  "license_from_dataset_card": "CC-BY-4.0",
+  "files": [
+    {
+      "path": "data\\train-00000-of-00001.parquet",
+      "bytes": 156334329,
+      "sha256": "9cb1a88c339ab84ddbc35ccdde4f6bb713300f5585881f9e02b8db1e0dfdbece",
+      "url": "https://huggingface.co/datasets/nvidia/Nemotron-PII/resolve/b70ffaf5ff39e079776134c5bf4381f00a9fd1ed/data/train-00000-of-00001.parquet?download=true"
+    },
+    {
+      "path": "data\\test-00000-of-00001.parquet",
+      "bytes": 150968398,
+      "sha256": "1a4b0512ecb5370f0992d29d0f9c07351e6de13f0d7ea33bb18cecb984780247",
+      "url": "https://huggingface.co/datasets/nvidia/Nemotron-PII/resolve/b70ffaf5ff39e079776134c5bf4381f00a9fd1ed/data/test-00000-of-00001.parquet?download=true"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4969,
+      "sha256": "18c6215fb72c66e5c9fc833130f589e407cae906760f8977409deba0f1f5af4e",
+      "url": "https://huggingface.co/datasets/nvidia/Nemotron-PII/resolve/b70ffaf5ff39e079776134c5bf4381f00a9fd1ed/README.md?download=true"
+    }
+  ]
+}

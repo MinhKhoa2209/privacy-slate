@@ -1,0 +1,11 @@
+{
+  "checked_at_utc": "2026-12-03T05:33:11.634960+00:00",
+  "status": "passed",
+  "model_version": "ner-6e39eb3b0f24",
+  "backend": "numpy",
+  "python": "D:\\Documents\\NLP\\privacy-slate\\.venv-cpu\\Scripts\\python.exe",
+  "rules_version": "privacy-slate-rules-v2",
+  "cupy_installed": false,
+  "external_network_denial_self_test": "passed",
+  "scope": "worker process; non-loopback DNS/connect rejected; Windows adapters unchanged"
+}

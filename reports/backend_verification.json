@@ -1,0 +1,21 @@
+{
+  "checked_at_utc": "2026-12-03T05:34:10.251047+00:00",
+  "status": "passed",
+  "server": "uvicorn actual HTTP on loopback",
+  "health_http_status": 200,
+  "project_ner_ready": true,
+  "regex_analyze_entities": 2,
+  "hybrid_verification": {
+    "analyze_http_status": 200,
+    "render_http_status": 200,
+    "engine_version": "ner-6e39eb3b0f24",
+    "detected_types_in_synthetic_example": [
+      "EMAIL",
+      "PERSON",
+      "PHONE"
+    ]
+  },
+  "unicode_and_crlf_render_verified": true,
+  "no_store_verified": true,
+  "evaluation_status": "evaluated"
+}

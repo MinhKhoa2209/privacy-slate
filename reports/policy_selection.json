@@ -1,0 +1,434 @@
+{
+  "selected_at_utc": "2026-12-03T05:11:21.326975+00:00",
+  "model_version": "ner-6e39eb3b0f24",
+  "source": "original validation split only",
+  "validation_sha256": "ce267c875e9a516525601a0a78286542a60aad07e02076488594b9313140d9f1",
+  "candidate_policies": [
+    "legacy",
+    "ner_only",
+    "email_guard",
+    "phone_context",
+    "phone_context_strict"
+  ],
+  "selection": "maximum exact micro F1, then precision",
+  "selected_policy": "phone_context",
+  "results": {
+    "legacy": {
+      "documents": 1000,
+      "matching": "one-to-one exact start/end/label",
+      "PERSON": {
+        "tp": 554,
+        "fp": 46,
+        "fn": 68,
+        "gold": 622,
+        "predicted": 600,
+        "precision": 0.9233333333333333,
+        "recall": 0.8906752411575563,
+        "f1": 0.9067103109656302
+      },
+      "EMAIL": {
+        "tp": 420,
+        "fp": 7,
+        "fn": 1,
+        "gold": 421,
+        "predicted": 427,
+        "precision": 0.9836065573770492,
+        "recall": 0.997624703087886,
+        "f1": 0.9905660377358491
+      },
+      "PHONE": {
+        "tp": 253,
+        "fp": 346,
+        "fn": 0,
+        "gold": 253,
+        "predicted": 599,
+        "precision": 0.42237061769616024,
+        "recall": 1.0,
+        "f1": 0.5938967136150235
+      },
+      "micro": {
+        "tp": 1227,
+        "fp": 399,
+        "fn": 69,
+        "gold": 1296,
+        "predicted": 1626,
+        "precision": 0.7546125461254612,
+        "recall": 0.9467592592592593,
+        "f1": 0.839835728952772
+      },
+      "masking": {
+        "gold_entities": 1296,
+        "gold_entities_not_fully_masked": 68,
+        "gold_characters_left_original": 660,
+        "documents_with_gold": 576,
+        "documents_with_remaining_gold": 46,
+        "predicted_spans_without_gold_overlap": 396,
+        "non_gold_characters_selected": 4812,
+        "gold_entities_not_fully_masked_rate": 0.05246913580246913,
+        "documents_with_remaining_gold_rate_all_documents": 0.046,
+        "documents_with_remaining_gold_rate_documents_with_gold": 0.0798611111111111,
+        "remaining_gold_by_label": {
+          "PERSON": 68,
+          "EMAIL": 0,
+          "PHONE": 0
+        },
+        "selection": "all resolved predicted spans; label-independent character coverage",
+        "scope": "annotated PERSON/EMAIL/PHONE only; not a privacy guarantee"
+      },
+      "errors": {
+        "PERSON": {
+          "missed_entity": 66,
+          "boundary_error": 2,
+          "wrong_label": 0,
+          "false_positive": 46
+        },
+        "EMAIL": {
+          "missed_entity": 0,
+          "boundary_error": 1,
+          "wrong_label": 0,
+          "false_positive": 7
+        },
+        "PHONE": {
+          "missed_entity": 0,
+          "boundary_error": 0,
+          "wrong_label": 0,
+          "false_positive": 346
+        }
+      }
+    },
+    "ner_only": {
+      "documents": 1000,
+      "matching": "one-to-one exact start/end/label",
+      "PERSON": {
+        "tp": 554,
+        "fp": 46,
+        "fn": 68,
+        "gold": 622,
+        "predicted": 600,
+        "precision": 0.9233333333333333,
+        "recall": 0.8906752411575563,
+        "f1": 0.9067103109656302
+      },
+      "EMAIL": {
+        "tp": 416,
+        "fp": 6,
+        "fn": 5,
+        "gold": 421,
+        "predicted": 422,
+        "precision": 0.985781990521327,
+        "recall": 0.9881235154394299,
+        "f1": 0.9869513641755635
+      },
+      "PHONE": {
+        "tp": 238,
+        "fp": 15,
+        "fn": 15,
+        "gold": 253,
+        "predicted": 253,
+        "precision": 0.9407114624505929,
+        "recall": 0.9407114624505929,
+        "f1": 0.9407114624505929
+      },
+      "micro": {
+        "tp": 1208,
+        "fp": 67,
+        "fn": 88,
+        "gold": 1296,
+        "predicted": 1275,
+        "precision": 0.9474509803921569,
+        "recall": 0.9320987654320988,
+        "f1": 0.9397121742512641
+      },
+      "masking": {
+        "gold_entities": 1296,
+        "gold_entities_not_fully_masked": 88,
+        "gold_characters_left_original": 996,
+        "documents_with_gold": 576,
+        "documents_with_remaining_gold": 65,
+        "predicted_spans_without_gold_overlap": 65,
+        "non_gold_characters_selected": 768,
+        "gold_entities_not_fully_masked_rate": 0.06790123456790123,
+        "documents_with_remaining_gold_rate_all_documents": 0.065,
+        "documents_with_remaining_gold_rate_documents_with_gold": 0.11284722222222222,
+        "remaining_gold_by_label": {
+          "PERSON": 68,
+          "EMAIL": 5,
+          "PHONE": 15
+        },
+        "selection": "all resolved predicted spans; label-independent character coverage",
+        "scope": "annotated PERSON/EMAIL/PHONE only; not a privacy guarantee"
+      },
+      "errors": {
+        "PERSON": {
+          "missed_entity": 66,
+          "boundary_error": 2,
+          "wrong_label": 0,
+          "false_positive": 46
+        },
+        "EMAIL": {
+          "missed_entity": 5,
+          "boundary_error": 0,
+          "wrong_label": 0,
+          "false_positive": 6
+        },
+        "PHONE": {
+          "missed_entity": 15,
+          "boundary_error": 0,
+          "wrong_label": 0,
+          "false_positive": 15
+        }
+      }
+    },
+    "email_guard": {
+      "documents": 1000,
+      "matching": "one-to-one exact start/end/label",
+      "PERSON": {
+        "tp": 554,
+        "fp": 46,
+        "fn": 68,
+        "gold": 622,
+        "predicted": 600,
+        "precision": 0.9233333333333333,
+        "recall": 0.8906752411575563,
+        "f1": 0.9067103109656302
+      },
+      "EMAIL": {
+        "tp": 420,
+        "fp": 1,
+        "fn": 1,
+        "gold": 421,
+        "predicted": 421,
+        "precision": 0.997624703087886,
+        "recall": 0.997624703087886,
+        "f1": 0.997624703087886
+      },
+      "PHONE": {
+        "tp": 238,
+        "fp": 15,
+        "fn": 15,
+        "gold": 253,
+        "predicted": 253,
+        "precision": 0.9407114624505929,
+        "recall": 0.9407114624505929,
+        "f1": 0.9407114624505929
+      },
+      "micro": {
+        "tp": 1212,
+        "fp": 62,
+        "fn": 84,
+        "gold": 1296,
+        "predicted": 1274,
+        "precision": 0.9513343799058085,
+        "recall": 0.9351851851851852,
+        "f1": 0.9431906614785992
+      },
+      "masking": {
+        "gold_entities": 1296,
+        "gold_entities_not_fully_masked": 83,
+        "gold_characters_left_original": 844,
+        "documents_with_gold": 576,
+        "documents_with_remaining_gold": 60,
+        "predicted_spans_without_gold_overlap": 59,
+        "non_gold_characters_selected": 649,
+        "gold_entities_not_fully_masked_rate": 0.06404320987654322,
+        "documents_with_remaining_gold_rate_all_documents": 0.06,
+        "documents_with_remaining_gold_rate_documents_with_gold": 0.10416666666666667,
+        "remaining_gold_by_label": {
+          "PERSON": 68,
+          "EMAIL": 0,
+          "PHONE": 15
+        },
+        "selection": "all resolved predicted spans; label-independent character coverage",
+        "scope": "annotated PERSON/EMAIL/PHONE only; not a privacy guarantee"
+      },
+      "errors": {
+        "PERSON": {
+          "missed_entity": 66,
+          "boundary_error": 2,
+          "wrong_label": 0,
+          "false_positive": 46
+        },
+        "EMAIL": {
+          "missed_entity": 0,
+          "boundary_error": 1,
+          "wrong_label": 0,
+          "false_positive": 1
+        },
+        "PHONE": {
+          "missed_entity": 15,
+          "boundary_error": 0,
+          "wrong_label": 0,
+          "false_positive": 15
+        }
+      }
+    },
+    "phone_context": {
+      "documents": 1000,
+      "matching": "one-to-one exact start/end/label",
+      "PERSON": {
+        "tp": 554,
+        "fp": 46,
+        "fn": 68,
+        "gold": 622,
+        "predicted": 600,
+        "precision": 0.9233333333333333,
+        "recall": 0.8906752411575563,
+        "f1": 0.9067103109656302
+      },
+      "EMAIL": {
+        "tp": 420,
+        "fp": 1,
+        "fn": 1,
+        "gold": 421,
+        "predicted": 421,
+        "precision": 0.997624703087886,
+        "recall": 0.997624703087886,
+        "f1": 0.997624703087886
+      },
+      "PHONE": {
+        "tp": 241,
+        "fp": 15,
+        "fn": 12,
+        "gold": 253,
+        "predicted": 256,
+        "precision": 0.94140625,
+        "recall": 0.9525691699604744,
+        "f1": 0.9469548133595285
+      },
+      "micro": {
+        "tp": 1215,
+        "fp": 62,
+        "fn": 81,
+        "gold": 1296,
+        "predicted": 1277,
+        "precision": 0.9514487079091621,
+        "recall": 0.9375,
+        "f1": 0.9444228527011271
+      },
+      "masking": {
+        "gold_entities": 1296,
+        "gold_entities_not_fully_masked": 80,
+        "gold_characters_left_original": 808,
+        "documents_with_gold": 576,
+        "documents_with_remaining_gold": 58,
+        "predicted_spans_without_gold_overlap": 59,
+        "non_gold_characters_selected": 649,
+        "gold_entities_not_fully_masked_rate": 0.06172839506172839,
+        "documents_with_remaining_gold_rate_all_documents": 0.058,
+        "documents_with_remaining_gold_rate_documents_with_gold": 0.10069444444444445,
+        "remaining_gold_by_label": {
+          "PERSON": 68,
+          "EMAIL": 0,
+          "PHONE": 12
+        },
+        "selection": "all resolved predicted spans; label-independent character coverage",
+        "scope": "annotated PERSON/EMAIL/PHONE only; not a privacy guarantee"
+      },
+      "errors": {
+        "PERSON": {
+          "missed_entity": 66,
+          "boundary_error": 2,
+          "wrong_label": 0,
+          "false_positive": 46
+        },
+        "EMAIL": {
+          "missed_entity": 0,
+          "boundary_error": 1,
+          "wrong_label": 0,
+          "false_positive": 1
+        },
+        "PHONE": {
+          "missed_entity": 12,
+          "boundary_error": 0,
+          "wrong_label": 0,
+          "false_positive": 15
+        }
+      }
+    },
+    "phone_context_strict": {
+      "documents": 1000,
+      "matching": "one-to-one exact start/end/label",
+      "PERSON": {
+        "tp": 554,
+        "fp": 46,
+        "fn": 68,
+        "gold": 622,
+        "predicted": 600,
+        "precision": 0.9233333333333333,
+        "recall": 0.8906752411575563,
+        "f1": 0.9067103109656302
+      },
+      "EMAIL": {
+        "tp": 420,
+        "fp": 1,
+        "fn": 1,
+        "gold": 421,
+        "predicted": 421,
+        "precision": 0.997624703087886,
+        "recall": 0.997624703087886,
+        "f1": 0.997624703087886
+      },
+      "PHONE": {
+        "tp": 241,
+        "fp": 15,
+        "fn": 12,
+        "gold": 253,
+        "predicted": 256,
+        "precision": 0.94140625,
+        "recall": 0.9525691699604744,
+        "f1": 0.9469548133595285
+      },
+      "micro": {
+        "tp": 1215,
+        "fp": 62,
+        "fn": 81,
+        "gold": 1296,
+        "predicted": 1277,
+        "precision": 0.9514487079091621,
+        "recall": 0.9375,
+        "f1": 0.9444228527011271
+      },
+      "masking": {
+        "gold_entities": 1296,
+        "gold_entities_not_fully_masked": 80,
+        "gold_characters_left_original": 808,
+        "documents_with_gold": 576,
+        "documents_with_remaining_gold": 58,
+        "predicted_spans_without_gold_overlap": 59,
+        "non_gold_characters_selected": 649,
+        "gold_entities_not_fully_masked_rate": 0.06172839506172839,
+        "documents_with_remaining_gold_rate_all_documents": 0.058,
+        "documents_with_remaining_gold_rate_documents_with_gold": 0.10069444444444445,
+        "remaining_gold_by_label": {
+          "PERSON": 68,
+          "EMAIL": 0,
+          "PHONE": 12
+        },
+        "selection": "all resolved predicted spans; label-independent character coverage",
+        "scope": "annotated PERSON/EMAIL/PHONE only; not a privacy guarantee"
+      },
+      "errors": {
+        "PERSON": {
+          "missed_entity": 66,
+          "boundary_error": 2,
+          "wrong_label": 0,
+          "false_positive": 46
+        },
+        "EMAIL": {
+          "missed_entity": 0,
+          "boundary_error": 1,
+          "wrong_label": 0,
+          "false_positive": 1
+        },
+        "PHONE": {
+          "missed_entity": 12,
+          "boundary_error": 0,
+          "wrong_label": 0,
+          "false_positive": 15
+        }
+      }
+    }
+  },
+  "test_used_for_selection": false,
+  "motivation": "Legacy test errors motivated hypotheses; independent fresh holdout required after validation selection."
+}

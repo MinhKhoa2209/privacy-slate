@@ -1,0 +1,590 @@
+[
+  {
+    "epoch": 1,
+    "train_loss": 40896.859375,
+    "validation": {
+      "documents": 1000,
+      "matching": "one-to-one exact start/end/label",
+      "PERSON": {
+        "tp": 526,
+        "fp": 103,
+        "fn": 96,
+        "gold": 622,
+        "predicted": 629,
+        "precision": 0.8362480127186009,
+        "recall": 0.8456591639871383,
+        "f1": 0.8409272581934453
+      },
+      "EMAIL": {
+        "tp": 411,
+        "fp": 0,
+        "fn": 10,
+        "gold": 421,
+        "predicted": 411,
+        "precision": 1.0,
+        "recall": 0.9762470308788599,
+        "f1": 0.9879807692307693
+      },
+      "PHONE": {
+        "tp": 242,
+        "fp": 62,
+        "fn": 11,
+        "gold": 253,
+        "predicted": 304,
+        "precision": 0.7960526315789473,
+        "recall": 0.9565217391304348,
+        "f1": 0.8689407540394973
+      },
+      "micro": {
+        "tp": 1179,
+        "fp": 165,
+        "fn": 117,
+        "gold": 1296,
+        "predicted": 1344,
+        "precision": 0.8772321428571429,
+        "recall": 0.9097222222222222,
+        "f1": 0.8931818181818182
+      }
+    },
+    "seconds": 86.51283839999815
+  },
+  {
+    "epoch": 2,
+    "train_loss": 2666.79150390625,
+    "validation": {
+      "documents": 1000,
+      "matching": "one-to-one exact start/end/label",
+      "PERSON": {
+        "tp": 514,
+        "fp": 22,
+        "fn": 108,
+        "gold": 622,
+        "predicted": 536,
+        "precision": 0.9589552238805971,
+        "recall": 0.8263665594855305,
+        "f1": 0.8877374784110535
+      },
+      "EMAIL": {
+        "tp": 410,
+        "fp": 1,
+        "fn": 11,
+        "gold": 421,
+        "predicted": 411,
+        "precision": 0.9975669099756691,
+        "recall": 0.9738717339667459,
+        "f1": 0.9855769230769231
+      },
+      "PHONE": {
+        "tp": 230,
+        "fp": 23,
+        "fn": 23,
+        "gold": 253,
+        "predicted": 253,
+        "precision": 0.9090909090909091,
+        "recall": 0.9090909090909091,
+        "f1": 0.9090909090909091
+      },
+      "micro": {
+        "tp": 1154,
+        "fp": 46,
+        "fn": 142,
+        "gold": 1296,
+        "predicted": 1200,
+        "precision": 0.9616666666666667,
+        "recall": 0.8904320987654321,
+        "f1": 0.9246794871794872
+      }
+    },
+    "seconds": 89.05597259999922
+  },
+  {
+    "epoch": 3,
+    "train_loss": 1863.25,
+    "validation": {
+      "documents": 1000,
+      "matching": "one-to-one exact start/end/label",
+      "PERSON": {
+        "tp": 522,
+        "fp": 28,
+        "fn": 100,
+        "gold": 622,
+        "predicted": 550,
+        "precision": 0.9490909090909091,
+        "recall": 0.8392282958199357,
+        "f1": 0.8907849829351536
+      },
+      "EMAIL": {
+        "tp": 411,
+        "fp": 0,
+        "fn": 10,
+        "gold": 421,
+        "predicted": 411,
+        "precision": 1.0,
+        "recall": 0.9762470308788599,
+        "f1": 0.9879807692307693
+      },
+      "PHONE": {
+        "tp": 236,
+        "fp": 26,
+        "fn": 17,
+        "gold": 253,
+        "predicted": 262,
+        "precision": 0.9007633587786259,
+        "recall": 0.932806324110672,
+        "f1": 0.916504854368932
+      },
+      "micro": {
+        "tp": 1169,
+        "fp": 54,
+        "fn": 127,
+        "gold": 1296,
+        "predicted": 1223,
+        "precision": 0.955846279640229,
+        "recall": 0.9020061728395061,
+        "f1": 0.9281460897181422
+      }
+    },
+    "seconds": 89.03743630000099
+  },
+  {
+    "epoch": 4,
+    "train_loss": 1321.0616455078125,
+    "validation": {
+      "documents": 1000,
+      "matching": "one-to-one exact start/end/label",
+      "PERSON": {
+        "tp": 558,
+        "fp": 101,
+        "fn": 64,
+        "gold": 622,
+        "predicted": 659,
+        "precision": 0.8467374810318664,
+        "recall": 0.8971061093247589,
+        "f1": 0.8711943793911007
+      },
+      "EMAIL": {
+        "tp": 418,
+        "fp": 3,
+        "fn": 3,
+        "gold": 421,
+        "predicted": 421,
+        "precision": 0.9928741092636579,
+        "recall": 0.9928741092636579,
+        "f1": 0.9928741092636579
+      },
+      "PHONE": {
+        "tp": 247,
+        "fp": 33,
+        "fn": 6,
+        "gold": 253,
+        "predicted": 280,
+        "precision": 0.8821428571428571,
+        "recall": 0.9762845849802372,
+        "f1": 0.926829268292683
+      },
+      "micro": {
+        "tp": 1223,
+        "fp": 137,
+        "fn": 73,
+        "gold": 1296,
+        "predicted": 1360,
+        "precision": 0.899264705882353,
+        "recall": 0.9436728395061729,
+        "f1": 0.920933734939759
+      }
+    },
+    "seconds": 87.13450919999741
+  },
+  {
+    "epoch": 5,
+    "train_loss": 1118.9842529296875,
+    "validation": {
+      "documents": 1000,
+      "matching": "one-to-one exact start/end/label",
+      "PERSON": {
+        "tp": 569,
+        "fp": 69,
+        "fn": 53,
+        "gold": 622,
+        "predicted": 638,
+        "precision": 0.8918495297805643,
+        "recall": 0.9147909967845659,
+        "f1": 0.9031746031746032
+      },
+      "EMAIL": {
+        "tp": 412,
+        "fp": 3,
+        "fn": 9,
+        "gold": 421,
+        "predicted": 415,
+        "precision": 0.9927710843373494,
+        "recall": 0.9786223277909739,
+        "f1": 0.9856459330143541
+      },
+      "PHONE": {
+        "tp": 233,
+        "fp": 15,
+        "fn": 20,
+        "gold": 253,
+        "predicted": 248,
+        "precision": 0.9395161290322581,
+        "recall": 0.9209486166007905,
+        "f1": 0.9301397205588823
+      },
+      "micro": {
+        "tp": 1214,
+        "fp": 87,
+        "fn": 82,
+        "gold": 1296,
+        "predicted": 1301,
+        "precision": 0.9331283627978478,
+        "recall": 0.9367283950617284,
+        "f1": 0.934924913361571
+      }
+    },
+    "seconds": 89.12439230000018
+  },
+  {
+    "epoch": 6,
+    "train_loss": 883.6629028320312,
+    "validation": {
+      "documents": 1000,
+      "matching": "one-to-one exact start/end/label",
+      "PERSON": {
+        "tp": 573,
+        "fp": 71,
+        "fn": 49,
+        "gold": 622,
+        "predicted": 644,
+        "precision": 0.889751552795031,
+        "recall": 0.9212218649517685,
+        "f1": 0.9052132701421801
+      },
+      "EMAIL": {
+        "tp": 413,
+        "fp": 3,
+        "fn": 8,
+        "gold": 421,
+        "predicted": 416,
+        "precision": 0.9927884615384616,
+        "recall": 0.9809976247030879,
+        "f1": 0.986857825567503
+      },
+      "PHONE": {
+        "tp": 248,
+        "fp": 30,
+        "fn": 5,
+        "gold": 253,
+        "predicted": 278,
+        "precision": 0.8920863309352518,
+        "recall": 0.9802371541501976,
+        "f1": 0.9340866290018832
+      },
+      "micro": {
+        "tp": 1234,
+        "fp": 104,
+        "fn": 62,
+        "gold": 1296,
+        "predicted": 1338,
+        "precision": 0.922272047832586,
+        "recall": 0.9521604938271605,
+        "f1": 0.9369779802581625
+      }
+    },
+    "seconds": 92.22374560000026
+  },
+  {
+    "epoch": 7,
+    "train_loss": 828.7543334960938,
+    "validation": {
+      "documents": 1000,
+      "matching": "one-to-one exact start/end/label",
+      "PERSON": {
+        "tp": 554,
+        "fp": 46,
+        "fn": 68,
+        "gold": 622,
+        "predicted": 600,
+        "precision": 0.9233333333333333,
+        "recall": 0.8906752411575563,
+        "f1": 0.9067103109656302
+      },
+      "EMAIL": {
+        "tp": 416,
+        "fp": 6,
+        "fn": 5,
+        "gold": 421,
+        "predicted": 422,
+        "precision": 0.985781990521327,
+        "recall": 0.9881235154394299,
+        "f1": 0.9869513641755635
+      },
+      "PHONE": {
+        "tp": 238,
+        "fp": 15,
+        "fn": 15,
+        "gold": 253,
+        "predicted": 253,
+        "precision": 0.9407114624505929,
+        "recall": 0.9407114624505929,
+        "f1": 0.9407114624505929
+      },
+      "micro": {
+        "tp": 1208,
+        "fp": 67,
+        "fn": 88,
+        "gold": 1296,
+        "predicted": 1275,
+        "precision": 0.9474509803921569,
+        "recall": 0.9320987654320988,
+        "f1": 0.9397121742512641
+      }
+    },
+    "seconds": 86.01081319999867
+  },
+  {
+    "epoch": 8,
+    "train_loss": 673.5220336914062,
+    "validation": {
+      "documents": 1000,
+      "matching": "one-to-one exact start/end/label",
+      "PERSON": {
+        "tp": 571,
+        "fp": 72,
+        "fn": 51,
+        "gold": 622,
+        "predicted": 643,
+        "precision": 0.8880248833592534,
+        "recall": 0.9180064308681672,
+        "f1": 0.9027667984189723
+      },
+      "EMAIL": {
+        "tp": 416,
+        "fp": 2,
+        "fn": 5,
+        "gold": 421,
+        "predicted": 418,
+        "precision": 0.9952153110047847,
+        "recall": 0.9881235154394299,
+        "f1": 0.9916567342073898
+      },
+      "PHONE": {
+        "tp": 236,
+        "fp": 13,
+        "fn": 17,
+        "gold": 253,
+        "predicted": 249,
+        "precision": 0.9477911646586346,
+        "recall": 0.932806324110672,
+        "f1": 0.9402390438247012
+      },
+      "micro": {
+        "tp": 1223,
+        "fp": 87,
+        "fn": 73,
+        "gold": 1296,
+        "predicted": 1310,
+        "precision": 0.933587786259542,
+        "recall": 0.9436728395061729,
+        "f1": 0.9386032233307752
+      }
+    },
+    "seconds": 83.18315129999974
+  },
+  {
+    "epoch": 9,
+    "train_loss": 504.1340637207031,
+    "validation": {
+      "documents": 1000,
+      "matching": "one-to-one exact start/end/label",
+      "PERSON": {
+        "tp": 526,
+        "fp": 28,
+        "fn": 96,
+        "gold": 622,
+        "predicted": 554,
+        "precision": 0.9494584837545126,
+        "recall": 0.8456591639871383,
+        "f1": 0.8945578231292517
+      },
+      "EMAIL": {
+        "tp": 413,
+        "fp": 0,
+        "fn": 8,
+        "gold": 421,
+        "predicted": 413,
+        "precision": 1.0,
+        "recall": 0.9809976247030879,
+        "f1": 0.9904076738609112
+      },
+      "PHONE": {
+        "tp": 229,
+        "fp": 12,
+        "fn": 24,
+        "gold": 253,
+        "predicted": 241,
+        "precision": 0.950207468879668,
+        "recall": 0.9051383399209486,
+        "f1": 0.9271255060728745
+      },
+      "micro": {
+        "tp": 1168,
+        "fp": 40,
+        "fn": 128,
+        "gold": 1296,
+        "predicted": 1208,
+        "precision": 0.9668874172185431,
+        "recall": 0.9012345679012346,
+        "f1": 0.9329073482428115
+      }
+    },
+    "seconds": 82.97491430000082
+  },
+  {
+    "epoch": 10,
+    "train_loss": 799.114013671875,
+    "validation": {
+      "documents": 1000,
+      "matching": "one-to-one exact start/end/label",
+      "PERSON": {
+        "tp": 515,
+        "fp": 18,
+        "fn": 107,
+        "gold": 622,
+        "predicted": 533,
+        "precision": 0.9662288930581614,
+        "recall": 0.8279742765273312,
+        "f1": 0.8917748917748918
+      },
+      "EMAIL": {
+        "tp": 412,
+        "fp": 0,
+        "fn": 9,
+        "gold": 421,
+        "predicted": 412,
+        "precision": 1.0,
+        "recall": 0.9786223277909739,
+        "f1": 0.9891956782713085
+      },
+      "PHONE": {
+        "tp": 236,
+        "fp": 17,
+        "fn": 17,
+        "gold": 253,
+        "predicted": 253,
+        "precision": 0.932806324110672,
+        "recall": 0.932806324110672,
+        "f1": 0.932806324110672
+      },
+      "micro": {
+        "tp": 1163,
+        "fp": 35,
+        "fn": 133,
+        "gold": 1296,
+        "predicted": 1198,
+        "precision": 0.9707846410684474,
+        "recall": 0.8973765432098766,
+        "f1": 0.9326383319967922
+      }
+    },
+    "seconds": 87.01530400000047
+  },
+  {
+    "epoch": 11,
+    "train_loss": 697.5005493164062,
+    "validation": {
+      "documents": 1000,
+      "matching": "one-to-one exact start/end/label",
+      "PERSON": {
+        "tp": 541,
+        "fp": 69,
+        "fn": 81,
+        "gold": 622,
+        "predicted": 610,
+        "precision": 0.8868852459016393,
+        "recall": 0.8697749196141479,
+        "f1": 0.8782467532467533
+      },
+      "EMAIL": {
+        "tp": 414,
+        "fp": 2,
+        "fn": 7,
+        "gold": 421,
+        "predicted": 416,
+        "precision": 0.9951923076923077,
+        "recall": 0.9833729216152018,
+        "f1": 0.989247311827957
+      },
+      "PHONE": {
+        "tp": 245,
+        "fp": 31,
+        "fn": 8,
+        "gold": 253,
+        "predicted": 276,
+        "precision": 0.8876811594202898,
+        "recall": 0.9683794466403162,
+        "f1": 0.9262759924385633
+      },
+      "micro": {
+        "tp": 1200,
+        "fp": 102,
+        "fn": 96,
+        "gold": 1296,
+        "predicted": 1302,
+        "precision": 0.9216589861751152,
+        "recall": 0.9259259259259259,
+        "f1": 0.9237875288683602
+      }
+    },
+    "seconds": 89.01232750000054
+  },
+  {
+    "epoch": 12,
+    "train_loss": 421.2771301269531,
+    "validation": {
+      "documents": 1000,
+      "matching": "one-to-one exact start/end/label",
+      "PERSON": {
+        "tp": 523,
+        "fp": 27,
+        "fn": 99,
+        "gold": 622,
+        "predicted": 550,
+        "precision": 0.9509090909090909,
+        "recall": 0.8408360128617364,
+        "f1": 0.8924914675767918
+      },
+      "EMAIL": {
+        "tp": 412,
+        "fp": 2,
+        "fn": 9,
+        "gold": 421,
+        "predicted": 414,
+        "precision": 0.9951690821256038,
+        "recall": 0.9786223277909739,
+        "f1": 0.9868263473053892
+      },
+      "PHONE": {
+        "tp": 242,
+        "fp": 17,
+        "fn": 11,
+        "gold": 253,
+        "predicted": 259,
+        "precision": 0.9343629343629344,
+        "recall": 0.9565217391304348,
+        "f1": 0.9453125
+      },
+      "micro": {
+        "tp": 1177,
+        "fp": 46,
+        "fn": 119,
+        "gold": 1296,
+        "predicted": 1223,
+        "precision": 0.9623875715453802,
+        "recall": 0.908179012345679,
+        "f1": 0.9344978165938864
+      }
+    },
+    "seconds": 79.422481900001
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "checked_at_utc": "2026-12-03T05:35:47.011016+00:00",
+  "scope": "accepted local MVP and handoff; P1 remains optional backlog",
+  "status": "passed",
+  "model_version": "ner-6e39eb3b0f24",
+  "checks": {
+    "frozen_model_integrity": true,
+    "engine_model_rules_link": true,
+    "split_provenance": true,
+    "engine_source_provenance": true,
+    "fresh_holdout_disjoint_and_frozen": true,
+    "backend_tests": true,
+    "frontend_unit_tests": true,
+    "browser_e2e": true,
+    "production_offline_e2e": true,
+    "cpu_gpu_parity": true,
+    "cpu_only_runtime_external_network_denied": true,
+    "latency_target_measured": true,
+    "frontend_build_current": true,
+    "handoff_documents_present": true,
+    "model_last_and_training_history_present": true
+  },
+  "test_counts": {
+    "backend": 48,
+    "frontend_unit": 7,
+    "browser_e2e": 9,
+    "production_offline_e2e": 1
+  },
+  "outstanding_mvp_items": []
+}

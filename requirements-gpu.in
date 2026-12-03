@@ -1,0 +1,4 @@
+# Windows x64, Python 3.12; validated by backend/scripts/check_gpu.py.
+# spaCy is installed without its older cuda12x extra; CuPy is pinned separately.
+-r requirements-runtime.in
+cupy-cuda12x[ctk]==14.2.0

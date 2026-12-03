@@ -1,0 +1,51 @@
+[
+  {
+    "epoch": 1,
+    "train_loss": 13030.40234375,
+    "validation": {
+      "documents": 1000,
+      "matching": "one-to-one exact start/end/label",
+      "PERSON": {
+        "tp": 506,
+        "fp": 44,
+        "fn": 116,
+        "gold": 622,
+        "predicted": 550,
+        "precision": 0.92,
+        "recall": 0.8135048231511254,
+        "f1": 0.863481228668942
+      },
+      "EMAIL": {
+        "tp": 413,
+        "fp": 6,
+        "fn": 8,
+        "gold": 421,
+        "predicted": 419,
+        "precision": 0.9856801909307876,
+        "recall": 0.9809976247030879,
+        "f1": 0.9833333333333333
+      },
+      "PHONE": {
+        "tp": 241,
+        "fp": 37,
+        "fn": 12,
+        "gold": 253,
+        "predicted": 278,
+        "precision": 0.8669064748201439,
+        "recall": 0.9525691699604744,
+        "f1": 0.9077212806026366
+      },
+      "micro": {
+        "tp": 1160,
+        "fp": 87,
+        "fn": 136,
+        "gold": 1296,
+        "predicted": 1247,
+        "precision": 0.9302325581395349,
+        "recall": 0.8950617283950617,
+        "f1": 0.9123082972866693
+      }
+    },
+    "seconds": 298.4939056000003
+  }
+]

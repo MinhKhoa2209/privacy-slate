@@ -1,0 +1,29 @@
+{
+  "checked_at_utc": "2026-12-02T14:06:06.774118+00:00",
+  "status": "passed",
+  "model_version": "ner-6e39eb3b0f24",
+  "backend_tests": 48,
+  "frontend_unit_tests": 7,
+  "browser_e2e_tests": 9,
+  "production_build": "passed",
+  "browser": "Playwright Chromium on Windows",
+  "combined_launcher": "startup and Ctrl+C cleanup verified",
+  "owned_preview_ports_listening_after_teardown": {
+    "8000": false,
+    "5173": false
+  },
+  "framework_versions": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-router-dom": "7.18.7"
+  },
+  "limitations": [
+    "Chromium only; not yet Firefox/Safari or physical phones",
+    "Local demo; no public deployment",
+    "NLP rules and weights unchanged from recorded benchmark"
+  ],
+  "production_offline_e2e_tests": 1,
+  "final_mvp_evidence": "reports/final_verification.json",
+  "rules_version": "privacy-slate-rules-v2",
+  "evaluation_split": "fresh_holdout_v2"
+}
