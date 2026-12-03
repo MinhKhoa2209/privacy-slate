@@ -23,9 +23,12 @@ jobs:
           .\.venv\Scripts\python.exe -m pip install -r requirements-dev.lock.txt
       - name: Backend tests
         run: .\.venv\Scripts\python.exe -m pytest
-      - name: Frontend tests and build
+      - name: Install frontend dependencies
         working-directory: frontend
-        run: |
-          npm ci
-          npm test
-          npm run build
+        run: npm ci
+      - name: Frontend unit tests
+        working-directory: frontend
+        run: npm test
+      - name: Typecheck and production build
+        working-directory: frontend
+        run: npm run build

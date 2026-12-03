@@ -49,11 +49,11 @@ def main():
         if relative in {'reports/delivery_package.json', 'reports/package_rehearsal.json'}:
             return
         files[relative] = path.read_bytes()
-    for name in ['docs/README.md', 'docs/plan.md', 'pyproject.toml', '.editorconfig', '.gitignore', '.env.example', 'docs/THIRD_PARTY_NOTICES.md']:
+    for name in ['docs/README.md', 'docs/plan.md', 'pyproject.toml', '.editorconfig', '.gitattributes', '.gitignore', '.env.example', 'docs/THIRD_PARTY_NOTICES.md']:
         add(ROOT/name)
     for path in ROOT.glob('requirements-*'):
         add(path)
-    for directory in ['backend', 'configs', 'docs', 'reports', 'notices', 'data/demo', 'frontend/src', 'frontend/public', 'frontend/tests', 'frontend/dist', 'artifacts/ner']:
+    for directory in ['.github', 'backend', 'configs', 'docs', 'reports', 'data/demo', 'frontend/src', 'frontend/public', 'frontend/tests', 'frontend/dist', 'artifacts/ner']:
         for path in (ROOT/directory).rglob('*'):
             add(path)
     for path in (ROOT/'frontend').iterdir():
