@@ -30,6 +30,7 @@ class Document(Schema):
 
 class AnalyzeRequest(Document):
     mode: Literal['hybrid', 'regex'] = 'hybrid'
+    sensitivity: Literal['balanced', 'recall', 'precision'] = 'balanced'
 
 
 class SpanRef(Schema):
@@ -43,13 +44,14 @@ class Entity(SpanRef):
     detectors: list[str]
     group_id: str
     placeholder: str
-    confidence: None = None
+    confidence: float | None = Field(default=None, ge=0, le=1)
 
 
 class AnalyzeResponse(Schema):
     document_hash: str
     engine_version: str
     mode: Literal['hybrid', 'regex']
+    sensitivity: Literal['balanced', 'recall', 'precision'] = 'balanced'
     offset_unit: Literal['unicode_code_point'] = 'unicode_code_point'
     spans: list[Entity]
     warnings: list[str]
@@ -59,6 +61,27 @@ class RenderRequest(Document):
     document_hash: str = Field(pattern=r'^[a-f0-9]{64}$')
     spans: list[SpanRef] = Field(max_length=500)
     selected_ids: list[str] = Field(max_length=500)
+    style: Literal['placeholder', 'partial', 'surrogate'] = 'placeholder'
+
+
+class SpanDraft(Schema):
+    start: StrictInt = Field(ge=0)
+    end: StrictInt = Field(gt=0)
+    label: EntityType
+    detectors: list[Literal['ner:self-trained', 'regex:email-v2', 'regex:phone-context-v2', 'regex:phone-context-v3',
+                            'postprocess:field-cue', 'postprocess:propagation', 'postprocess:strip-title',
+                            'regex:email-v1', 'regex:phone-v1', 'manual']] = Field(default_factory=lambda: ['manual'], max_length=8)
+
+
+class AnnotateRequest(Document):
+    document_hash: str = Field(pattern=r'^[a-f0-9]{64}$')
+    spans: list[SpanDraft] = Field(max_length=500)
+
+
+class AnnotateResponse(Schema):
+    document_hash: str
+    offset_unit: Literal['unicode_code_point'] = 'unicode_code_point'
+    spans: list[Entity]
 
 
 class RenderResponse(Schema):

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AlertCircle, BookOpen, Database, FlaskConical, Info, LoaderCircle, RefreshCw } from 'lucide-react';
 import { api, errorMessage } from '../lib/api';
+import { EvaluationV3 } from '../components/EvaluationV3';
 import { labelNames, labels, number, percent, type Evaluation as EvaluationData, type Mode } from '../lib/types';
 
 const modeNames: Record<Mode, string> = { regex: 'Regex', ner: 'NER tự train', hybrid: 'Hybrid' };
@@ -25,6 +26,7 @@ export function Evaluation() {
     <div className="page-heading"><div><p className="eyebrow">CÁCH HOẠT ĐỘNG & ĐÁNH GIÁ</p><h1>Hiểu kết quả. <span>Biết giới hạn.</span></h1><p className="page-description">Một model NER tự train, các quy tắc dễ giải thích và kết quả đo trên tập test riêng.</p></div><button className="button secondary" disabled={loading} onClick={() => setRevision(r => r + 1)}><RefreshCw size={16} className={loading ? 'spin' : ''} />Làm mới báo cáo</button></div>
     {loading && !data && <div className="panel loading-panel" role="status"><LoaderCircle className="spin" />Đang tải báo cáo từ backend…</div>}
     {error && <div className="notice error-notice" role="alert"><AlertCircle size={18} />{error}<button className="text-button" onClick={() => setRevision(r => r + 1)}>Thử lại</button></div>}
+    <EvaluationV3 />
     {data && <>
       {data.status !== 'evaluated' && <div className="notice error-notice"><AlertCircle size={19} />{data.status === 'not_evaluated' ? 'Chưa có báo cáo đánh giá. Không hiển thị điểm thay thế.' : 'Báo cáo không khớp checkpoint, rule hoặc split hiện tại, hoặc model chưa sẵn sàng. Các số dưới đây là kết quả đã lưu.'}</div>}
       <section className="panel pipeline-panel" aria-labelledby="pipeline-heading"><div className="section-intro"><h2 id="pipeline-heading">Từ văn bản đến bản đã che</h2><p>Workspace dùng hybrid. Bạn có thể rà soát và bỏ chọn từng vị trí trước khi copy.</p></div><div className="pipeline"><div><span className="pipeline-icon"><FileIcon /></span><strong>Văn bản gốc</strong><small>Giữ nguyên ký tự</small></div><div><span className="pipeline-icon"><FlaskConical size={20} /></span><strong>NER + quy tắc</strong><small>PERSON · EMAIL · PHONE</small></div><div><span className="pipeline-icon"><ScanIcon /></span><strong>Rà soát vị trí</strong><small>Hợp nhất vùng chồng lấn</small></div><div><span className="pipeline-icon"><BookOpen size={20} /></span><strong>Thay bằng placeholder</strong><small>Chỉ các vị trí bạn chọn</small></div></div></section>

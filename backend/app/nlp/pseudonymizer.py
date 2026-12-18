@@ -38,7 +38,34 @@ def annotate(text: str, spans: list[Candidate]) -> list[dict]:
     return result
 
 
-def render(text: str, spans: list[Candidate], selected_ids: list[str]) -> dict:
+FAKE_NAMES = ['Alex Morgan', 'Jordan Lee', 'Taylor Reed', 'Casey Quinn', 'Riley Brooks', 'Avery Hayes', 'Morgan Blake',
+              'Jamie Cole', 'Drew Parker', 'Skyler Gray', 'Rowan Ellis', 'Harper Lane']
+
+
+def partial(label: str, value: str) -> str:
+    """Keep a hint for the reader, hide the identifying part."""
+    if label == 'EMAIL' and '@' in value:
+        local, domain = value.rsplit('@', 1)
+        return (local[:1] + '***@' + domain) if local else '***@' + domain
+    if label == 'PHONE':
+        digits = [i for i, c in enumerate(value) if c.isdigit()]
+        keep = set(digits[-4:])
+        return ''.join(c if (not c.isdigit() or i in keep) else '*' for i, c in enumerate(value))
+    parts = [p for p in value.split() if p[:1].isalpha()]
+    return ' '.join(p[0].upper() + '.' for p in parts) if parts else '***'
+
+
+def surrogate(label: str, number: int) -> str:
+    """Readable fake value, consistent per placeholder; reserved example domain and 555-01xx numbers."""
+    if label == 'EMAIL':
+        return f'user{number}@example.com'
+    if label == 'PHONE':
+        return f'555-01{number % 100:02d}'
+    name = FAKE_NAMES[(number - 1) % len(FAKE_NAMES)]
+    return name if number <= len(FAKE_NAMES) else f'{name} {number}'
+
+
+def render(text: str, spans: list[Candidate], selected_ids: list[str], style: str = 'placeholder') -> dict:
     selected = set(selected_ids)
     if len(selected) != len(selected_ids):
         raise ValueError('Duplicate selected IDs.')
@@ -49,12 +76,23 @@ def render(text: str, spans: list[Candidate], selected_ids: list[str]) -> dict:
     for entity in entities:
         if entity['id'] not in selected:
             continue
-        parts.extend([text[position:entity['start']], entity['placeholder']])
+        value = text[entity['start']:entity['end']]
+        if style == 'partial':
+            replacement = partial(entity['label'], value)
+        elif style == 'surrogate':
+            replacement = surrogate(entity['label'], int(entity['placeholder'].rsplit('_', 1)[1].rstrip(']')))
+        else:
+            replacement = entity['placeholder']
+        parts.extend([text[position:entity['start']], replacement])
         position = entity['end']
         replaced += 1
         groups.add(entity['group_id'])
     parts.append(text[position:])
     warnings = ['REVIEW_OUTPUT_BEFORE_SHARING']
+    if style == 'partial':
+        warnings.append('PARTIAL_MASK_KEEPS_FRAGMENTS')
+    if style == 'surrogate':
+        warnings.append('SURROGATES_ARE_FAKE_VALUES')
     if len(entities) > replaced:
         warnings.append('DETECTED_ENTITIES_RETAINED_BY_SELECTION')
     return {'document_hash': document_hash(text), 'masked_text': ''.join(parts),

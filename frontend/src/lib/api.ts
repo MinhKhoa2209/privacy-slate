@@ -1,4 +1,4 @@
-import type { Analysis, Entity, Evaluation, Example, Health, Preview } from './types';
+import type { Analysis, Entity, Evaluation, EvaluationV3, Example, Health, Label, MaskStyle, Preview, Sensitivity } from './types';
 
 export class ApiError extends Error {
   constructor(public code: string, public status = 0) { super(code); }
@@ -12,6 +12,8 @@ export function errorMessage(error: unknown): string {
     DOCUMENT_CHANGED: 'Nội dung đã thay đổi. Hãy phát hiện lại trước khi tạo bản che.',
     TOO_MANY_ENTITIES: 'Có hơn 500 vị trí được phát hiện. Hãy chia văn bản thành các đoạn nhỏ hơn.',
     PAYLOAD_TOO_LARGE: 'Nội dung gửi lên vượt giới hạn. Hãy dùng một đoạn văn ngắn hơn.',
+    INVALID_OR_OVERLAPPING_SPANS: 'Vùng mới chồng lên một vùng đã có. Hãy xóa vùng cũ trước khi đánh dấu lại.',
+    EMPTY_SPAN: 'Vùng được chọn chỉ có khoảng trắng.',
     INVALID_REQUEST: 'Nội dung không hợp lệ. Giới hạn là 10.000 ký tự và văn bản không được chỉ gồm khoảng trắng.',
   };
   return messages[error.code] ?? 'Không thể hoàn tất yêu cầu. Hãy thử lại; nội dung của bạn vẫn được giữ nguyên.';
@@ -40,6 +42,8 @@ export const api = {
   health: (signal?: AbortSignal) => request<Health>('health', undefined, signal, true),
   examples: (signal?: AbortSignal) => request<Example[]>('examples', undefined, signal),
   evaluation: (signal?: AbortSignal) => request<Evaluation>('evaluation', undefined, signal),
-  analyze: (text: string, signal?: AbortSignal) => request<Analysis>('analyze', { text, mode: 'hybrid' }, signal),
-  render: (text: string, analysis: Analysis, selected: Set<string>, signal?: AbortSignal) => request<Preview>('render', { text, document_hash: analysis.document_hash, spans: analysis.spans.map(({ id, start, end, label }: Entity) => ({ id, start, end, label })), selected_ids: [...selected] }, signal),
+  evaluationV3: (signal?: AbortSignal) => request<EvaluationV3>('evaluation/v3', undefined, signal),
+  analyze: (text: string, sensitivity: Sensitivity = 'balanced', signal?: AbortSignal) => request<Analysis>('analyze', { text, mode: 'hybrid', sensitivity }, signal),
+  render: (text: string, analysis: Analysis, selected: Set<string>, signal?: AbortSignal, style: MaskStyle = 'placeholder') => request<Preview>('render', { text, document_hash: analysis.document_hash, spans: analysis.spans.map(({ id, start, end, label }: Entity) => ({ id, start, end, label })), selected_ids: [...selected], style }, signal),
+  annotate: (text: string, documentHash: string, spans: { start: number; end: number; label: Label; detectors: string[] }[], signal?: AbortSignal) => request<{ document_hash: string; spans: Entity[] }>('annotate', { text, document_hash: documentHash, spans }, signal),
 };

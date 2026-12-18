@@ -24,14 +24,17 @@ class ModelRegistry:
             return
         try:
             import spacy
+            import backend.v3.spacy_ext  # noqa: F401  (v3 checkpoints reference its scorer/readers)
             spacy.require_cpu()
             nlp = spacy.load(self.path)
-            if 'ner' not in nlp.pipe_names or set(nlp.get_pipe('ner').labels) != {'PERSON', 'EMAIL', 'PHONE'}:
+            if 'ner' not in nlp.pipe_names or not {'PERSON', 'EMAIL', 'PHONE'} <= set(nlp.get_pipe('ner').labels):
                 self.failure = 'CHECKPOINT_LABEL_MISMATCH'
                 return
             manifest_path = self.path.parent / 'training_manifest.json'
             manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
-            if (manifest.get('initialization') != 'from_scratch' or not manifest.get('model_version')
+            if (manifest.get('initialization') not in {'from_scratch', 'self_pretrained'} or not manifest.get('model_version')
+                    or (manifest.get('initialization') == 'self_pretrained' and not manifest.get('pretrain_corpus_manifest_sha256'))
+                    or manifest.get('external_weights', False)
                     or manifest.get('purpose') != 'project_training'
                     or manifest.get('checkpoint_sha256') != checkpoint_hash(self.path)):
                 self.failure = 'CHECKPOINT_MANIFEST_INVALID'
