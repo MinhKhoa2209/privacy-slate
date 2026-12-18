@@ -25,6 +25,7 @@ SHARDS = ROOT / 'data/benchmark/v3/shards'
 RULE = json.loads((ROOT / 'configs/v3/selection_rule.json').read_text(encoding='utf-8'))
 SEEDS = RULE['seeds']
 SMOKE = False
+STOP = ROOT / 'run_local/STOP_AFTER_CURRENT'
 
 
 def log(message):
@@ -289,6 +290,10 @@ def run_one(exp, variant, spec, seed, init_tok2vec=None):
     run = RUNS / exp / variant / f'seed{seed}'
     if (run / 'result.json').exists():
         return json.loads((run / 'result.json').read_text(encoding='utf-8'))
+    if STOP.exists():
+        log('stop requested (run_local/STOP_AFTER_CURRENT); exiting cleanly before ' + f'{exp}/{variant}/seed{seed}')
+        STOP.unlink()
+        sys.exit(0)
     if run.exists():
         shutil.rmtree(run)  # partial run from an interruption
     run.mkdir(parents=True)
@@ -451,6 +456,7 @@ def main():
     if os.name == 'nt' and not SMOKE:
         import ctypes  # keep Windows awake while experiments run (ES_CONTINUOUS | ES_SYSTEM_REQUIRED)
         ctypes.windll.kernel32.SetThreadExecutionState(0x80000000 | 0x00000001)
+    STOP.unlink(missing_ok=True)  # a fresh start clears an old stop request
     state = load_state()
     log('runner start' + (' (smoke)' if SMOKE else ''))
 
