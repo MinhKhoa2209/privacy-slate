@@ -33,8 +33,7 @@ def prediction_candidates(text, ner, mode='hybrid', sensitivity='balanced'):
         raise ValueError('Unknown sensitivity.')
     if sensitivity == 'recall':
         base = _balanced(text, ner)
-        has_phone_rule = any(step.startswith('phone_rules') for step in STEPS) or PIPELINE != 'v3'
-        extra = [step for step in RECALL_EXTRA if step not in STEPS and not (step == 'phone_rules_v3' and has_phone_rule)]
+        extra = [step for step in RECALL_EXTRA if step not in STEPS]
         return postprocess.apply(text, base, extra)
     if sensitivity == 'precision':
         return postprocess.apply(text, combine(text, ner, 'email_guard'), ['denylist'])

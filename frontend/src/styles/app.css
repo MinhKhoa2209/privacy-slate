@@ -197,3 +197,4 @@ td { color: #5f6c85; }
 .bar { height: 8px; background: #e9e6fb; border-radius: 4px; overflow: hidden; min-width: 120px; }
 .bar span { display: block; height: 100%; background: #7b6ec8; }
 .kept { color: #2f7a4b; font-weight: 600; } .dropped { color: #8b90a2; }
+@media(max-width: 760px) { .workspace-toolbar { flex-wrap: wrap; gap: 10px; } .sensitivity { width: 100%; } .sensitivity button { flex: 1; font-size: 11px; padding: 6px 4px; } .preview-controls select { max-width: 150px; } .manual-bar { font-size: 11px; } }
