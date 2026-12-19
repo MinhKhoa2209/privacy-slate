@@ -84,6 +84,8 @@ BASE = {'arch': 'tok2vec', 'width': 96, 'depth': 4, 'rows': [5000, 1000, 2500, 2
         'vectors': False, 'pretrain': False, 'schedule': 'constant', 'factory': 'ner', 'mode': 'primary',
         'subset': 'full', 'augment': False, 'dropout': 0.2, 'max_steps': 20000, 'eval_frequency': 1000,
         'patience': 5000}
+if RULE.get('plan') == 'minimal':  # amendment 2026-12-19 (configs/v3/selection_rule.json)
+    BASE = {**BASE, 'max_steps': 10000, 'patience': 3000}
 
 
 def to_cfg(spec, seed, train_path, dev_path, init_tok2vec=None):
@@ -366,7 +368,7 @@ def decide(state, name, baseline, candidate, spec_if_kept):
 def pretrain(spec):
     """spacy pretrain (characters objective) for the current tok2vec architecture."""
     out = (EXP.parent if SMOKE else ROOT / 'artifacts/v3') / 'pretrain' / f"w{spec['width']}d{spec['depth']}{'v' if spec['vectors'] else ''}"
-    epochs = 2 if SMOKE else 8
+    epochs = 2 if SMOKE else (3 if RULE.get('plan') == 'minimal' else 8)
     if (out / 'DONE').exists():
         return out / (out / 'DONE').read_text(encoding='utf-8').strip()
     corpus = ROOT / 'data/pretrain/corpus.jsonl'
@@ -463,8 +465,9 @@ def main():
     # E0: v2 recipe on 6k v3 documents (same architecture and schedule as the shipped model).
     e0 = run_seeds('E0', 'v2_recipe_6k', {**BASE, 'arch': 'v2_internal', 'subset': 6000, 'max_steps': 15000,
                                           'eval_frequency': 500, 'patience': 2500})
+    minimal = RULE.get('plan') == 'minimal'
     # E1: learning curve with the v3 base config; full data with all seeds.
-    for n in ([6000] if SMOKE else [6000, 12000, 25000, 50000]):
+    for n in ([6000] if SMOKE or minimal else [6000, 12000, 25000, 50000]):
         run_seeds('E1', f'base_{n}', {**BASE, 'subset': n}, seeds=[42])
     e1 = run_seeds('E1', 'base_full', BASE)
     if state['best'] is None:
@@ -474,17 +477,20 @@ def main():
 
     # E2: auxiliary labels (minimal, then all).
     a = run_seeds('E2', 'aux_min', {**best['spec'], 'mode': 'aux_min'})
-    b = run_seeds('E2', 'aux_all', {**best['spec'], 'mode': 'aux'})
-    pick, pick_spec = (a, {**best['spec'], 'mode': 'aux_min'}) if a['f1_mean'] >= b['f1_mean'] else (b, {**best['spec'], 'mode': 'aux'})
+    pick, pick_spec = a, {**best['spec'], 'mode': 'aux_min'}
+    if not minimal:
+        b = run_seeds('E2', 'aux_all', {**best['spec'], 'mode': 'aux'})
+        if b['f1_mean'] > a['f1_mean']:
+            pick, pick_spec = b, {**best['spec'], 'mode': 'aux'}
     decide(state, 'aux_labels', best['summary'], pick, pick_spec)
     best = state['best']
 
-    # E5: architecture screen on 25k (1 seed), finalist on full data.
-    grid = [(96, 4, 64), (192, 4, 64), (256, 4, 64), (192, 6, 64), (256, 6, 128), (256, 8, 128)]
+    # E5: architecture screen on 25k (1 seed), finalist on full data (skipped in the minimal plan).
+    grid = [] if minimal else [(96, 4, 64), (192, 4, 64), (256, 4, 64), (192, 6, 64), (256, 6, 128), (256, 8, 128)]
     screen = [(run_seeds('E5', f'screen_w{w}d{d}h{h}', {**best['spec'], 'subset': 25000, 'width': w, 'depth': d,
                                                           'hidden': h, 'max_steps': 12000}, seeds=[42]), (w, d, h))
               for w, d, h in (grid[:2] if SMOKE else grid)]
-    top, (w, d, h) = max(screen, key=lambda item: item[0]['f1_mean'])
+    top, (w, d, h) = max(screen, key=lambda item: item[0]['f1_mean']) if screen else (None, (best['spec']['width'], best['spec']['depth'], best['spec']['hidden']))
     if (w, d, h) != (best['spec']['width'], best['spec']['depth'], best['spec']['hidden']):
         spec = {**best['spec'], 'width': w, 'depth': d, 'hidden': h}
         decide(state, 'architecture', best['summary'], run_seeds('E5', f'full_w{w}d{d}h{h}', spec), spec)
@@ -515,9 +521,10 @@ def main():
     decide(state, 'augmentation', best['summary'], run_seeds('E7', 'augment', spec, init_tok2vec=init), spec)
     best = state['best']
 
-    # E8: beam-trained NER (confidence from beam decoding is evaluated separately on any model).
-    spec = {**best['spec'], 'factory': 'beam_ner'}
-    decide(state, 'beam_training', best['summary'], run_seeds('E8', 'beam_ner', spec, init_tok2vec=init), spec)
+    # E8: beam-trained NER (skipped in the minimal plan).
+    if not minimal:
+        spec = {**best['spec'], 'factory': 'beam_ner'}
+        decide(state, 'beam_training', best['summary'], run_seeds('E8', 'beam_ner', spec, init_tok2vec=init), spec)
     state['finished_at_utc'] = datetime.now(timezone.utc).isoformat()
     save_state(state)
     log(f"runner finished; best = {state['best']['summary']['exp']}/{state['best']['summary']['variant']} "

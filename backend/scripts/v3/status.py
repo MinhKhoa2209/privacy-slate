@@ -4,7 +4,7 @@ from datetime import datetime
 import json
 import re
 
-PLANNED_RUNS = 37  # E0 3, E1 7, E2 6, E5 6 (+3 if a larger architecture wins), E3-E8 15
+PLANNED_RUNS = 15  # minimal plan: E0 2, E1 3, E2 2, E3 2, E4 2, E6 2, E7 2
 
 
 def main():
