@@ -39,6 +39,16 @@ Khi thiếu report, trang báo chưa đánh giá. Khi report không khớp check
 | Bỏ chọn entity | Những vị trí đó được giữ nguyên trong output theo lựa chọn của bạn |
 | Copy bị browser chặn | Dùng nút chọn bản xem trước rồi copy thủ công, hoặc tải TXT |
 | Lỗi request | Input được giữ; kiểm tra server và thử lại, không có output giả thay thế |
-| Muốn nhập tiếng Việt/PDF | Nằm ngoài phạm vi MVP hiện tại; UI tiếng Việt không đồng nghĩa model nhận diện tiếng Việt |
+| Muốn nhập tiếng Việt/PDF | Ngoài phạm vi; app cảnh báo khi văn bản có vẻ không phải tiếng Anh. UI tiếng Việt không đồng nghĩa model nhận diện tiếng Việt |
 
 Trên Windows, clipboard có thể chuyển LF sang CRLF. TXT giữ line ending của output từ backend. Browser cũng có thể chuẩn hóa newline khi paste/nhập vào textarea; offsets luôn theo text thực tế đã gửi API.
+
+
+## Tính năng v3
+
+- **Độ nhạy** (thanh trên cùng): *Ưu tiên che đủ* bật thêm các rule tìm tên/số điện thoại (bắt được nhiều hơn nhưng nhận nhầm nhiều hơn); *Cân bằng* là cấu hình được chọn trên validation; *Ưu tiên chính xác* chỉ giữ dự đoán chắc chắn hơn. Đổi độ nhạy sẽ phát hiện lại.
+- **Tự đánh dấu**: ở chế độ *Vùng phát hiện*, bôi đen một đoạn bị bỏ sót rồi chọn loại (Tên người, Email, Điện thoại). Vùng mới được chọn che ngay và có nhãn nguồn *Thủ công*.
+- **Xóa vùng nhận nhầm**: mở một nhóm trong *Thông tin được phát hiện* và bấm ✕ ở vị trí cần xóa.
+- **Kiểu che** (góc bản xem trước): placeholder `[PERSON_1]`, che một phần (`j***@gmail.com`, 4 số cuối), hoặc giá trị giả nhất quán. Che một phần vẫn để lộ một phần thông tin; giá trị giả có thể bị tưởng là thật.
+- **Nhập TXT**: nút *Nhập TXT* đọc file UTF-8 tối đa 10.000 ký tự, chỉ trong bộ nhớ của trang.
+- **Trang Đánh giá** có thêm mục *Thí nghiệm v3*: các quyết định theo từng thành phần, learning curve và (sau khi chấm) kết quả holdout v3 kèm CI 95%.

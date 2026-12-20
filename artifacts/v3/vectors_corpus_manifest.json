@@ -1,0 +1,12 @@
+{
+  "path": "data/pretrain/corpus.tok.txt",
+  "format": "tokens",
+  "sha256": "8b7c8e9f5e6279145cd1177216b1a83921ab5434eb31c9936dde517c85ee0940",
+  "created_at_utc": "2026-12-18T10:19:38.106490+00:00",
+  "excluded_validation_or_holdout_uid": 12000,
+  "duplicate_text": 1,
+  "documents": 187999,
+  "tokens": 34190607,
+  "excluded": "all UIDs of validation v3 and holdout v3 (both locale variants)",
+  "labels_used": false
+}

@@ -1,0 +1,26 @@
+{
+  "version": "v3-selection-rule-1",
+  "declared_at": "2026-12-18",
+  "data": "validation v3 only (3000 documents, one per UID); holdout v3 is never read by the experiment runner",
+  "metric": "NER-only exact micro F1 over PERSON/EMAIL/PHONE, mean over seeds",
+  "keep_component_if": {
+    "mean_f1_gain_at_least": 0.001,
+    "mean_recall_drop_at_most": 0.001
+  },
+  "tie_break": "lower CPU latency, then simpler configuration",
+  "seeds": [
+    42,
+    43
+  ],
+  "final_policy_selection": "post-processing combinations chosen on validation with the same rule (plan P4.6)",
+  "amendment": {
+    "date": "2026-12-19",
+    "reason": "2-day deadline and limited GPU hours; decided before any E1+ result existed (only E0 seed 42 was finished)",
+    "changes": [
+      "seeds 3 -> 2",
+      "plan \"minimal\": E0, E1 (6k, full), E2 (LOC/ORG only), E3, E4 (3 pretraining epochs), E6, E7; E5 and E8 dropped",
+      "full-data runs capped at 10000 steps (eval every 1000, patience 3000)"
+    ]
+  },
+  "plan": "minimal"
+}

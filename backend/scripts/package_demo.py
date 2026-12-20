@@ -14,9 +14,10 @@ def main():
     release_date = datetime.now(timezone(timedelta(hours=7))).date()
     parser.add_argument('--output', type=Path, default=ROOT/f'releases/privacy-slate-demo-{release_date}.zip')
     args = parser.parse_args()
-    verification = json.loads((ROOT/'reports/final_verification.json').read_text(encoding='utf-8'))
+    v3 = ROOT/'reports/v3/final_verification.json'
+    verification = json.loads((v3 if v3.exists() else ROOT/'reports/final_verification.json').read_text(encoding='utf-8'))
     if verification['status'] != 'passed':
-        raise ValueError('Run verify_handoff.py successfully before packaging.')
+        raise ValueError('Run verify_v3.py (or verify_handoff.py for v2) successfully before packaging.')
     lock = json.loads((ROOT/'frontend/package-lock.json').read_text(encoding='utf-8'))
     notices = []
     for relative, metadata in sorted(lock.get('packages', {}).items()):
@@ -61,6 +62,13 @@ def main():
     for path in (ROOT/'artifacts').glob('*.json'):
         if path.name != 'release_manifest.json':
             add(path)
+    # v3 provenance (manifests, experiment summaries) without run checkpoints, pretraining or vectors;
+    # the promoted checkpoint in artifacts/ner already embeds any static vectors it uses.
+    for path in (ROOT/'artifacts/v3').rglob('*.json'):
+        if not {'runs', 'pretrain', 'smoke'}.intersection(path.relative_to(ROOT/'artifacts/v3').parts):
+            add(path)
+    for path in (ROOT/'artifacts/history/v2').rglob('*'):
+        add(path)
     manifest = {'project': 'Privacy Slate', 'created_at_utc': datetime.now(timezone.utc).isoformat(),
                 'model_version': verification['model_version'], 'verification': verification['status'],
                 'excluded': ['virtualenvs', 'node_modules', 'raw/processed/benchmark dataset', 'smoke/aborted training runs'],

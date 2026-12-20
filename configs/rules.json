@@ -1,10 +1,26 @@
 {
-  "version": "privacy-slate-rules-v2",
+  "version": "privacy-slate-rules-v3",
   "implementation": "backend/app/nlp/engine.py",
-  "selected_policy": "phone_context",
-  "selection_source": "reports/policy_selection.json; validation only",
-  "supported_types": ["EMAIL", "PHONE"],
-  "phone_policy": "8-15 digits; strict character set; exclude dates, SSN and IP; rule augmentation requires immediate phone cue",
+  "pipeline": "v3",
+  "selected_policy": "v3",
+  "base": "ner",
+  "postprocess": [],
+  "selection_source": "reports/v3/policy_selection.json; validation v3 only",
+  "policy_selection_sha256": "601006178dcb7c09899c131d1e14c18209c96397b7708ba000b5898a24a239d4",
+  "supported_types": [
+    "EMAIL",
+    "PHONE"
+  ],
+  "sensitivity": {
+    "balanced": "selected steps",
+    "recall": "selected + phone_rules_v3 + field_cues + propagate_names",
+    "precision": "selected base + denylist"
+  },
   "confidence": null,
-  "limitations": ["Not full RFC email validation", "Phone-like IDs may be false positives", "PERSON requires trained NER"]
+  "limitations": [
+    "Not full RFC email validation",
+    "Phone-like IDs may be false positives",
+    "PERSON requires trained NER",
+    "English only"
+  ]
 }

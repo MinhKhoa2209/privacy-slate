@@ -1,0 +1,21 @@
+{
+  "version": "pii-aux-mapping-v1",
+  "purpose": "auxiliary NER labels used only as extra supervision (plan P1.3); serving keeps PERSON/EMAIL/PHONE unless a label passes the P7.2 quality gate",
+  "labels": {
+    "LOC": ["city", "county", "state", "country"],
+    "ORG": ["company_name"],
+    "ADDRESS": ["street_address", "postcode"],
+    "DATE": ["date", "date_of_birth", "date_time", "time"],
+    "ID": ["ssn", "account_number", "customer_id", "employee_id", "medical_record_number",
+           "health_plan_beneficiary_number", "certificate_license_number", "national_id", "tax_id",
+           "unique_id", "bank_routing_number", "swift_bic", "vehicle_identifier", "license_plate",
+           "device_identifier", "biometric_identifier", "pin", "cvv", "api_key"],
+    "CARD": ["credit_debit_card"],
+    "USERNAME": ["user_name"],
+    "URL": ["url"],
+    "IP": ["ipv4", "ipv6", "mac_address"]
+  },
+  "minimal_set": ["LOC", "ORG"],
+  "overlap_resolution": "primary spans win; among auxiliary spans, longer first, then earlier start; dropped spans are counted",
+  "not_mapped": "remaining source labels (occupation, gender, password, ...) stay unlabelled"
+}

@@ -6,7 +6,11 @@ permissions:
   contents: read
 jobs:
   check:
-    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: actions/setup-python@v7.1.0
@@ -20,9 +24,11 @@ jobs:
       - name: Install CPU development environment
         run: |
           python -m venv .venv
-          .\.venv\Scripts\python.exe -m pip install -r requirements-dev.lock.txt
+          ${{ runner.os == 'Windows' && '.\.venv\Scripts\python.exe' || './.venv/bin/python' }} -m pip install -r requirements-dev.lock.txt
       - name: Backend tests
-        run: .\.venv\Scripts\python.exe -m pytest
+        run: ${{ runner.os == 'Windows' && '.\.venv\Scripts\python.exe' || './.venv/bin/python' }} -m pytest
+      - name: v3 quality gate
+        run: ${{ runner.os == 'Windows' && '.\.venv\Scripts\python.exe' || './.venv/bin/python' }} backend/scripts/v3/check_quality_gate.py
       - name: Install frontend dependencies
         working-directory: frontend
         run: npm ci

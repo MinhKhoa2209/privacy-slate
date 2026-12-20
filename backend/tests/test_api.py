@@ -75,8 +75,12 @@ def test_hybrid_combines_injected_test_detector_and_rules():
     text = 'Alice at a@example.com'
     registry = SimpleNamespace(ready=True, version='test-only', failure=None, lock=Lock(), load=lambda: None,
                                nlp=lambda value: SimpleNamespace(ents=[SimpleNamespace(start_char=0, end_char=5, label_='PERSON')]))
+    from backend.app.nlp import engine
     with TestClient(create_app(registry)) as client:
-        analyzed = client.post('/api/v1/analyze', json={'text': text}).json()
+        balanced = client.post('/api/v1/analyze', json={'text': text}).json()
+        expected = ['PERSON'] if engine.PIPELINE == 'v3' and engine.BASE == 'ner' and not engine.STEPS else ['PERSON', 'EMAIL']
+        assert [s['label'] for s in balanced['spans']] == expected
+        analyzed = client.post('/api/v1/analyze', json={'text': text, 'sensitivity': 'recall'}).json()
         assert [s['label'] for s in analyzed['spans']] == ['PERSON', 'EMAIL']
         result = client.post('/api/v1/render', json=render_body(text, analyzed))
         assert result.json()['masked_text'] == '[PERSON_1] at [EMAIL_1]'
@@ -91,3 +95,33 @@ def test_unexpected_detector_failure_is_sanitized_without_server_exception():
         assert response.status_code == 500
         assert response.json() == {'error': {'code': 'INTERNAL_ERROR'}}
         assert response.headers['cache-control'] == 'no-store'
+
+
+def test_annotate_assigns_ids_and_rejects_overlap(client):
+    text = 'Contact Ann at ann@example.com'
+    digest = __import__('hashlib').sha256(text.encode()).hexdigest()
+    body = {'text': text, 'document_hash': digest,
+            'spans': [{'start': 8, 'end': 11, 'label': 'PERSON'}, {'start': 15, 'end': 30, 'label': 'EMAIL', 'detectors': ['regex:email-v2']}]}
+    response = client.post('/api/v1/annotate', json=body)
+    assert response.status_code == 200
+    spans = response.json()['spans']
+    assert [s['placeholder'] for s in spans] == ['[PERSON_1]', '[EMAIL_1]'] and spans[0]['detectors'] == ['manual']
+    rendered = client.post('/api/v1/render', json={'text': text, 'document_hash': digest, 'style': 'partial',
+                                                   'spans': [{k: s[k] for k in ['id', 'start', 'end', 'label']} for s in spans],
+                                                   'selected_ids': [s['id'] for s in spans]})
+    assert rendered.json()['masked_text'] == 'Contact A. at a***@example.com'
+    body['spans'].append({'start': 9, 'end': 12, 'label': 'PERSON'})
+    assert client.post('/api/v1/annotate', json=body).status_code == 422
+    body['document_hash'] = '0' * 64
+    assert client.post('/api/v1/annotate', json=body).status_code == 409
+
+
+def test_surrogate_style_is_consistent():
+    from backend.app.nlp.entities import Candidate
+    from backend.app.nlp.pseudonymizer import annotate, render
+    text = 'Ann Lee called Ann Lee at 555-123-4567'
+    spans = [Candidate(0, 7, 'PERSON', ()), Candidate(15, 22, 'PERSON', ()), Candidate(26, 38, 'PHONE', ())]
+    ids = [e['id'] for e in annotate(text, spans)]
+    out = render(text, spans, ids, 'surrogate')['masked_text']
+    assert out == 'Alex Morgan called Alex Morgan at 555-0101'
+    assert render(text, spans, ids, 'partial')['masked_text'] == 'A. L. called A. L. at ***-***-4567'

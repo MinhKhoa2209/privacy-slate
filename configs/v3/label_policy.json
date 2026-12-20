@@ -1,0 +1,42 @@
+{
+  "version": "pii-label-policy-v3",
+  "decided_at": "2026-12-18",
+  "decided_before_holdout_v3": true,
+  "primary_mapping": {
+    "first_name": "PERSON",
+    "last_name": "PERSON",
+    "email": "EMAIL",
+    "phone_number": "PHONE",
+    "fax_number": "PHONE"
+  },
+  "serving_labels": ["PERSON", "EMAIL", "PHONE"],
+  "merge_adjacent_person_parts": true,
+  "merge_separator": "whitespace only; no intervening entity",
+  "offset_unit": "unicode_code_point",
+  "end_convention": "exclusive",
+  "titles": {
+    "part_of_person": false,
+    "train_validation_cleaning": "strip a leading courtesy/professional title from gold PERSON spans",
+    "holdout_gold": "unchanged; title-inclusive gold counts as a boundary error in exact metrics and is visible in overlap metrics"
+  },
+  "record_validity": {
+    "invalid_primary_span": "exclude the whole record",
+    "invalid_non_primary_span": "drop that span only and count it",
+    "overlapping_primary_spans": "exclude the whole record",
+    "malformed_spans": "exclude the whole record"
+  },
+  "auxiliary_labels": "defined later in configs/v3/aux_mapping.json (plan P1.3); holdout rows keep every validated source span so no re-sampling is needed",
+  "evidence": {
+    "source": "official train Parquet and v1 train/validation splits only; no holdout data was inspected for these decisions",
+    "fax_number_spans_official_train": 7357,
+    "phone_number_spans_official_train": 25012,
+    "fax_spans_with_at_least_7_digits": 7357,
+    "fax_spans_without_fax_or_phone_cue_in_previous_30_chars": 1287,
+    "fax_spans_with_only_phone_like_cue": 446,
+    "phone_spans_with_fax_cue_in_previous_20_chars": 219,
+    "person_spans_with_title_immediately_before_outside_span_train_v1": 73,
+    "person_spans_with_title_inside_span_train_v1": 2,
+    "person_spans_with_title_immediately_before_outside_span_validation_v1": 5,
+    "person_spans_with_title_inside_span_validation_v1": 0
+  }
+}

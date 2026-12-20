@@ -8,9 +8,9 @@ from fastapi.responses import JSONResponse
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from typing import Literal
-from .schemas import AnalyzeRequest, AnalyzeResponse, RenderRequest, RenderResponse
+from .schemas import AnalyzeRequest, AnalyzeResponse, AnnotateRequest, AnnotateResponse, RenderRequest, RenderResponse
 from .nlp.entities import Candidate, document_hash, entity_id
-from .nlp.engine import detect, VERSION, source_hashes
+from .nlp.engine import detect, VERSION, PIPELINE, STEPS, SENSITIVITY, source_hashes
 from .nlp.span_resolver import resolve
 from .nlp.pseudonymizer import annotate, render
 from .services.model_registry import ModelRegistry, ROOT
@@ -82,7 +82,7 @@ def create_app(registry=None):
     @app.exception_handler(RequestValidationError)
     async def validation_error(request, exc):
         # Default Pydantic errors contain input; deliberately do not echo them.
-        known = {'body', 'text', 'mode', 'document_hash', 'spans', 'selected_ids', 'id', 'start', 'end', 'label'}
+        known = {'body', 'text', 'mode', 'sensitivity', 'style', 'detectors', 'document_hash', 'spans', 'selected_ids', 'id', 'start', 'end', 'label'}
         fields = [[part if isinstance(part, int) or part in known else 'unknown_field' for part in e['loc']]
                   for e in exc.errors()]
         return JSONResponse({'error': {'code': 'INVALID_REQUEST', 'fields': fields}}, status_code=422)
@@ -100,6 +100,7 @@ def create_app(registry=None):
         result = {'ready': registry.ready, 'engine_version': registry.version,
                   'supported_types': ['PERSON', 'EMAIL', 'PHONE'], 'regex_diagnostics_available': True,
                   'model_version': registry.version, 'rules_version': VERSION,
+                  'pipeline': PIPELINE, 'postprocess': STEPS, 'sensitivity_modes': list(SENSITIVITY),
                   'reason': registry.failure}
         return JSONResponse(result, status_code=200 if registry.ready else 503)
 
@@ -109,7 +110,7 @@ def create_app(registry=None):
             raise HTTPException(503, 'NER_CHECKPOINT_NOT_READY')
         if body.mode == 'hybrid':
             with registry.lock:
-                candidates = detect(body.text, registry.nlp)
+                candidates = detect(body.text, registry.nlp, sensitivity=body.sensitivity)
         else:
             candidates = detect(body.text, mode='regex')
         spans, warnings = resolve(body.text, candidates)
@@ -120,7 +121,8 @@ def create_app(registry=None):
         if not spans:
             warnings.append('NO_SUPPORTED_ENTITIES_DETECTED_NOT_A_SAFETY_GUARANTEE')
         return {'document_hash': document_hash(body.text), 'engine_version': registry.version if body.mode == 'hybrid' else VERSION,
-                'mode': body.mode, 'spans': annotate(body.text, spans), 'warnings': warnings}
+                'mode': body.mode, 'sensitivity': body.sensitivity if body.mode == 'hybrid' else 'balanced',
+                'spans': annotate(body.text, spans), 'warnings': warnings}
 
     @app.post('/api/v1/render', response_model=RenderResponse)
     def render_document(body: RenderRequest):
@@ -136,9 +138,27 @@ def create_app(registry=None):
                 raise HTTPException(422, 'ENTITY_ID_MISMATCH')
             previous_end = span.end
         try:
-            return render(body.text, [Candidate(s.start, s.end, s.label.value, ()) for s in items], body.selected_ids)
+            return render(body.text, [Candidate(s.start, s.end, s.label.value, ()) for s in items], body.selected_ids, body.style)
         except ValueError:
             raise HTTPException(422, 'INVALID_SELECTION') from None
+
+    @app.post('/api/v1/annotate', response_model=AnnotateResponse)
+    def annotate_spans(body: AnnotateRequest):
+        """Assign IDs/groups/placeholders to a reviewed span list (e.g. after manual edits).
+        Stateless; the server never stores the text. Overlaps are rejected, not resolved."""
+        digest = document_hash(body.text)
+        if digest != body.document_hash:
+            raise HTTPException(409, 'DOCUMENT_CHANGED')
+        items = sorted(body.spans, key=lambda x: (x.start, x.end))
+        previous_end = 0
+        for span in items:
+            if not span.start < span.end <= len(body.text) or span.start < previous_end:
+                raise HTTPException(422, 'INVALID_OR_OVERLAPPING_SPANS')
+            if not body.text[span.start:span.end].strip():
+                raise HTTPException(422, 'EMPTY_SPAN')
+            previous_end = span.end
+        spans = [Candidate(s.start, s.end, s.label.value, tuple(sorted(set(s.detectors)))) for s in items]
+        return {'document_hash': digest, 'spans': annotate(body.text, spans)}
 
     @app.get('/api/v1/evaluation')
     def evaluation():
@@ -146,7 +166,7 @@ def create_app(registry=None):
         metrics = json.loads(metrics_path.read_text(encoding='utf-8')) if metrics_path.exists() else None
         audit_path = ROOT / 'artifacts/preprocessing_audit.json'
         audit = json.loads(audit_path.read_text(encoding='utf-8')) if audit_path.exists() else None
-        split_path = ROOT / 'artifacts/split_manifest.json'
+        split_path = ROOT / ((metrics or {}).get('split_manifest_path') or 'artifacts/split_manifest.json')
         split_hash = hashlib.sha256(split_path.read_bytes()).hexdigest() if split_path.exists() else None
         provenance = {
             'model_ready': registry.ready,
@@ -162,7 +182,7 @@ def create_app(registry=None):
         if current and metrics.get('engine_source_hashes'):
             current = metrics['engine_source_hashes'] == source_hashes()
         if current and metrics.get('evaluation_manifest_sha256'):
-            evaluation_path = ROOT / 'artifacts/evaluation_manifest.json'
+            evaluation_path = ROOT / (metrics.get('evaluation_manifest_path') or 'artifacts/evaluation_manifest.json')
             current = evaluation_path.is_file() and hashlib.sha256(evaluation_path.read_bytes()).hexdigest() == metrics['evaluation_manifest_sha256']
         status = 'not_evaluated' if metrics is None else 'evaluated' if current else 'stale_checkpoint'
         def artifact(name):
@@ -187,6 +207,33 @@ def create_app(registry=None):
                 'training': training, 'dataset_manifest': artifact('dataset_manifest.json'),
                 'error_examples': errors,
                 'scope': ['PERSON', 'EMAIL', 'PHONE'], 'offset_unit': 'unicode_code_point'}
+
+    @app.get('/api/v1/evaluation/v3')
+    def evaluation_v3():
+        """v3 experiment summary (validation) and, once frozen and scored, holdout v3 results."""
+        def load(relative):
+            path = ROOT / relative
+            return json.loads(path.read_text(encoding='utf-8')) if path.is_file() else None
+        summary = load('artifacts/v3/experiments/summary.json') or {}
+        state = load('artifacts/v3/experiments/state.json') or {}
+        final = load('reports/v3/final_report.json')
+        policy = load('reports/v3/policy_selection.json')
+        split = load('artifacts/v3/split_manifest.json')
+        rows = [{k: v[k] for k in ['exp', 'variant', 'f1_mean', 'f1_std', 'recall_mean', 'precision_mean', 'seeds']}
+                for v in summary.values()]
+        curve = []
+        for v in summary.values():
+            if v['exp'] == 'E1' and v['variant'].startswith('base_'):
+                n = v['variant'][5:]
+                docs = split['splits']['train']['documents'] if n == 'full' and split else int(n) if n.isdigit() else None
+                if docs:
+                    curve.append({'documents': docs, 'f1': v['f1_mean']})
+        status = 'final' if final else 'validation_only' if rows else 'not_available'
+        return {'status': status, 'experiments': rows, 'decisions': state.get('decisions', []),
+                'learning_curve': sorted(curve, key=lambda x: x['documents']),
+                'holdout': final.get('holdout') if final else None,
+                'policy': {'selected_steps': policy['selected_steps']} if policy else None,
+                'slices': final.get('slices') if final else None}
 
     @app.get('/api/v1/evaluation/figures/{name}')
     def evaluation_figure(name: Literal['training_curves.png', 'test_f1_comparison.png']):

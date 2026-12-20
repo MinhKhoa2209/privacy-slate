@@ -1,0 +1,118 @@
+{
+  "decisions": [
+    {
+      "component": "aux_labels",
+      "kept": false,
+      "f1_gain": -0.0010263296697942126,
+      "recall_change": -0.0019019914969791163,
+      "baseline": "E1/base_full",
+      "candidate": "E2/aux_min",
+      "decided_at_utc": "2026-12-19T13:37:17.696769+00:00"
+    },
+    {
+      "component": "static_vectors",
+      "kept": true,
+      "f1_gain": 0.002152897930871922,
+      "recall_change": 0.0036921011411950033,
+      "baseline": "E1/base_full",
+      "candidate": "E3/vectors",
+      "decided_at_utc": "2026-12-20T03:38:42.200064+00:00"
+    },
+    {
+      "component": "pretrain",
+      "kept": false,
+      "f1_gain": -0.0017337966055894771,
+      "recall_change": 0.0008950548221078325,
+      "baseline": "E3/vectors",
+      "candidate": "E4/pretrain",
+      "decided_at_utc": "2026-12-20T05:36:06.042739+00:00"
+    },
+    {
+      "component": "schedule",
+      "kept": true,
+      "f1_gain": 0.00216029132711959,
+      "recall_change": 0.0008950548221078325,
+      "baseline": "E3/vectors",
+      "candidate": "E6/warmup_linear",
+      "decided_at_utc": "2026-12-20T07:01:52.750770+00:00"
+    },
+    {
+      "component": "augmentation",
+      "kept": false,
+      "f1_gain": -2.2487185366126816e-05,
+      "recall_change": 0.0022376370552696923,
+      "baseline": "E6/warmup_linear",
+      "candidate": "E7/augment",
+      "decided_at_utc": "2026-12-20T08:30:18.833137+00:00"
+    }
+  ],
+  "best": {
+    "spec": {
+      "arch": "tok2vec",
+      "width": 96,
+      "depth": 4,
+      "rows": [
+        5000,
+        1000,
+        2500,
+        2500
+      ],
+      "hidden": 64,
+      "vectors": true,
+      "pretrain": false,
+      "schedule": "warmup_linear",
+      "factory": "ner",
+      "mode": "primary",
+      "subset": "full",
+      "augment": false,
+      "dropout": 0.2,
+      "max_steps": 10000,
+      "eval_frequency": 1000,
+      "patience": 3000
+    },
+    "summary": {
+      "exp": "E6",
+      "variant": "warmup_linear",
+      "spec": {
+        "arch": "tok2vec",
+        "width": 96,
+        "depth": 4,
+        "rows": [
+          5000,
+          1000,
+          2500,
+          2500
+        ],
+        "hidden": 64,
+        "vectors": true,
+        "pretrain": false,
+        "schedule": "warmup_linear",
+        "factory": "ner",
+        "mode": "primary",
+        "subset": "full",
+        "augment": false,
+        "dropout": 0.2,
+        "max_steps": 10000,
+        "eval_frequency": 1000,
+        "patience": 3000
+      },
+      "seeds": [
+        42,
+        43
+      ],
+      "precision_mean": 0.985895162862833,
+      "recall_mean": 0.9853434772879839,
+      "f1_mean": 0.9856190915718904,
+      "f2_mean": 0.9854536682177651,
+      "precision_std": 0.0003009958984580279,
+      "recall_std": 0.0007911241678076699,
+      "f1_std": 0.00024536984037189507,
+      "f2_std": 0.0005728957247519073,
+      "per_seed_f1": [
+        0.9854455888938648,
+        0.985792594249916
+      ]
+    }
+  },
+  "finished_at_utc": "2026-12-20T08:30:18.835386+00:00"
+}

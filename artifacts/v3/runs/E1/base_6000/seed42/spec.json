@@ -1,0 +1,23 @@
+{
+ "arch": "tok2vec",
+ "width": 96,
+ "depth": 4,
+ "rows": [
+  5000,
+  1000,
+  2500,
+  2500
+ ],
+ "hidden": 64,
+ "vectors": false,
+ "pretrain": false,
+ "schedule": "constant",
+ "factory": "ner",
+ "mode": "primary",
+ "subset": 6000,
+ "augment": false,
+ "dropout": 0.2,
+ "max_steps": 10000,
+ "eval_frequency": 1000,
+ "patience": 3000
+}

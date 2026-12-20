@@ -1,0 +1,319 @@
+{
+ "documents": 3000,
+ "matching": "one-to-one exact start/end/label",
+ "PERSON": {
+  "tp": 1727,
+  "fp": 164,
+  "fn": 199,
+  "gold": 1926,
+  "predicted": 1891,
+  "precision": 0.9132734003172924,
+  "recall": 0.8966770508826584,
+  "f1": 0.9048991354466859,
+  "f2": 0.8999478895257946,
+  "overlap_recall": 0.9029075804776739,
+  "overlap_precision": 0.9196192490745637
+ },
+ "EMAIL": {
+  "tp": 1514,
+  "fp": 16,
+  "fn": 14,
+  "gold": 1528,
+  "predicted": 1530,
+  "precision": 0.9895424836601308,
+  "recall": 0.9908376963350786,
+  "f1": 0.9901896664486592,
+  "f2": 0.9905783826223502,
+  "overlap_recall": 0.9908376963350786,
+  "overlap_precision": 0.9895424836601308
+ },
+ "PHONE": {
+  "tp": 997,
+  "fp": 20,
+  "fn": 18,
+  "gold": 1015,
+  "predicted": 1017,
+  "precision": 0.9803343166175025,
+  "recall": 0.9822660098522168,
+  "f1": 0.9812992125984252,
+  "f2": 0.9818790624384479,
+  "overlap_recall": 0.9852216748768473,
+  "overlap_precision": 0.983284169124877
+ },
+ "micro": {
+  "tp": 4238,
+  "fp": 200,
+  "fn": 231,
+  "gold": 4469,
+  "predicted": 4438,
+  "precision": 0.9549346552501127,
+  "recall": 0.9483105840232714,
+  "f1": 0.9516110923992366,
+  "f2": 0.9496280362104509,
+  "overlap_recall": 0.9516670396061758,
+  "overlap_precision": 0.9583145561063542
+ },
+ "ci95": {
+  "PERSON": {
+   "precision": [
+    0.8980813300448697,
+    0.9281160497140127
+   ],
+   "recall": [
+    0.8704483480912628,
+    0.9202792894481592
+   ],
+   "f1": [
+    0.8891206894481705,
+    0.9196471718288055
+   ],
+   "f2": [
+    0.8782105654051757,
+    0.9199003513122901
+   ]
+  },
+  "EMAIL": {
+   "precision": [
+    0.9837193210396529,
+    0.9946165104300076
+   ],
+   "recall": [
+    0.9848283057077305,
+    0.9960214176498778
+   ],
+   "f1": [
+    0.9863465148133117,
+    0.9939195907044974
+   ],
+   "f2": [
+    0.9856954980093813,
+    0.9947549346829062
+   ]
+  },
+  "PHONE": {
+   "precision": [
+    0.9700400472426456,
+    0.9881308570155171
+   ],
+   "recall": [
+    0.9735833685585829,
+    0.989827626881253
+   ],
+   "f1": [
+    0.9740699200030748,
+    0.9872519354689165
+   ],
+   "f2": [
+    0.9744998694305519,
+    0.9884074858845541
+   ]
+  },
+  "micro": {
+   "precision": [
+    0.9477340792887323,
+    0.9615649014861815
+   ],
+   "recall": [
+    0.9358462671628746,
+    0.9592309044583894
+   ],
+   "f1": [
+    0.9442808928960499,
+    0.9585192603282204
+   ],
+   "f2": [
+    0.9392902406462442,
+    0.9589288296479788
+   ]
+  }
+ },
+ "slices": {
+  "locale=intl": {
+   "tp": 2198,
+   "fp": 117,
+   "fn": 110,
+   "gold": 2308,
+   "predicted": 2315,
+   "precision": 0.9494600431965443,
+   "recall": 0.9523396880415944,
+   "f1": 0.9508976854856154,
+   "f2": 0.9517623625184031,
+   "overlap_recall": 0.9540727902946274,
+   "overlap_precision": 0.9511879049676026
+  },
+  "document_format=unstructured": {
+   "tp": 1974,
+   "fp": 77,
+   "fn": 95,
+   "gold": 2069,
+   "predicted": 2051,
+   "precision": 0.962457337883959,
+   "recall": 0.9540840985983567,
+   "f1": 0.958252427184466,
+   "f2": 0.9557470707853201,
+   "overlap_recall": 0.957467375543741,
+   "overlap_precision": 0.9658703071672355
+  },
+  "has_primary_entities=True": {
+   "tp": 4238,
+   "fp": 147,
+   "fn": 231,
+   "gold": 4469,
+   "predicted": 4385,
+   "precision": 0.9664766248574687,
+   "recall": 0.9483105840232714,
+   "f1": 0.957307431669302,
+   "f2": 0.9518889537756615,
+   "overlap_recall": 0.9516670396061758,
+   "overlap_precision": 0.9698973774230331
+  },
+  "length=<1k": {
+   "tp": 2563,
+   "fp": 90,
+   "fn": 119,
+   "gold": 2682,
+   "predicted": 2653,
+   "precision": 0.9660761402186204,
+   "recall": 0.9556301267710664,
+   "f1": 0.9608247422680413,
+   "f2": 0.9577012181451312,
+   "overlap_recall": 0.9578672632363907,
+   "overlap_precision": 0.9683377308707124
+  },
+  "locale=us": {
+   "tp": 2040,
+   "fp": 83,
+   "fn": 121,
+   "gold": 2161,
+   "predicted": 2123,
+   "precision": 0.9609043805934998,
+   "recall": 0.944007403979639,
+   "f1": 0.9523809523809523,
+   "f2": 0.9473390916689886,
+   "overlap_recall": 0.9490976399814901,
+   "overlap_precision": 0.9660857277437588
+  },
+  "has_primary_entities=False": {
+   "tp": 0,
+   "fp": 53,
+   "fn": 0,
+   "gold": 0,
+   "predicted": 53,
+   "precision": 0.0,
+   "recall": null,
+   "f1": 0.0,
+   "f2": 0.0,
+   "overlap_recall": null,
+   "overlap_precision": 0.0
+  },
+  "document_format=structured": {
+   "tp": 2264,
+   "fp": 123,
+   "fn": 136,
+   "gold": 2400,
+   "predicted": 2387,
+   "precision": 0.9484708839547549,
+   "recall": 0.9433333333333334,
+   "f1": 0.9458951326509296,
+   "f2": 0.9443563860849253,
+   "overlap_recall": 0.9466666666666667,
+   "overlap_precision": 0.9518223711772099
+  },
+  "length=1k-3k": {
+   "tp": 1588,
+   "fp": 108,
+   "fn": 112,
+   "gold": 1700,
+   "predicted": 1696,
+   "precision": 0.9363207547169812,
+   "recall": 0.9341176470588235,
+   "f1": 0.9352179034157833,
+   "f2": 0.934557438794727,
+   "overlap_recall": 0.9394117647058824,
+   "overlap_precision": 0.941627358490566
+  },
+  "length=>=3k": {
+   "tp": 87,
+   "fp": 2,
+   "fn": 0,
+   "gold": 87,
+   "predicted": 89,
+   "precision": 0.9775280898876404,
+   "recall": 1.0,
+   "f1": 0.9886363636363636,
+   "f2": 0.9954233409610984,
+   "overlap_recall": 1.0,
+   "overlap_precision": 0.9775280898876404
+  }
+ },
+ "masking": {
+  "gold_entities": 4469,
+  "gold_entities_not_fully_masked": 216,
+  "gold_characters_left_original": 2193,
+  "documents_with_gold": 1912,
+  "documents_with_remaining_gold": 134,
+  "predicted_spans_without_gold_overlap": 183,
+  "non_gold_characters_selected": 2239,
+  "gold_entities_not_fully_masked_rate": 0.04833296039382412,
+  "documents_with_remaining_gold_rate_all_documents": 0.04466666666666667,
+  "documents_with_remaining_gold_rate_documents_with_gold": 0.0700836820083682,
+  "remaining_gold_by_label": {
+   "PERSON": 189,
+   "EMAIL": 12,
+   "PHONE": 15
+  },
+  "selection": "all resolved predicted spans; label-independent character coverage",
+  "scope": "annotated PERSON/EMAIL/PHONE only; not a privacy guarantee"
+ },
+ "errors": {
+  "PERSON": {
+   "missed_entity": 187,
+   "boundary_error": 12,
+   "wrong_label": 0,
+   "false_positive": 164
+  },
+  "EMAIL": {
+   "missed_entity": 12,
+   "boundary_error": 1,
+   "wrong_label": 1,
+   "false_positive": 16
+  },
+  "PHONE": {
+   "missed_entity": 15,
+   "boundary_error": 3,
+   "wrong_label": 0,
+   "false_positive": 20
+  }
+ },
+ "training_scores": {
+  "ents_f": 0.9516110924,
+  "ents_p": 0.9549346553,
+  "ents_r": 0.948310584,
+  "ents_per_type": {
+   "EMAIL": {
+    "p": 0.9895424837,
+    "r": 0.9908376963,
+    "f": 0.9901896664
+   },
+   "PERSON": {
+    "p": 0.9132734003,
+    "r": 0.8966770509,
+    "f": 0.9048991354
+   },
+   "PHONE": {
+    "p": 0.9803343166,
+    "r": 0.9822660099,
+    "f": 0.9812992126
+   }
+  },
+  "aux_ents_f": 0.9516110924,
+  "ner_loss": 227.2519683838
+ },
+ "inference_seconds_validation": 5.59,
+ "labels_in_model": [
+  "EMAIL",
+  "PERSON",
+  "PHONE"
+ ],
+ "train_seconds": 3015
+}

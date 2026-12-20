@@ -1,0 +1,35 @@
+{
+  "model_version": "ner-745f3e7a2fae",
+  "checkpoint_sha256": "745f3e7a2faebcbbcb190ac3460c5178e100ea5e48566573903bc14c92f5bea2",
+  "engine_source_hashes": {
+    "configs/rules.json": "ba400f226bba256052befa58b35a2ccddfec29fda6cbb7f0d235d6b6a2782823",
+    "backend/app/nlp/detectors.py": "a8064429284fb9dfeba5a59d962cd55bb191b3b341c14e50ff8a0c2f705c690e",
+    "backend/app/nlp/policies.py": "5bc1dfe21967793789a7f2b1c0f5a7328659b2d508f95ba777ce7c0cd51431f3",
+    "backend/app/nlp/engine.py": "c62b242753cca6dfa720a5ed0c16fb3e1a3f935be679765dade376eca8c7c144",
+    "backend/app/nlp/span_resolver.py": "216c29e24bafb4d2fdab120ed267b89b2191c7675a7827ef93321c00bc306e54",
+    "backend/app/nlp/postprocess.py": "d6203d636104634f402fb31fcb5bb57b8cd8fbf4b6e62a1b4dd595737f908567",
+    "configs/v3/person_denylist.json": "d10debf47536b70e3663e0ff90e2e51c56e020cc492fa346d2eb25538a19e108"
+  },
+  "policy_selection_sha256": "601006178dcb7c09899c131d1e14c18209c96397b7708ba000b5898a24a239d4",
+  "label_policy_sha256": "fdcfd9fa1629e94d291e3c3aa63a79f172c824c719c1a7e0f3474839db5f3f4c",
+  "holdout_manifest_sha256": "8526c5c8ab16db11e2591ad2715a9e37e8753584297729d654c0b72537737d53",
+  "frozen_at_utc": "2026-12-20T09:19:02.150430+00:00",
+  "sanitization": {
+    "sanitized_at_utc": "2026-12-20T10:49:36.175365+00:00",
+    "from_checkpoint_sha256": "17110590aaa29d7f38c57d666e1a6b2980369bdb0d1fe99a6fdc09d12390ce24",
+    "from_model_version": "ner-17110590aaa2",
+    "removed_strings": 2,
+    "removed_kind": "secret-like strings (sample API keys) in vocab/strings.json, from synthetic training text",
+    "prediction_equality": {
+      "validation_v3": {
+        "documents": 3000,
+        "identical_predictions": true
+      },
+      "holdout_v3": {
+        "documents": 3000,
+        "identical_predictions": true
+      }
+    },
+    "note": "string store only; weights, vectors and predictions unchanged, so holdout metrics are unchanged"
+  }
+}

@@ -23,3 +23,12 @@ frontend/*.tsbuildinfo
 artifacts/release_manifest.json
 reports/delivery_package.json
 reports/package_rehearsal.json
+
+# v3 experiments: models, caches and large intermediates stay local
+artifacts/v3/runs/**/model-best/
+artifacts/v3/runs/**/model-last/
+artifacts/v3/pretrain/
+artifacts/v3/smoke/
+artifacts/v3/vectors/spacy/
+data/pretrain/
+run_local/
