@@ -1,71 +1,86 @@
 # Privacy Slate
 
-Web app NLP local để rà soát và thay thế **PERSON / EMAIL / PHONE** trong văn bản tiếng Anh. UI tiếng Việt; chọn từng occurrence; preview, clipboard và TXT. Model spaCy NER **train từ đầu**, inference trên CPU.
+[![Validate Privacy Slate](https://github.com/MinhKhoa2209/privacy-slate/actions/workflows/ci.yml/badge.svg)](https://github.com/MinhKhoa2209/privacy-slate/actions/workflows/ci.yml)
 
-## Chạy từ repo
+Ứng dụng web chạy cục bộ giúp phát hiện và che **tên người (PERSON), email (EMAIL) và số điện thoại (PHONE)** trong văn bản tiếng Anh trước khi chia sẻ. Giao diện tiếng Việt. Người dùng rà soát từng vị trí trước khi xuất kết quả.
 
-Cần Python 3.12 x64; Node 22.12+ nhánh 22 hoặc 24.x để build frontend lần đầu.
+- **Tự huấn luyện hoàn toàn:** model spaCy NER và word vectors đều train từ đầu, không dùng trọng số pretrained bên ngoài.
+- **Chạy offline trên CPU:** không cần GPU, Internet, database hay dịch vụ bên ngoài. Văn bản chỉ nằm trong bộ nhớ của phiên làm việc.
+- **Đánh giá chặt chẽ:** mọi lựa chọn được thực hiện trên validation; tập holdout bị khóa trước khi thí nghiệm và chỉ được chấm một lần.
+
+## Kết quả
+
+Đo trên **holdout v3**: 3.000 document, 5.433 entity gán nhãn, tách biệt theo UID với dữ liệu train/validation.
+
+| Hệ thống | Precision | Recall | F1 | CI 95% của F1 |
+|---|---:|---:|---:|---:|
+| **v3, chế độ Cân bằng (mặc định)** | 98,75% | 98,53% | **98,64%** | 98,31–98,94% |
+| v3, Ưu tiên chính xác | 98,85% | 98,45% | 98,65% | 98,33–98,96% |
+| v3, Ưu tiên che đủ | 96,61% | 99,04% | 97,81% | 97,34–98,21% |
+| v2 (bản trước) | 95,09% | 88,72% | 91,79% | 91,01–92,57% |
+| Chỉ dùng regex | 99,70% | 37,27% | 54,26% | 52,65–55,62% |
+
+- So với v2, F1 tăng **+6,84 điểm** (paired bootstrap, CI 95%: +6,14 đến +7,55); recall tăng +9,81 điểm.
+- F1 theo nhãn: PERSON 97,85%, EMAIL 99,59%, PHONE 99,51%.
+- Độ trễ p95 của API ≤ 30 ms với văn bản 3.000 ký tự trên CPU (ngân sách 150 ms).
+
+Số liệu đo trên dữ liệu synthetic, nên chưa đảm bảo hiệu năng tương đương trên văn bản thực. Xem [báo cáo huấn luyện và đánh giá v3](reports/training_evaluation_v3.md) và [model card](reports/model_card.md).
+
+## Tính năng
+
+- Phát hiện PERSON, EMAIL, PHONE với ba mức độ nhạy: *Ưu tiên che đủ*, *Cân bằng*, *Ưu tiên chính xác*.
+- Rà soát từng vị trí: chọn hoặc bỏ chọn theo nhóm hay từng lần xuất hiện, xóa vùng nhận nhầm, tự đánh dấu vùng bị bỏ sót.
+- Ba kiểu che: placeholder (`[PERSON_1]`), che một phần (`j***@gmail.com`), hoặc giá trị giả nhất quán.
+- Nhập file TXT, sao chép bản đã che, tải về dạng TXT.
+- Trang *Đánh giá* hiển thị số liệu, ablation và kết quả holdout kèm khoảng tin cậy.
+
+## Bắt đầu nhanh
+
+Yêu cầu: Python 3.12 (x64). Node.js 22.12+ hoặc 24.x chỉ cần cho lần build giao diện đầu tiên.
 
 ```powershell
 git clone https://github.com/MinhKhoa2209/privacy-slate.git
 cd privacy-slate
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-runtime.lock.txt
-cd frontend
-npm ci
-npm run build
-cd ..
+cd frontend; npm ci; npm run build; cd ..
 .\.venv\Scripts\python.exe backend\scripts\run_app.py --production --open
 ```
 
-Mở http://127.0.0.1:8000/workspace. Checkpoint `artifacts/ner/model-best` được lưu trong repo. Sau setup/build, demo không cần Node, GPU hay tải model từ Internet. Ctrl+C dừng server do helper tạo.
+Ứng dụng mở tại http://127.0.0.1:8000/workspace. Checkpoint đã có sẵn trong `artifacts/ner/`. Nhấn Ctrl+C để dừng server.
 
-Phát triển giao diện: `run_app.py --open` dùng Vite ở 5173 và API ở 8000. Không có database, analytics hoặc lưu text vào localStorage/sessionStorage.
+Khi phát triển giao diện, chạy `run_app.py --open`: Vite phục vụ frontend ở cổng 5173, API ở cổng 8000. Cách dùng chi tiết có trong [hướng dẫn sử dụng](user_guide.md).
 
-## Kết quả v3 (20/12/2026)
+## Kiến trúc
 
-Model `ner-745f3e7a2fae` tự train từ đầu (word vectors cũng tự train, không dùng trọng số ngoài) trên 93.248 document. Cấu hình và hậu xử lý được chọn **chỉ trên validation v3** theo quy tắc khai báo trước; holdout v3 được khóa trước mọi thí nghiệm và chấm **một lần** sau khi đóng băng.
+```
+Văn bản ─► FastAPI ─► spaCy NER (tự train) ─► rule theo độ nhạy ─► danh sách span
+                                                                     │
+React UI ◄── bản xem trước đã che ◄── pseudonymizer ◄── lựa chọn của người dùng
+```
 
-Holdout v3: **3.000 document / 5.433 gold entity** (mỗi UID một document; fax tính là PHONE):
+| Thư mục | Nội dung |
+|---|---|
+| `backend/` | API FastAPI, engine NLP, script train/đánh giá, test |
+| `frontend/` | Giao diện React + Vite, unit test và E2E (Playwright) |
+| `configs/` | Label policy, rule, quy tắc chọn thí nghiệm |
+| `artifacts/` | Checkpoint đang dùng, manifest dữ liệu và thí nghiệm |
+| `reports/` | Kết quả đánh giá dạng JSON |
+| `docs/` | Tài liệu dự án |
 
-| Hệ thống | Precision | Recall | F1 | CI 95% F1 |
-|---|---:|---:|---:|---:|
-| **v3 (chế độ Cân bằng)** | 98,75% | 98,53% | **98,64%** | 98,31–98,94% |
-| v3 Ưu tiên chính xác | 98,85% | 98,45% | 98,65% | 98,33–98,96% |
-| v3 Ưu tiên che đủ | 96,61% | 99,04% | 97,81% | 97,34–98,21% |
-| Hệ thống v2 cũ, cùng holdout | 95,09% | 88,72% | 91,79% | 91,01–92,57% |
-| Regex | 99,70% | 37,27% | 54,26% | 52,65–55,62% |
+Chi tiết: [kiến trúc](architecture.md), [API](api.md).
 
-v3 hơn v2 **+6,84 điểm F1** (paired bootstrap, CI 95% +6,14 đến +7,55 điểm). Chi tiết, ablation và giới hạn: [training_evaluation_v3.md](reports/training_evaluation_v3.md), [model card](reports/model_card.md), [quy trình v3](training_v3.md). Kết quả trên dữ liệu synthetic; output vẫn cần người rà soát.
+## Phương pháp huấn luyện và đánh giá
 
-## Kết quả v2 (lịch sử, 03/12/2026)
+1. **Dữ liệu:** [NVIDIA Nemotron-PII](https://huggingface.co/datasets/nvidia/Nemotron-PII) (tiếng Anh, synthetic, CC BY 4.0). Train 93.248 document, validation 3.000, holdout 3.000. Các tập tách theo UID, group và near-duplicate.
+2. **Quy ước nhãn:** số fax tính là PHONE; danh xưng ("Dr.", "Nurse") không thuộc PERSON.
+3. **Khóa holdout** bằng manifest và commit trước mọi thí nghiệm.
+4. **Thí nghiệm** trên validation, 2 seed, theo quy tắc khai báo trước trong `configs/v3/selection_rule.json`. Giữ lại: train toàn bộ dữ liệu, word vectors tự train, lịch learning rate warmup + linear decay. Loại bỏ: nhãn phụ, pretrain tok2vec, augmentation.
+5. **Đóng băng** model `ner-745f3e7a2fae`, sau đó chấm holdout **một lần**.
 
-Checkpoint NER v2: `ner-6e39eb3b0f24` (lưu tại `artifacts/history/v2/`), train GPU 6.000 document; 12 epoch, chọn epoch 7 bằng validation F1 93,97%. V2 chọn policy kết hợp trên **validation**: F1 hybrid 94,44% so với v1 83,98% trên cùng validation.
+Lệnh tái lập từng bước có trong [quy trình huấn luyện v3](training_v3.md).
 
-Bảng dưới đo trên **holdout mới 1.000 document / 1781 gold entity**, loại toàn bộ UID/group của train/validation/test v1 trước khi lấy mẫu. V1 và v2 được so trên cùng holdout này:
-
-| Phương pháp | Precision | Recall | Exact micro F1 |
-|---|---:|---:|---:|
-| Regex v2 | 99,03% | 34,36% | 51,02% |
-| NER gốc | 96,16% | 91,30% | 93,66% |
-| Hybrid v2 | 96,46% | 91,80% | 94,07% |
-| Hybrid v1 đối chiếu | 82,29% | 92,87% | 87,26% |
-
-V2 cải thiện Precision/F1 nhưng Recall thấp hơn v1. Đây là phương án tốt nhất trong các policy đã thử trên validation, chưa phải bằng chứng tối ưu toàn cục hoặc generalization trên dữ liệu thực. Điểm NER 94,18% và hybrid 87,13% của **test v1 cũ** nằm trong lịch sử; không so trực tiếp hai test khác nhau để kết luận cải thiện.
-
-Dataset: [NVIDIA Nemotron-PII](https://huggingface.co/datasets/nvidia/Nemotron-PII), English synthetic, card CC BY 4.0. Raw Parquet thực tế có 200.000 records tại revision đã pin. [Dataset card](reports/dataset_card.md) và [nguồn/license](THIRD_PARTY_NOTICES.md).
-
-## Tài liệu
-
-- [Rà soát v2, đánh đổi và quy trình đánh giá](review_2026-12-03.md)
-- [Báo cáo training/evaluation](reports/training_evaluation.md) · [model card](reports/model_card.md)
-- [Báo cáo đồ án](project_report.md) · [kịch bản trình bày](presentation_script.md) · [Q&A](defense_qa.md)
-- [Sử dụng](user_guide.md) · [training](training.md) · [API](api.md) · [kiến trúc](architecture.md)
-- [Bàn giao](handoff.md) · [kế hoạch ban đầu](plan.md)
-
-Toàn bộ tài liệu Markdown của dự án nằm trong `docs/`. GitHub nhận diện `docs/README.md` làm README. File gốc của dataset và thư viện được giữ nguyên trong các thư mục cài đặt/dữ liệu không đưa lên Git.
-
-## Kiểm thử và tái lập
+## Kiểm thử
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements-dev.lock.txt
@@ -76,12 +91,24 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-Kiểm chứng production/offline dùng config `frontend/playwright.production.config.ts` và env CPU-only theo [hướng dẫn bàn giao](handoff.md). Dữ liệu raw/processed/benchmark được tải/tạo lại bằng scripts, không push dataset lớn. Training GPU dùng `requirements-gpu.lock.txt`; không cần các gói GPU để chạy app.
+CI chạy toàn bộ kiểm thử và quality gate trên Windows và Ubuntu cho mỗi push và pull request.
 
-## Cấu trúc và phạm vi
+## Giới hạn
 
-`backend/` API, engine, train/evaluation scripts và tests; `frontend/` React source; `configs/` policy/mapping; `artifacts/` checkpoint và manifests; `reports/` bằng chứng JSON/biểu đồ; `docs/` toàn bộ tài liệu.
+- Chỉ hỗ trợ ba nhãn và văn bản tiếng Anh. Địa chỉ, số tài khoản, mật khẩu hay ngữ cảnh nhận dạng khác sẽ không được che.
+- Model đánh giá trên dữ liệu synthetic. Luôn rà soát kết quả trước khi chia sẻ.
+- Cùng một chuỗi nhận cùng placeholder, nhưng điều đó không xác nhận chúng thuộc cùng một người.
 
-Virtualenv, node_modules, cache, dataset lớn, smoke runs, model-last và ZIP được loại khỏi Git. Bản ZIP demo được tạo riêng bằng `package_demo.py`, bao gồm cả model-last và build sẵn.
+## Tài liệu
 
-App chỉ hỗ trợ ba nhãn English. Địa chỉ, tài khoản, mật khẩu và ngữ cảnh nhận dạng có thể vẫn còn. Cùng chuỗi dùng cùng placeholder, không xác nhận cùng danh tính. Hãy rà soát trước khi chia sẻ.
+| Chủ đề | Tài liệu |
+|---|---|
+| Sử dụng | [Hướng dẫn sử dụng](user_guide.md) · [API](api.md) |
+| Kỹ thuật | [Kiến trúc](architecture.md) · [Quy trình huấn luyện v3](training_v3.md) · [Kế hoạch nâng cấp v3](enhancement_plan_v3.md) |
+| Kết quả | [Báo cáo đánh giá v3](reports/training_evaluation_v3.md) · [Model card](reports/model_card.md) · [Dataset card](reports/dataset_card.md) |
+| Bảo vệ đồ án | [Báo cáo đồ án](project_report.md) · [Kịch bản trình bày](presentation_script.md) · [Hỏi đáp v3](defense_qa_v3.md) |
+| Lịch sử v2 | [Báo cáo đánh giá v2](reports/training_evaluation.md) · [Rà soát v2](review_2026-12-03.md) |
+
+## Giấy phép và nguồn
+
+Nguồn dữ liệu và thư viện bên thứ ba được liệt kê trong [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
