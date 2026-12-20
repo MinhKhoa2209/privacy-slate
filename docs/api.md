@@ -9,7 +9,6 @@ Base URL: `http://127.0.0.1:8000/api/v1`. Schema đầy đủ tại `/docs` ho�
 | `POST /render` | Thay các occurrence được chọn, trả text và counts |
 | `GET /evaluation` | Audit dataset và metrics thật nếu đã đánh giá |
 | `GET /examples` | Ví dụ synthetic để điền vào UI |
-| `GET /evaluation/figures/{name}` | PNG theo whitelist `training_curves.png` / `test_f1_comparison.png`; không cho đọc đường dẫn tùy ý |
 
 Ví dụ input analyze:
 

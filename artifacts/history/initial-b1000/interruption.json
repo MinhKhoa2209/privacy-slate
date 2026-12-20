@@ -1,6 +1,0 @@
-{
-  "status": "interrupted",
-  "reason": "restart from scratch with batch_tokens=4000 after train-only throughput profiling",
-  "test_evaluated_before_restart": false,
-  "not_a_deployment_checkpoint": true
-}

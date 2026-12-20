@@ -67,7 +67,7 @@ Trên cùng holdout mới, FP hybrid giảm 356 → 60, F1 tăng 87,26% → 94,0
 
 Test v1 cũ có NER 94,18%, hybrid 87,13%; các số đó được giữ trong lịch sử. Không so trực tiếp F1 giữa hai tập test khác nhau để kết luận cải thiện. V1 đã gợi ý giả thuyết cải tiến; v2 được chọn trên validation và chỉ đo holdout mới sau khi khóa policy. Cần holdout khác nếu tiếp tục dùng lỗi v2 để tối ưu.
 
-Chi tiết theo nhãn, coverage, biểu đồ và ví dụ lỗi: [training_evaluation.md](reports/training_evaluation.md), [review v2](review_2026-12-03.md).
+Chi tiết theo nhãn, coverage và ví dụ lỗi: [training_evaluation_v3.md](reports/training_evaluation_v3.md).
 
 ## 7. Giao diện, quyền riêng tư và kiểm thử
 
@@ -75,19 +75,17 @@ Workspace cho nhập/ví dụ, highlight, nhóm và chọn từng occurrence, pr
 
 Không database, analytics, localStorage/sessionStorage hay gọi AI ngoài. Payload không đưa vào log lỗi; response no-store. Nội dung giữ trong memory khi chuyển hai trang; reset xóa trạng thái app. Clipboard hoặc memory hệ điều hành không được hứa xóa an toàn.
 
-Test correctness gồm resolver, mapping, pseudonymizer, API, Unicode/CRLF, chống response cũ, clipboard/TXT, giới hạn input, 503/500 và trạng thái chưa có report. Browser happy path dùng checkpoint thật; fault injection chỉ tái hiện lỗi. Kết quả kiểm chứng cuối nằm trong [final_verification.json](../reports/final_verification.json).
+Test correctness gồm resolver, mapping, pseudonymizer, API, Unicode/CRLF, chống response cũ, clipboard/TXT, giới hạn input, 503/500 và trạng thái chưa có report. Browser happy path dùng checkpoint thật; fault injection chỉ tái hiện lỗi. Kết quả kiểm chứng cuối nằm trong [final_verification.json](../reports/v3/final_verification.json).
 
 ## 8. CPU, hiệu năng và kết nối
 
-CPU/GPU cho cùng ordered spans trên 1.000 validation và bốn ví dụ demo: **1.004/1.004 khớp**, trên môi trường đã kiểm tra. Đây là parity của dự đoán trên tập kiểm tra, không bảo đảm bit-identical floating-point ở mọi máy.
-
-Độ trễ CPU qua loopback trên AMD Ryzen 5 5600H, một client, 30 request mỗi endpoint/kích thước sau 3 warm-up: analyze 1.000 ký tự p50/p95 24,46/48,29 ms; 3.000 ký tự 58,80/76,79 ms. Hai đoạn synthetic lặp chưa đại diện tải concurrent hoặc phân phối text thực tế. [latency.md](reports/latency.md) lưu điều kiện và [latency.json](../reports/latency.json) lưu từng lần đo.
+Độ trễ v3 qua loopback HTTP, một client, 30 request mỗi kích thước và mức độ nhạy sau 3 warm-up, trên CPU x86_64: 1.000 ký tự p95 11–13 ms; 3.000 ký tự p95 27–30 ms (ngân sách 150 ms). Văn bản đo là synthetic lặp, chưa đại diện tải concurrent. Từng lần đo nằm trong [latency.json](../reports/v3/latency.json).
 
 Bản production dùng FastAPI phục vụ cả React build, chạy bằng Python runtime trên CPU. Đã kiểm chứng trong env không có CuPy, với network guard chặn DNS/connect ngoài loopback ở backend và route guard tương ứng trong browser. Đây là mô phỏng thiếu Internet ở phạm vi app/process; không tắt adapter Windows. Cài dependency ban đầu vẫn cần nguồn package/cached wheel.
 
 ## 9. Bàn giao và tái lập
 
-Source, build frontend, model-best/model-last, training logs/config, manifests, metrics, cards, screenshots, ví dụ synthetic và tài liệu nằm trong bộ ZIP demo. Dataset lớn, virtualenv và node_modules được loại. ZIP có file inventory/checksum và SHA-256 bên ngoài. Đọc [handoff.md](handoff.md) để cài runtime và khởi chạy từ bản giải nén.
+Source, build frontend, model-best/model-last, training logs/config, manifests, metrics, cards, screenshots, ví dụ synthetic và tài liệu nằm trong bộ ZIP demo. Dataset lớn, virtualenv và node_modules được loại. ZIP có file inventory/checksum và SHA-256 bên ngoài. Cách cài runtime và khởi chạy: xem [README](README.md).
 
 ## 10. Giới hạn và hướng phát triển
 

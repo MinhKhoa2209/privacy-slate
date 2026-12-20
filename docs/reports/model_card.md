@@ -32,4 +32,4 @@ So với hệ thống v2 trên cùng holdout: ΔF1 +6.84 điểm (CI 95% 6.14–
 - Chỉ tiếng Anh; phục vụ PERSON/EMAIL/PHONE. Output luôn cần người rà soát.
 - Ít seed; validation (official train) và holdout (official test) có phân bố PERSON khác nhau.
 
-Chi tiết: [training_evaluation_v3.md](training_evaluation_v3.md). Bản v2: [training_evaluation.md](training_evaluation.md).
+Chi tiết: [training_evaluation_v3.md](training_evaluation_v3.md).

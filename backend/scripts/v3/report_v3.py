@@ -115,7 +115,7 @@ def write_model_card(train, final, split, holdout, policy, latency, state):
           '- Dữ liệu synthetic một nguồn (NVIDIA Nemotron-PII, CC BY 4.0); chưa đánh giá trên văn bản thật độc lập.',
           '- Chỉ tiếng Anh; phục vụ PERSON/EMAIL/PHONE. Output luôn cần người rà soát.',
           '- Ít seed; validation (official train) và holdout (official test) có phân bố PERSON khác nhau.', '',
-          'Chi tiết: [training_evaluation_v3.md](training_evaluation_v3.md). Bản v2: [training_evaluation.md](training_evaluation.md).']
+          'Chi tiết: [training_evaluation_v3.md](training_evaluation_v3.md).']
     (ROOT / 'docs/reports/model_card.md').write_text('\n'.join(x for x in M if x is not None) + '\n', encoding='utf-8')
     print('wrote docs/reports/model_card.md')
 

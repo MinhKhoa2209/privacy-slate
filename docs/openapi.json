@@ -97,6 +97,45 @@
         }
       }
     },
+    "/api/v1/annotate": {
+      "post": {
+        "summary": "Annotate Spans",
+        "description": "Assign IDs/groups/placeholders to a reviewed span list (e.g. after manual edits).\nStateless; the server never stores the text. Overlaps are rejected, not resolved.",
+        "operationId": "annotate_spans_api_v1_annotate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnnotateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnnotateResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/evaluation": {
       "get": {
         "summary": "Evaluation",
@@ -113,41 +152,17 @@
         }
       }
     },
-    "/api/v1/evaluation/figures/{name}": {
+    "/api/v1/evaluation/v3": {
       "get": {
-        "summary": "Evaluation Figure",
-        "operationId": "evaluation_figure_api_v1_evaluation_figures__name__get",
-        "parameters": [
-          {
-            "name": "name",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "enum": [
-                "training_curves.png",
-                "test_f1_comparison.png"
-              ],
-              "type": "string",
-              "title": "Name"
-            }
-          }
-        ],
+        "summary": "Evaluation V3",
+        "description": "v3 experiment summary (validation) and, once frozen and scored, holdout v3 results.",
+        "operationId": "evaluation_v3_api_v1_evaluation_v3_get",
         "responses": {
           "200": {
             "description": "Successful Response",
             "content": {
               "application/json": {
                 "schema": {}
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
               }
             }
           }
@@ -189,6 +204,16 @@
             ],
             "title": "Mode",
             "default": "hybrid"
+          },
+          "sensitivity": {
+            "type": "string",
+            "enum": [
+              "balanced",
+              "recall",
+              "precision"
+            ],
+            "title": "Sensitivity",
+            "default": "balanced"
           }
         },
         "additionalProperties": false,
@@ -215,6 +240,16 @@
               "regex"
             ],
             "title": "Mode"
+          },
+          "sensitivity": {
+            "type": "string",
+            "enum": [
+              "balanced",
+              "recall",
+              "precision"
+            ],
+            "title": "Sensitivity",
+            "default": "balanced"
           },
           "offset_unit": {
             "type": "string",
@@ -247,6 +282,65 @@
           "warnings"
         ],
         "title": "AnalyzeResponse"
+      },
+      "AnnotateRequest": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 10000,
+            "minLength": 1,
+            "title": "Text"
+          },
+          "document_hash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Document Hash"
+          },
+          "spans": {
+            "items": {
+              "$ref": "#/components/schemas/SpanDraft"
+            },
+            "type": "array",
+            "maxItems": 500,
+            "title": "Spans"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "text",
+          "document_hash",
+          "spans"
+        ],
+        "title": "AnnotateRequest"
+      },
+      "AnnotateResponse": {
+        "properties": {
+          "document_hash": {
+            "type": "string",
+            "title": "Document Hash"
+          },
+          "offset_unit": {
+            "type": "string",
+            "const": "unicode_code_point",
+            "title": "Offset Unit",
+            "default": "unicode_code_point"
+          },
+          "spans": {
+            "items": {
+              "$ref": "#/components/schemas/Entity"
+            },
+            "type": "array",
+            "title": "Spans"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "document_hash",
+          "spans"
+        ],
+        "title": "AnnotateResponse"
       },
       "Entity": {
         "properties": {
@@ -285,7 +379,16 @@
             "title": "Placeholder"
           },
           "confidence": {
-            "type": "null",
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Confidence"
           }
         },
@@ -352,6 +455,16 @@
             "type": "array",
             "maxItems": 500,
             "title": "Selected Ids"
+          },
+          "style": {
+            "type": "string",
+            "enum": [
+              "placeholder",
+              "partial",
+              "surrogate"
+            ],
+            "title": "Style",
+            "default": "placeholder"
           }
         },
         "additionalProperties": false,
@@ -405,6 +518,51 @@
           "warnings"
         ],
         "title": "RenderResponse"
+      },
+      "SpanDraft": {
+        "properties": {
+          "start": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Start"
+          },
+          "end": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "End"
+          },
+          "label": {
+            "$ref": "#/components/schemas/EntityType"
+          },
+          "detectors": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "ner:self-trained",
+                "regex:email-v2",
+                "regex:phone-context-v2",
+                "regex:phone-context-v3",
+                "postprocess:field-cue",
+                "postprocess:propagation",
+                "postprocess:strip-title",
+                "regex:email-v1",
+                "regex:phone-v1",
+                "manual"
+              ]
+            },
+            "type": "array",
+            "maxItems": 8,
+            "title": "Detectors"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "start",
+          "end",
+          "label"
+        ],
+        "title": "SpanDraft"
       },
       "SpanRef": {
         "properties": {
