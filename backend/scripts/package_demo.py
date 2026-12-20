@@ -14,10 +14,9 @@ def main():
     release_date = datetime.now(timezone(timedelta(hours=7))).date()
     parser.add_argument('--output', type=Path, default=ROOT/f'releases/privacy-slate-demo-{release_date}.zip')
     args = parser.parse_args()
-    v3 = ROOT/'reports/v3/final_verification.json'
-    verification = json.loads((v3 if v3.exists() else ROOT/'reports/final_verification.json').read_text(encoding='utf-8'))
+    verification = json.loads((ROOT/'reports/v3/final_verification.json').read_text(encoding='utf-8'))
     if verification['status'] != 'passed':
-        raise ValueError('Run verify_v3.py (or verify_handoff.py for v2) successfully before packaging.')
+        raise ValueError('Run backend/scripts/v3/verify_v3.py successfully before packaging.')
     lock = json.loads((ROOT/'frontend/package-lock.json').read_text(encoding='utf-8'))
     notices = []
     for relative, metadata in sorted(lock.get('packages', {}).items()):
@@ -50,7 +49,7 @@ def main():
         if relative in {'reports/delivery_package.json', 'reports/package_rehearsal.json'}:
             return
         files[relative] = path.read_bytes()
-    for name in ['docs/README.md', 'docs/plan.md', 'pyproject.toml', '.editorconfig', '.gitattributes', '.gitignore', '.env.example', 'docs/THIRD_PARTY_NOTICES.md']:
+    for name in ['docs/README.md', 'pyproject.toml', '.editorconfig', '.gitattributes', '.gitignore', '.env.example', 'docs/THIRD_PARTY_NOTICES.md']:
         add(ROOT/name)
     for path in ROOT.glob('requirements-*'):
         add(path)

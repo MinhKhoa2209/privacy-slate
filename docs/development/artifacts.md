@@ -1,12 +1,11 @@
 # Artifact có nguồn gốc rõ ràng
 
-- `dataset_manifest.json`: revision, URL, SHA-256 và dung lượng file gốc đã tải.
-- `preprocessing_audit.json`: đếm toàn bộ nguồn, lỗi annotation, duplicate, entity sau mapping.
-- `split_manifest.json`: seed, UID từng tập, checksum JSONL/DocBin và manifest nguồn.
-- `gpu_environment.json`: kiểm tra môi trường GPU trước đây, không phải kết quả chất lượng.
-- `engine_manifest.json`: trạng thái triển khai và đường dẫn checkpoint dự kiến.
-- `ner-smoke/`: checkpoint thử pipeline GPU trên 16 mẫu thật; bị API từ chối dùng làm model dự án.
-- `ner/`: chỉ xuất hiện sau training chính thức; gồm model-best/model-last, history, training_manifest.
-- `metrics.json`: chỉ được tạo sau đánh giá checkpoint chính thức trên test, so sánh regex/NER/hybrid.
+- `dataset_manifest.json`: revision, URL, SHA-256 và dung lượng file Parquet gốc.
+- `preprocessing_audit.json`: thống kê kiểm tra dataset gốc (lỗi annotation, duplicate, entity sau mapping); trang Đánh giá hiển thị.
+- `split_manifest.json`, `evaluation_manifest.json`: UID của các tập v1/v2 cũ; test holdout v3 dùng để chứng minh tách biệt.
+- `metrics.json`, `error_examples.json`: kết quả holdout v3 của checkpoint đang dùng, hiển thị trên trang Đánh giá.
+- `ner/`: checkpoint đang phục vụ (`model-best`) và `training_manifest.json`.
+- `history/v2/`: checkpoint v2, baseline so sánh trên holdout v3.
+- `v3/`: manifest holdout/split/vectors, freeze manifest và kết quả từng thí nghiệm (`experiments/`, `runs/`).
 
-Không tạo metric giả hoặc tự đánh dấu model ready khi chưa có checkpoint hợp lệ. Các artifact chứa trọng số lớn được bỏ khỏi Git.
+Không tạo metric giả hoặc tự đánh dấu model ready khi chưa có checkpoint hợp lệ. Trọng số của các run thí nghiệm không đưa lên Git.

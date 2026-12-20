@@ -1,7 +1,0 @@
-{
-  "version": "exact-entity-v1",
-  "labels": ["PERSON", "EMAIL", "PHONE"],
-  "matching": "one-to-one exact (start, end, label)",
-  "report": ["per_label_precision_recall_f1", "micro_precision_recall_f1", "gold_counts", "prediction_counts"],
-  "human_selection": "not included in model metrics"
-}

@@ -19,4 +19,4 @@ OpenAPI tương tác: http://127.0.0.1:8000/docs. Kiểm thử: `.\.venv\Scripts
 
 API chưa có database, đăng nhập, upload tài liệu hoặc lưu lịch sử. Các request văn bản được xử lý trong bộ nhớ. NER chưa train đầy đủ thì hybrid và health trả 503; chế độ regex phải được chọn rõ ràng.
 
-Chi tiết: [API contract](../api.md), [kiến trúc](../architecture.md), [hướng dẫn training](../training.md).
+Chi tiết: [API contract](../api.md), [kiến trúc](../architecture.md), [quy trình huấn luyện v3](../training_v3.md).

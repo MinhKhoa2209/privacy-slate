@@ -160,7 +160,6 @@ h3 { font-size: 14px; font-weight: 600; color: #5b657d; }
 .detail-list { margin: 19px 0 0; font-size: 12px; line-height: 1.8; }
 .detail-list > div { display: grid; grid-template-columns: 145px 1fr; gap: 12px; border-bottom: 1px solid #f1f2f6; padding: 10px 0; }
 dt { color: #9ba2b3; } dd { margin: 0; color: #747e94; overflow-wrap: anywhere; }
-.training-figure { width: 100%; height: auto; display: block; border: 1px solid #f1f2f7; border-radius: 9px; }
 .error-examples { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
 .error-example { border: 1px solid #e8eaf3; border-radius: 9px; padding: 18px; background: #fdfdff; overflow: hidden; }
 .error-example > div { display: flex; justify-content: space-between; align-items: center; }

@@ -7,7 +7,6 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
-from typing import Literal
 from .schemas import AnalyzeRequest, AnalyzeResponse, AnnotateRequest, AnnotateResponse, RenderRequest, RenderResponse
 from .nlp.entities import Candidate, document_hash, entity_id
 from .nlp.engine import detect, VERSION, PIPELINE, STEPS, SENSITIVITY, source_hashes
@@ -234,13 +233,6 @@ def create_app(registry=None):
                 'holdout': final.get('holdout') if final else None,
                 'policy': {'selected_steps': policy['selected_steps']} if policy else None,
                 'slices': final.get('slices') if final else None}
-
-    @app.get('/api/v1/evaluation/figures/{name}')
-    def evaluation_figure(name: Literal['training_curves.png', 'test_f1_comparison.png']):
-        path = ROOT / 'reports/figures' / name
-        if not path.is_file():
-            raise HTTPException(404, 'EVALUATION_FIGURE_NOT_FOUND')
-        return FileResponse(path, media_type='image/png')
 
     @app.get('/api/v1/examples')
     def examples():
