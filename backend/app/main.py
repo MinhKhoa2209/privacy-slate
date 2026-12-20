@@ -196,6 +196,17 @@ def create_app(registry=None):
                 manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
                 if manifest.get('model_version') == registry.version:
                     training = {**manifest, 'history': json.loads(history_path.read_text(encoding='utf-8')) if history_path.exists() else []}
+                    # v3 manifests point to the split and the source run instead of repeating their figures.
+                    split_doc = json.loads(split_path.read_text(encoding='utf-8')) if split_path.exists() else {}
+                    for key, split_name in (('train_documents', 'train'), ('validation_documents', 'validation')):
+                        documents = split_doc.get('splits', {}).get(split_name, {}).get('documents')
+                        if documents is not None:
+                            training.setdefault(key, documents)
+                    if isinstance(manifest.get('validation'), dict):
+                        training.setdefault('validation_best_f1', manifest['validation'].get('f1'))
+                    result_path = ROOT / str(manifest.get('source_run', '')) / 'result.json'
+                    if manifest.get('source_run') and result_path.is_file():
+                        training.setdefault('elapsed_seconds', json.loads(result_path.read_text(encoding='utf-8')).get('train_seconds'))
         errors = artifact('error_examples.json')
         if errors and (not metrics or errors.get('model_version') != metrics.get('model_version')):
             errors = None

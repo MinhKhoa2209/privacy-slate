@@ -13,7 +13,7 @@ export interface ErrorExample { mode: Mode; category: string; label: Label; valu
 export interface Evaluation {
   status: 'not_evaluated' | 'evaluated' | 'stale_checkpoint';
   metrics: { model_version: string; rules_version: string; split: string; evaluated_at_utc: string; results: Record<Mode, Result>; legacy_hybrid_on_same_holdout?: Result; model_selection: string } | null;
-  training: { best_epoch: number; train_documents: number; validation_documents: number; validation_best_f1: number; elapsed_seconds: number; seed: number; backend: string; config: { batch_tokens: number; dropout: number; learning_rate: number }; history: { epoch: number; train_loss: number; validation: { micro: Score } }[] } | null;
+  training: { best_epoch?: number; train_documents?: number; validation_documents?: number; validation_best_f1?: number; elapsed_seconds?: number; seed: number; backend: string; spec?: { max_steps?: number }; history: { epoch: number; train_loss: number; validation: { micro: Score } }[] } | null;
   dataset_manifest: { repository: string; revision: string; license_from_dataset_card: string } | null;
   dataset_audit: { observed_source_splits: Record<string, number>; splits: Record<string, { clean_records: number; invalid_records: number; duplicate_records: number }> } | null;
   error_examples: { source: string; examples: ErrorExample[] } | null;
@@ -25,4 +25,4 @@ export const styleNames: Record<MaskStyle, string> = { placeholder: 'Placeholder
 export const labels: Label[] = ['PERSON', 'EMAIL', 'PHONE'];
 export const labelNames: Record<Label, string> = { PERSON: 'Tên người', EMAIL: 'Email', PHONE: 'Điện thoại' };
 export const percent = (value: number | null | undefined) => value == null ? 'N/A' : new Intl.NumberFormat('vi-VN', { style: 'percent', minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value);
-export const number = (value: number) => new Intl.NumberFormat('vi-VN').format(value);
+export const number = (value?: number | null) => value == null ? 'N/A' : new Intl.NumberFormat('vi-VN').format(value);

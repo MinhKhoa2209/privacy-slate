@@ -25,7 +25,7 @@ Chỉnh sửa input làm kết quả cũ hết hiệu lực. Nội dung vẫn gi
 
 ## Đọc trang Evaluation
 
-Trang hiển thị số liệu từ backend: nguồn/revision dataset, training, NER-only/regex/hybrid, kết quả theo nhãn và lỗi synthetic. F1 là chất lượng phát hiện trên benchmark, không phải phần trăm văn bản đã an toàn. Điểm NER và hybrid khác nhau; Workspace hiện dùng hybrid.
+Trang hiển thị số liệu từ backend: nguồn/revision dataset, training, NER-only/regex/hybrid, kết quả theo nhãn và lỗi synthetic. F1 là chất lượng phát hiện trên benchmark, không phải phần trăm văn bản đã an toàn. Hybrid là chế độ Cân bằng mà Workspace dùng mặc định; số liệu đo trên holdout v3.
 
 Khi thiếu report, trang báo chưa đánh giá. Khi report không khớp checkpoint/rule/split, trang đánh dấu kết quả đã lưu. Không dùng số đó để xác nhận phiên bản engine hiện tại.
 

@@ -149,13 +149,13 @@ test('capture desktop and mobile layouts with real synthetic demo data', async (
   await page.setViewportSize({ width: 1440, height: 1080 });
   await page.getByRole('link', { name: 'Cách hoạt động & đánh giá', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Ba cách phát hiện, ba kết quả khác nhau' })).toBeVisible();
-  const figure = page.getByAltText('Biểu đồ training loss và validation F1; đường nét đứt đánh dấu epoch tốt nhất');
   const report = await (await page.request.get('/api/v1/evaluation')).json();
   expect(report.status, JSON.stringify(report.provenance)).toBe('evaluated');
   expect(report.training).not.toBeNull();
-  await figure.scrollIntoViewIfNeeded();
-  await expect(figure).toHaveJSProperty('complete', true);
-  expect(await figure.evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  expect(report.training.train_documents).toBeGreaterThan(0);
+  await expect(page.getByText('CÙNG MỘT TẬP HOLDOUT', { exact: true })).toBeVisible();
+  await expect(page.getByText('undefined')).toHaveCount(0);
+  await expect(page.getByText('NaN', { exact: false })).toHaveCount(0);
   await page.evaluate(() => scrollTo(0, 0));
   await page.screenshot({ path: '../reports/screenshots/evaluation-desktop.png', fullPage: true });
 });
