@@ -1,69 +1,90 @@
-# Kịch bản trình bày Privacy Slate — khoảng 7–8 phút
+# Kịch bản trình bày Privacy Slate — khoảng 8 phút
 
-Phần trong ngoặc vuông là thao tác, không đọc thành tiếng. Dùng ví dụ synthetic trong app; thời gian bao gồm thao tác và chờ chuyển màn hình. Tập nói một lần với máy trình chiếu để điều chỉnh nhịp.
+Phần trong ngoặc vuông là thao tác, không đọc thành tiếng. Thời gian đã tính cả thao tác và chờ chuyển màn hình. Nên tập nói một lần trên máy trình chiếu để điều chỉnh nhịp.
 
-## 0:00–0:45 — Vấn đề và mục tiêu
+**Chuẩn bị trước:**
+- Chạy `run_app.py --production --open`, kiểm tra góc phải có "Model sẵn sàng".
+- Chuẩn bị sẵn để dán câu demo: `Contact: Ngoc Tran, tel 090-123-4567. Thanks, ngoc`
+- Mở sẵn [Hỏi đáp v3](defense_qa_v3.md) để tra khi bị hỏi.
 
-Khi cần nhờ AI viết lại một email hoặc tóm tắt nội dung, chúng ta có thể dán luôn tên, email và số điện thoại của người khác vào đó. Nhóm em xây Privacy Slate để hỗ trợ rà soát những thông tin này trước khi chia sẻ.
+## 0:00–0:40 — Vấn đề và mục tiêu
 
-App tập trung vào ba loại: tên người, email và số điện thoại trong văn bản tiếng Anh. Người dùng xem kết quả phát hiện, chọn phần muốn che rồi lấy bản đã thay thế. Mọi bước trong bản demo chạy trên máy local.
+Khi nhờ AI viết lại một email hay tóm tắt một tài liệu, chúng ta rất dễ dán luôn tên, email và số điện thoại của người khác vào đó. Privacy Slate giúp rà soát những thông tin này trước khi chia sẻ.
 
-## 0:45–1:45 — Demo phát hiện thông tin
+App tập trung vào ba loại thông tin: tên người, email và số điện thoại trong văn bản tiếng Anh. Người dùng xem kết quả, chọn phần cần che rồi lấy bản đã che. Mọi thứ chạy trên máy cá nhân, không gửi dữ liệu ra ngoài.
 
-[Mở Workspace, chọn “Email hỗ trợ”, bấm “Phát hiện thông tin”.]
+## 0:40–1:30 — Demo cơ bản
 
-Ở bên trái là văn bản gốc. Những vùng được phát hiện có màu và nhãn để người dùng nhận biết loại thông tin. Bên phải là bản xem trước, trong đó các vị trí được chọn đã thành placeholder.
+[Mở Workspace, chọn ví dụ "Email hỗ trợ", nhấn Ctrl+Enter.]
 
-Tên Alice Smith xuất hiện hai lần và dùng cùng `[PERSON_1]`. Email và điện thoại có placeholder riêng. App giữ nguyên phần văn bản nằm ngoài các vùng được chọn.
+Bên trái là văn bản gốc, các vùng được phát hiện có màu theo loại. Bên phải là bản xem trước: tên, email và số điện thoại đều đã thành placeholder.
 
-## 1:45–2:45 — NLP được dùng thế nào?
+Tên Alice Smith xuất hiện hai lần và nhận cùng một placeholder `[PERSON_1]`, nên bản đã che vẫn đọc hiểu được. Phần văn bản còn lại được giữ nguyên từng ký tự.
 
-[Chỉ nguồn phát hiện trong danh sách.]
+## 1:30–3:00 — Mức độ nhạy và quyền kiểm soát của người dùng
 
-Nhóm kết hợp NER tự train và regex. NER học từ văn bản có nhãn để dự đoán vị trí và loại thực thể. Regex nhận dạng các pattern email hoặc điện thoại. Backend hợp nhất các dự đoán, xử lý vùng chồng lấn rồi trả offsets cho frontend.
+[Dán câu demo, giữ chế độ Cân bằng, nhấn Ctrl+Enter.]
 
-Nhóm khởi tạo spaCy blank English, train embedding/tok2vec và NER từ đầu cho ba nhãn, không dùng pretrained weights. Đây là supervised learning vì dữ liệu train đã có vị trí và nhãn thực thể.
+Ở chế độ Cân bằng, model bắt được tên Ngoc Tran nhưng bỏ sót số điện thoại. Không model nào hoàn hảo, nên app cho người dùng thêm công cụ.
 
-## 2:45–3:45 — Người dùng kiểm soát output
+[Chuyển sang "Ưu tiên che đủ".]
 
-[Mở nhóm tên có hai lần xuất hiện, bỏ chọn lần thứ hai.]
+Chế độ Ưu tiên che đủ bật thêm các luật: regex cho số điện thoại, bắt tên theo nhãn trường như "Name:", và lan truyền một tên đã phát hiện sang các lần xuất hiện khác. Số điện thoại đã được bắt. Đổi lại, chế độ này dễ nhận nhầm hơn.
 
-Bản xem trước đã giữ lại lần tên mà em vừa bỏ chọn. Số placeholder của lần còn lại không thay đổi. App cũng báo còn vị trí đã phát hiện nhưng đang được giữ nguyên.
+[Chỉ vào chữ "ngoc" viết thường cuối câu.]
 
-[Copy hoặc tải TXT; sau đó sửa input.]
+Chữ "ngoc" viết thường vẫn bị sót ở mọi chế độ. [Ở chế độ xem "Vùng phát hiện", bôi đen "ngoc", chọn "Tên người".] Người dùng tự đánh dấu, vùng mới có nhãn nguồn "Thủ công" và được che ngay. Nếu app nhận nhầm, người dùng cũng có thể xóa vùng đó trong danh sách.
 
-Nếu sửa văn bản gốc, kết quả cũ bị bỏ và nút copy không thể dùng bản cũ như kết quả hiện tại. Khi chuyển sang trang đánh giá rồi quay lại, phiên làm việc vẫn được giữ trong memory. Nút Xóa sẽ xóa trạng thái của app.
+[Đổi "Kiểu che" sang "Che một phần", rồi "Giá trị giả nhất quán".]
 
-## 3:45–4:30 — Unicode và tính đúng của phần mềm
+Ngoài placeholder, có thể che một phần hoặc thay bằng giá trị giả nhất quán. App hiện cảnh báo vì hai kiểu này vẫn để lộ một phần thông tin, hoặc có thể bị tưởng là thật.
 
-[Chọn ví dụ “Emoji & xuống dòng”, chạy phát hiện.]
+## 3:00–3:40 — Những trường hợp dễ sai
 
-Emoji là một ca kiểm thử cần chú ý. Python và JavaScript đếm vị trí ký tự khác nhau, nên frontend chuyển offset code point sang UTF-16 trước khi highlight. Nhóm đã kiểm tra emoji, xuống dòng CRLF, email lặp và placeholder đã có sẵn.
+[Chọn ví dụ "Trường hợp dễ nhầm", phát hiện.]
 
-Các request cũ cũng bị hủy hoặc bỏ qua khi người dùng đổi nội dung hay checkbox. Điều này giúp tránh việc một response chậm ghi đè bản xem trước mới.
+Câu này có "May" vừa là tên người vừa là tên tháng, và một mã tài khoản 10 chữ số trông giống số điện thoại. Model không nhận nhầm vùng nào. App vẫn nhắc rằng không phát hiện được gì không có nghĩa là văn bản đã an toàn.
 
-## 4:30–5:30 — Dataset và training
+[Chọn "Emoji & xuống dòng", phát hiện.]
 
-[Mở Evaluation, chỉ phần dataset và training.]
+Emoji là ca kiểm thử quan trọng: Python và JavaScript đếm vị trí ký tự khác nhau. Backend trả offset theo Unicode code point, frontend chuyển sang UTF-16 trước khi tô màu, nên vị trí luôn đúng.
 
-Nhóm dùng NVIDIA Nemotron-PII trên Hugging Face. Đây là văn bản tiếng Anh synthetic, có annotation ở mức span. Hai file Parquet tại revision đã lưu có tổng cộng 200.000 bản ghi.
+## 3:40–4:50 — Các kỹ thuật NLP
 
-Nhóm kiểm tra offset, mapping nhãn, loại bản lỗi và trùng, sau đó chuẩn bị 6.000 train, 1.000 validation và 1.000 test. Training trên RTX 3050 chạy 12 epoch trong khoảng 17,4 phút. Epoch 7 có validation F1 tốt nhất, 93,97%, nên được chọn để đưa vào app. Tập test được dùng sau bước chọn checkpoint.
+[Mở trang "Cách hoạt động & đánh giá", chỉ sơ đồ pipeline.]
 
-## 5:30–6:45 — Kết quả và cải tiến có kiểm soát
+Về NLP, đây là bài toán nhận dạng thực thể có tên ở mức span ký tự. Model được train hoàn toàn từ đầu, không dùng trọng số pretrained nào:
 
-[Chỉ bảng trên Evaluation và dòng đối chiếu v1/v2.]
+- Văn bản được tách từ bằng tokenizer luật, nhãn mã hóa theo sơ đồ BILUO.
+- Mỗi từ được biểu diễn bằng hash embedding từ dạng chuẩn hóa, tiền tố, hậu tố và hình dạng chữ, ghép với word vectors FastText do nhóm tự train. Nhờ subword, model xử lý được cả những tên chưa gặp.
+- Một encoder CNN 4 lớp học ngữ cảnh xung quanh mỗi từ, rồi bộ giải mã transition-based dự đoán ranh giới và nhãn của thực thể.
 
-Trên holdout mới, NER đạt exact F1 93,66%, hybrid v2 đạt 94,07%. Exact match yêu cầu đúng cả vị trí và nhãn, không chỉ che được một phần tên.
+Sau model là lớp luật theo mức độ nhạy, rồi bước giải quyết chồng lấn ưu tiên email, rồi điện thoại, rồi tên.
 
-Bản v1 từng nhận dư PHONE, chẳng hạn nhầm IP thành điện thoại. Nhóm chọn lại policy trên validation, rồi khóa policy trước khi đo trên holdout mới. Trên cùng holdout này, hybrid v1 có F1 87,26%, còn v2 là 94,07%. Số nhận dư giảm rõ nhưng Recall cũng giảm nhẹ; đây là đánh đổi cần trình bày.
+## 4:50–5:50 — Dữ liệu và cách đánh giá đáng tin
 
-Những ví dụ lỗi trên trang là lỗi còn lại. App không bảo đảm ẩn danh hoàn chỉnh, và nhóm chưa kết luận đây là cấu hình tốt nhất trong mọi điều kiện.
+[Chỉ phần Dataset & nguồn dữ liệu.]
 
-## 6:45–7:45 — Khả năng demo và giới hạn
+Dữ liệu là NVIDIA Nemotron-PII: văn bản tiếng Anh synthetic có gán nhãn vị trí. Trước khi train, nhóm chốt quy ước nhãn: số fax tính là điện thoại, danh xưng như "Dr." không thuộc tên. Cả hai quyết định đều dựa trên thống kê từ tập train.
 
-Model được train trên GPU nhưng inference của app chạy CPU. Cùng checkpoint đã trả spans giống nhau trên 1.000 validation và bốn ví dụ demo khi đối chiếu CPU với GPU. Bản production cũng đã được kiểm chứng khi chặn kết nối Internet ở process và browser, chỉ cho phép loopback.
+Điểm nhóm chú trọng nhất là đánh giá trung thực. Tập holdout 3.000 document được khóa bằng manifest và commit **trước** thí nghiệm đầu tiên. Mọi lựa chọn chỉ dựa trên tập validation. Holdout được chấm đúng một lần, sau khi đóng băng hệ thống. Các tập được tách theo UID, và văn bản gần trùng được loại bằng MinHash LSH để không rò rỉ.
 
-Privacy Slate vẫn có thể bỏ sót hoặc nhận nhầm. App chỉ hỗ trợ ba loại thông tin; địa chỉ, tài khoản, mật khẩu và thông tin từ ngữ cảnh có thể vẫn còn. Người dùng cần rà soát bản xem trước trước khi chia sẻ.
+## 5:50–6:50 — Thí nghiệm và kết quả
 
-Phần nhóm đã hoàn thành gồm model tự train, pipeline phát hiện/thay thế, giao diện hai trang và báo cáo đánh giá có ground truth. Bộ bàn giao có source, checkpoint, cấu hình và hướng dẫn để chạy lại bản demo.
+[Chỉ phần "Thí nghiệm v3" và learning curve.]
+
+Nhóm chạy 15 run thí nghiệm, khoảng 11 giờ GPU, mỗi cấu hình 2 seed. Cải thiện lớn nhất đến từ dữ liệu: tăng từ 6.000 lên hơn 93.000 document đưa F1 validation từ 94,4% lên 98,1%. Word vectors tự train và lịch learning rate được giữ vì vượt ngưỡng khai báo trước. Nhãn phụ, pretrain và tăng cường dữ liệu bị bỏ vì không giúp.
+
+[Chỉ bảng holdout.]
+
+Trên holdout, v3 đạt F1 **98,64%**, so với 91,79% của phiên bản trước. Mức chênh 6,84 điểm có khoảng tin cậy 95% từ 6,14 đến 7,55 điểm, tính bằng paired bootstrap trên cùng document. Email và điện thoại đều trên 99,5%; tên người 97,85%.
+
+Nhìn theo cách người dùng quan tâm: chỉ 77 trên 5.433 thông tin chưa được che hết, so với 590 ở phiên bản trước.
+
+## 6:50–7:50 — Giới hạn và kết luận
+
+[Chỉ phần "Những trường hợp model vẫn có thể sai".]
+
+Lỗi còn lại chủ yếu là tên người: bị bỏ sót hoàn toàn hoặc nhận nhầm. Dữ liệu là synthetic từ một nguồn, nên kết quả chưa chứng minh được trên văn bản thật. App chỉ hỗ trợ tiếng Anh và ba loại thông tin; địa chỉ, số tài khoản hay mật khẩu sẽ không được che. Vì vậy người dùng vẫn cần rà soát bản xem trước.
+
+Tóm lại, nhóm đã xây dựng một model NER tự train từ đầu, một quy trình đánh giá chống rò rỉ, và một ứng dụng chạy cục bộ trên CPU với thời gian phản hồi dưới 30 ms cho văn bản 3.000 ký tự. Cảm ơn thầy cô và các bạn đã lắng nghe.
