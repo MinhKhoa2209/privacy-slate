@@ -1,0 +1,37 @@
+{
+  "initialization": "from_scratch",
+  "purpose": "project_training",
+  "model_version": "ner-6e39eb3b0f24",
+  "checkpoint_sha256": "6e39eb3b0f2448eef34c83f8cce3a9f581cc9115e6fe25b1792fca689a53970d",
+  "device": "gpu",
+  "backend": "cupy",
+  "seed": 42,
+  "config": {
+    "initialization": "spacy.blank('en')",
+    "labels": [
+      "PERSON",
+      "EMAIL",
+      "PHONE"
+    ],
+    "device": "gpu",
+    "seed": 42,
+    "max_epochs": 30,
+    "patience": 5,
+    "min_delta": 0.001,
+    "batch_tokens": 4000,
+    "learning_rate": 0.001,
+    "dropout": 0.2,
+    "selection_metric": "validation exact span micro F1"
+  },
+  "best_epoch": 7,
+  "validation_best_f1": 0.9397121742512641,
+  "train_documents": 6000,
+  "validation_documents": 1000,
+  "elapsed_seconds": 1041.3026006,
+  "split_manifest_sha256": "b5a2f114e13f37fef0954e5a2ea78783feaef80e75bde6661f4b66b94240fbb2",
+  "versions": {
+    "spacy": "3.8.18",
+    "thinc": "8.3.14",
+    "numpy": "2.5.5"
+  }
+}

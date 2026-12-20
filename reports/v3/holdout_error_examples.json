@@ -1,0 +1,400 @@
+{
+  "source": "synthetic NVIDIA holdout v3; not user input",
+  "model_version": "ner-745f3e7a2fae",
+  "rules_version": "privacy-slate-rules-v3",
+  "examples": [
+    {
+      "mode": "hybrid",
+      "category": "missed_entity",
+      "label": "PERSON",
+      "uid": "62470dcd13ad4fde846a45321a1649ae",
+      "offset_unit": "unicode_code_point",
+      "context_start": 0,
+      "context": "**Inez Wells Fitness Program**\n\n**Welcome, inez_wells!**\n\n**Program Start Date:** January 15",
+      "start": 2,
+      "end": 12,
+      "value": "Inez Wells",
+      "related": []
+    },
+    {
+      "mode": "hybrid",
+      "category": "missed_entity",
+      "label": "PERSON",
+      "uid": "d568372875fc42028875d83531678f1f",
+      "offset_unit": "unicode_code_point",
+      "context_start": 0,
+      "context": "The mortgage agreement is between Phichit Panya, national id 1-6787-92548-39-4, and the lending institution. Phichit Panya was ",
+      "start": 34,
+      "end": 47,
+      "value": "Phichit Panya",
+      "related": []
+    },
+    {
+      "mode": "hybrid",
+      "category": "false_positive",
+      "label": "PERSON",
+      "uid": "d568372875fc42028875d83531678f1f",
+      "offset_unit": "unicode_code_point",
+      "context_start": 156,
+      "context": "e. He resides at 88 Sukhumvit Road. The license plate of the vehicle he owns is Lamphun. His phone number is 053-216-6548. His age is 20.  He is fluent in Thai.  The P",
+      "start": 236,
+      "end": 243,
+      "value": "Lamphun",
+      "related": []
+    },
+    {
+      "mode": "hybrid",
+      "category": "missed_entity",
+      "label": "PERSON",
+      "uid": "fc4a8678aeaa4895a3b0af6e44d5f24c",
+      "offset_unit": "unicode_code_point",
+      "context_start": 38,
+      "context": "tanford Pauleon was reported. The event occurred during a political rally where Pauleon, known for his political view as a RINO (Republican in Name Only), was injured.",
+      "start": 118,
+      "end": 125,
+      "value": "Pauleon",
+      "related": []
+    },
+    {
+      "mode": "hybrid",
+      "category": "missed_entity",
+      "label": "PERSON",
+      "uid": "50d688282e1447689ecca0fc21bf8440",
+      "offset_unit": "unicode_code_point",
+      "context_start": 0,
+      "context": "To: Bilal\n\nFrom: Legal Department\n\nDate: 15/07/2024\n\nSubject: Account Verification for PI",
+      "start": 4,
+      "end": 9,
+      "value": "Bilal",
+      "related": []
+    },
+    {
+      "mode": "hybrid",
+      "category": "false_positive",
+      "label": "PERSON",
+      "uid": "911e6ce981f3487f9609bff8aa01fdc8",
+      "offset_unit": "unicode_code_point",
+      "context_start": 0,
+      "context": "### Consulting and Regulatory Report\n\n**Company Name**: Consultaris\n\n**Report Date**: 15/07/2023\n\n**Executive Summary**\n\nThis report, prepared by C",
+      "start": 56,
+      "end": 67,
+      "value": "Consultaris",
+      "related": []
+    },
+    {
+      "mode": "hybrid",
+      "category": "false_positive",
+      "label": "PERSON",
+      "uid": "911e6ce981f3487f9609bff8aa01fdc8",
+      "offset_unit": "unicode_code_point",
+      "context_start": 66,
+      "context": "s\n\n**Report Date**: 15/07/2023\n\n**Executive Summary**\n\nThis report, prepared by Consultaris on 15/07/2023 at 1745, outlines the regulatory requirements and compliance stra",
+      "start": 146,
+      "end": 157,
+      "value": "Consultaris",
+      "related": []
+    },
+    {
+      "mode": "hybrid",
+      "category": "false_positive",
+      "label": "PERSON",
+      "uid": "911e6ce981f3487f9609bff8aa01fdc8",
+      "offset_unit": "unicode_code_point",
+      "context_start": 561,
+      "context": "lays a significant role in shaping some of these regulations. It is crucial for Consultaris to understand and comply with these requirements to avoid penalties and maintai",
+      "start": 641,
+      "end": 652,
+      "value": "Consultaris",
+      "related": []
+    },
+    {
+      "mode": "hybrid",
+      "category": "boundary_error",
+      "label": "PERSON",
+      "uid": "b7c0e23f0b8e46daa4c28181709248eb",
+      "offset_unit": "unicode_code_point",
+      "context_start": 1057,
+      "context": "Compliant                     |\n\n**Signatures:**\n\n_____________________________\nValentina G., Gaucho\n\n_____________________________\nAuthorized Representative, GuardiaSegura",
+      "start": 1137,
+      "end": 1149,
+      "value": "Valentina G.",
+      "related": [
+        {
+          "start": 1137,
+          "end": 1146,
+          "label": "PERSON",
+          "value": "Valentina"
+        }
+      ]
+    },
+    {
+      "mode": "hybrid",
+      "category": "missed_entity",
+      "label": "EMAIL",
+      "uid": "c0ef8a3387cf4730ac689a7d50b4b616",
+      "offset_unit": "unicode_code_point",
+      "context_start": 29,
+      "context": "m for the policy number is currently under review. The claimant, whose email is lillianmorgan, has provided extensive medical documentation. The claimant's medical record nu",
+      "start": 109,
+      "end": 122,
+      "value": "lillianmorgan",
+      "related": []
+    },
+    {
+      "mode": "hybrid",
+      "category": "missed_entity",
+      "label": "EMAIL",
+      "uid": "fee018ab18f84999bae43d4aa9466e13",
+      "offset_unit": "unicode_code_point",
+      "context_start": 691,
+      "context": "in charge                                        |\n| **Contact Email**        | l                                                      |\n| **Contact Phone Number",
+      "start": 771,
+      "end": 772,
+      "value": "l",
+      "related": []
+    },
+    {
+      "mode": "hybrid",
+      "category": "missed_entity",
+      "label": "EMAIL",
+      "uid": "709f224d9db0455a8db4059702e71556",
+      "offset_unit": "unicode_code_point",
+      "context_start": 12,
+      "context": "k Capital Market Trends Report**\n\n**Report Date:** 03/15/2024\n\n**Prepared By:** ut.wong31@gmail.com\n\n**Market Volume Analysis**\n\n| Month      | Market Volume (in billions) | Avera",
+      "start": 92,
+      "end": 111,
+      "value": "ut.wong31@gmail.com",
+      "related": []
+    },
+    {
+      "mode": "hybrid",
+      "category": "boundary_error",
+      "label": "PERSON",
+      "uid": "e3ae2c20268c439089ca7de8a2562dc8",
+      "offset_unit": "unicode_code_point",
+      "context_start": 88,
+      "context": "r:** 230915-8952\n\n**Date of Service:** 15 August 2024\n\n**Provider's Name:** Dr. Emma White\n\n**Chief Complaint:** Anxiety and stress management\n\n**Subjective Finding",
+      "start": 168,
+      "end": 172,
+      "value": "Emma",
+      "related": [
+        {
+          "start": 168,
+          "end": 178,
+          "label": "PERSON",
+          "value": "Emma White"
+        }
+      ]
+    },
+    {
+      "mode": "hybrid",
+      "category": "false_positive",
+      "label": "EMAIL",
+      "uid": "0147da764b3b4b8e8e002bf2e51c18f9",
+      "offset_unit": "unicode_code_point",
+      "context_start": 806,
+      "context": "tagram, Twitter\n- Email Marketing: Campaigns sent to subscribers with the email eva.macdonald@gmail.com\n- Display Ads: Banner ads on https://adobe.com\n\n#### Performance Metrics\n- Impr",
+      "start": 886,
+      "end": 909,
+      "value": "eva.macdonald@gmail.com",
+      "related": []
+    },
+    {
+      "mode": "hybrid",
+      "category": "false_positive",
+      "label": "EMAIL",
+      "uid": "1a86256c22194f21a2679d7f5250dda8",
+      "offset_unit": "unicode_code_point",
+      "context_start": 2319,
+      "context": "ment tool.\n\n**Appendices**\n\n- **Appendix A: Data Flow Diagrams**\n\n  ![Data Flow Diagram](https://pwc.com/dataflowdiagram.png)\n\n- **Appendix B: Technical Specifications**\n\n  - The new C",
+      "start": 2399,
+      "end": 2423,
+      "value": "Diagram](https://pwc.com",
+      "related": []
+    },
+    {
+      "mode": "hybrid",
+      "category": "missed_entity",
+      "label": "EMAIL",
+      "uid": "74534c60527348a4af3d840d6a0759d8",
+      "offset_unit": "unicode_code_point",
+      "context_start": 362,
+      "context": "ected Systems/Users:**\nThe incident affected the user associated with the email mg2024.\n\n**Incident Severity:**\nHigh\n\n**Actions Taken:**\n1. Immediate lockout of the A",
+      "start": 442,
+      "end": 448,
+      "value": "mg2024",
+      "related": []
+    },
+    {
+      "mode": "hybrid",
+      "category": "false_positive",
+      "label": "PHONE",
+      "uid": "6256a95e29a44154af94f113ac010736",
+      "offset_unit": "unicode_code_point",
+      "context_start": 158,
+      "context": "n**\n- **Last Name:** Ard\n- **Email:** brianmard@yahoo.com\n- **Account Number:** 579-318-6421\n\n**Investment Goals**\n- Achieve long-term capital growth.\n- Generate a steady s",
+      "start": 238,
+      "end": 250,
+      "value": "579-318-6421",
+      "related": []
+    },
+    {
+      "mode": "hybrid",
+      "category": "boundary_error",
+      "label": "EMAIL",
+      "uid": "044bc8fae91c4d019348e9c2cede576e",
+      "offset_unit": "unicode_code_point",
+      "context_start": 400,
+      "context": "\n| Contact Details     | 984-302-2367                  |\n|                    | mina.theconsultant@kathmanduadvisorygroup.com.  |\n| Services Provided   | Consulting Services           |\n\n**Compliance Status",
+      "start": 480,
+      "end": 526,
+      "value": "mina.theconsultant@kathmanduadvisorygroup.com.",
+      "related": [
+        {
+          "start": 480,
+          "end": 525,
+          "label": "EMAIL",
+          "value": "mina.theconsultant@kathmanduadvisorygroup.com"
+        }
+      ]
+    },
+    {
+      "mode": "hybrid",
+      "category": "false_positive",
+      "label": "EMAIL",
+      "uid": "044bc8fae91c4d019348e9c2cede576e",
+      "offset_unit": "unicode_code_point",
+      "context_start": 400,
+      "context": "\n| Contact Details     | 984-302-2367                  |\n|                    | mina.theconsultant@kathmanduadvisorygroup.com.  |\n| Services Provided   | Consulting Services           |\n\n**Compliance Statu",
+      "start": 480,
+      "end": 525,
+      "value": "mina.theconsultant@kathmanduadvisorygroup.com",
+      "related": [
+        {
+          "start": 480,
+          "end": 526,
+          "label": "EMAIL",
+          "value": "mina.theconsultant@kathmanduadvisorygroup.com."
+        }
+      ]
+    },
+    {
+      "mode": "hybrid",
+      "category": "boundary_error",
+      "label": "PERSON",
+      "uid": "cd9191838e4b497aa24e6999c92f5580",
+      "offset_unit": "unicode_code_point",
+      "context_start": 154,
+      "context": "Professional Services\n- **Report Date**: 2025-12-28T05:41:50\n- **Prepared By**: Ethan H. (ethan.h@hartfordproservices.com)\n- **Customer ID**: SM-56723\n\n**Executive S",
+      "start": 234,
+      "end": 239,
+      "value": "Ethan",
+      "related": [
+        {
+          "start": 234,
+          "end": 242,
+          "label": "PERSON",
+          "value": "Ethan H."
+        }
+      ]
+    },
+    {
+      "mode": "hybrid",
+      "category": "boundary_error",
+      "label": "PERSON",
+      "uid": "cd9191838e4b497aa24e6999c92f5580",
+      "offset_unit": "unicode_code_point",
+      "context_start": 1755,
+      "context": "\n\n**Contact Information**\n\nFor any inquiries or further details, please contact Ethan H. at ethan.h@hartfordproservices.com.",
+      "start": 1835,
+      "end": 1840,
+      "value": "Ethan",
+      "related": [
+        {
+          "start": 1835,
+          "end": 1843,
+          "label": "PERSON",
+          "value": "Ethan H."
+        }
+      ]
+    },
+    {
+      "mode": "hybrid",
+      "category": "missed_entity",
+      "label": "PHONE",
+      "uid": "9d539a8178b24ecfa3f770dfca771100",
+      "offset_unit": "unicode_code_point",
+      "context_start": 423,
+      "context": "with us today.\n\n- **Email**: rahulhossain@mangomarketing.bd\n- **Phone Number**: 01778-324521\n- **Country**: Bangladesh\n\n**Key Features**\n\n- **Customized Solutions**: We off",
+      "start": 503,
+      "end": 515,
+      "value": "01778-324521",
+      "related": []
+    },
+    {
+      "mode": "hybrid",
+      "category": "false_positive",
+      "label": "PHONE",
+      "uid": "062fb21ec7764fa79c4874606bca4243",
+      "offset_unit": "unicode_code_point",
+      "context_start": 348,
+      "context": "ence on 07/15/2026 and will be overseen by Molly McClure, who can be reached at (832) 597-7542 or via email at m.mcclure@athleticasportsgroup.com.\n\n**Recruitment Objectives**",
+      "start": 428,
+      "end": 442,
+      "value": "(832) 597-7542",
+      "related": []
+    },
+    {
+      "mode": "hybrid",
+      "category": "false_positive",
+      "label": "PHONE",
+      "uid": "3cc1cbf275194c14bf7fca6694382d35",
+      "offset_unit": "unicode_code_point",
+      "context_start": 6,
+      "context": "edit and Transaction History\n\n**Customer ID**: BOS-8349175\n\n**Account Number**: 237-845-962\n\n**Credit/Debit Card**: 4928 1258 7945 3621\n\n**CVV**: 857\n\n**Bank Routing Numbe",
+      "start": 86,
+      "end": 97,
+      "value": "237-845-962",
+      "related": []
+    },
+    {
+      "mode": "hybrid",
+      "category": "false_positive",
+      "label": "PHONE",
+      "uid": "a2c61ae0673f436a88689af51ce19a27",
+      "offset_unit": "unicode_code_point",
+      "context_start": 1315,
+      "context": "rowned upon.\n\n**Emergency Contact Information**\n\n- **U.S. Embassy in Germany:** +49 30 8305-0\n- **Local Emergency Services:** Dial 112 for police, fire, or medical emergenci",
+      "start": 1395,
+      "end": 1408,
+      "value": "+49 30 8305-0",
+      "related": []
+    },
+    {
+      "mode": "hybrid",
+      "category": "missed_entity",
+      "label": "PHONE",
+      "uid": "8ad93b5ff83845ccab3b1f1d06b124d0",
+      "offset_unit": "unicode_code_point",
+      "context_start": 403,
+      "context": "rver maintenance to ensure optimal performance. | 2024-05-27T06:47:46 | SM345 | 645 372 458 |\n| User Support | Assistance for users experiencing issues with their accounts",
+      "start": 483,
+      "end": 494,
+      "value": "645 372 458",
+      "related": []
+    },
+    {
+      "mode": "hybrid",
+      "category": "missed_entity",
+      "label": "PHONE",
+      "uid": "8ad93b5ff83845ccab3b1f1d06b124d0",
+      "offset_unit": "unicode_code_point",
+      "context_start": 546,
+      "context": "g issues with their accounts or services. | 2024-05-27T06:47:46 | elena.ramos | 645 372 458 |\n| Data Backup | Scheduled data backups to prevent loss of information. | 2024",
+      "start": 626,
+      "end": 637,
+      "value": "645 372 458",
+      "related": []
+    }
+  ]
+}

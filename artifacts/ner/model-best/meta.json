@@ -10,13 +10,16 @@
   "license":"",
   "spacy_git_version":"4331199",
   "vectors":{
-    "width":0,
-    "vectors":0,
-    "keys":0,
-    "name":null,
+    "width":128,
+    "vectors":100000,
+    "keys":100000,
+    "name":"en_pipeline.vectors",
     "mode":"default"
   },
   "labels":{
+    "tok2vec":[
+
+    ],
     "ner":[
       "EMAIL",
       "PERSON",
@@ -24,12 +27,39 @@
     ]
   },
   "pipeline":[
+    "tok2vec",
     "ner"
   ],
   "components":[
+    "tok2vec",
     "ner"
   ],
   "disabled":[
 
-  ]
+  ],
+  "performance":{
+    "ents_f":0.9857925942,
+    "ents_p":0.9856823266,
+    "ents_r":0.9859028866,
+    "ents_per_type":{
+      "EMAIL":{
+        "p":0.9960861057,
+        "r":0.9993455497,
+        "f":0.9977131656
+      },
+      "PERSON":{
+        "p":0.9734098019,
+        "r":0.9693665628,
+        "f":0.971383975
+      },
+      "PHONE":{
+        "p":0.9931305201,
+        "r":0.997044335,
+        "f":0.9950835792
+      }
+    },
+    "aux_ents_f":0.9857925942,
+    "tok2vec_loss":5853.2223335935,
+    "ner_loss":1576.5194091797
+  }
 }

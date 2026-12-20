@@ -30,12 +30,12 @@ def vote(prediction_sets, k):
     return out
 
 
-def run_pipeline(records, raw, steps):
+def run_pipeline(records, raw, steps, base='email_guard'):
     out = []
     for r, preds in zip(records, raw):
         text = r['text']
         ner = [Candidate(a, b, l, ('ner:self-trained',)) for a, b, l in preds]
-        found = apply(text, combine(text, ner, 'email_guard'), steps)
+        found = apply(text, list(ner) if base == 'ner' else combine(text, ner, 'email_guard'), steps)
         spans, _ = resolve(text, found)
         out.append([(s.start, s.end, s.label) for s in spans])
     return out
@@ -52,39 +52,45 @@ def main():
     k = args.vote_k or (len(sets) // 2 + 1)
     raw = sets[0] if len(sets) == 1 else vote(sets, k)
     ner_only, ner_counts = evaluate(records, raw, bootstrap_n=200)
-    chosen, history = [], []
-    best_res, best_counts = evaluate(records, run_pipeline(records, raw, chosen), bootstrap_n=200)
-    history.append({'steps': [], 'micro': best_res['micro']})
     gain_min = RULE['keep_component_if']['mean_f1_gain_at_least']
     drop_max = RULE['keep_component_if']['mean_recall_drop_at_most']
-    while True:
-        trials = []
-        for step in sorted(set(STEPS) - set(chosen)):
-            if step.startswith('phone_rules') and any(c.startswith('phone_rules') for c in chosen):
-                continue
-            res, counts = evaluate(records, run_pipeline(records, raw, chosen + [step]), bootstrap_n=200)
-            history.append({'steps': chosen + [step], 'micro': res['micro']})
-            gain = res['micro']['f1'] - best_res['micro']['f1']
-            drop = best_res['micro']['recall'] - res['micro']['recall']
-            if gain >= gain_min and drop <= drop_max:
-                trials.append((gain, step, res, counts))
-        if not trials:
-            break
-        gain, step, best_res, best_counts = max(trials, key=lambda t: t[0])
-        chosen.append(step)
-        print(f'+ {step}: F1={best_res["micro"]["f1"]:.4f} R={best_res["micro"]["recall"]:.4f}', flush=True)
-    final, final_counts = evaluate(records, run_pipeline(records, raw, chosen))
+    history, candidates = [], []
+    for base in ['ner', 'email_guard']:  # both starting points are scored on validation
+        chosen = []
+        best_res, best_counts = evaluate(records, run_pipeline(records, raw, chosen, base), bootstrap_n=200)
+        history.append({'base': base, 'steps': [], 'micro': best_res['micro']})
+        while True:
+            trials = []
+            for step in sorted(set(STEPS) - set(chosen)):
+                if step.startswith('phone_rules') and any(c.startswith('phone_rules') for c in chosen):
+                    continue
+                res, counts = evaluate(records, run_pipeline(records, raw, chosen + [step], base), bootstrap_n=200)
+                history.append({'base': base, 'steps': chosen + [step], 'micro': res['micro']})
+                gain = res['micro']['f1'] - best_res['micro']['f1']
+                drop = best_res['micro']['recall'] - res['micro']['recall']
+                if gain >= gain_min and drop <= drop_max:
+                    trials.append((gain, step, res, counts))
+            if not trials:
+                break
+            gain, step, best_res, best_counts = max(trials, key=lambda t: t[0])
+            chosen.append(step)
+            print(f'[{base}] + {step}: F1={best_res["micro"]["f1"]:.4f} R={best_res["micro"]["recall"]:.4f}', flush=True)
+        candidates.append((best_res['micro']['f1'], base == 'ner', base, chosen))
+        print(f'[{base}] F1={best_res["micro"]["f1"]:.4f} steps={chosen}', flush=True)
+    _, _, base, chosen = max(candidates)  # tie -> simpler raw-NER base
+    final, final_counts = evaluate(records, run_pipeline(records, raw, chosen, base))
     report = {'selected_at_utc': datetime.now(timezone.utc).isoformat(), 'data': 'validation v3 only',
               'predictions': [{'path': Path(x).as_posix(), 'sha256': hashlib.sha256(Path(x).read_bytes()).hexdigest()}
                               for x in args.predictions],
-              'ensemble_vote_k': k if len(sets) > 1 else None, 'base': 'guarded NER + regex EMAIL (email_guard)',
-              'method': 'greedy forward selection under configs/v3/selection_rule.json',
+              'ensemble_vote_k': k if len(sets) > 1 else None, 'base': base,
+              'base_options': {'ner': 'raw NER predictions', 'email_guard': 'guarded NER + regex EMAIL'},
+              'method': 'for each base, greedy forward selection under configs/v3/selection_rule.json; best validation F1 wins (tie -> raw NER)',
               'selected_steps': chosen, 'ner_only': ner_only['micro'], 'selected': final,
               'selected_vs_ner_only': paired_bootstrap(ner_counts, final_counts), 'history': history}
     Path(args.output).parent.mkdir(parents=True, exist_ok=True)
     Path(args.output).write_text(json.dumps(report, indent=1) + '\n', encoding='utf-8')
     m = final['micro']
-    print('selected', chosen, f"P={m['precision']:.4f} R={m['recall']:.4f} F1={m['f1']:.4f}")
+    print('selected', base, chosen, f"P={m['precision']:.4f} R={m['recall']:.4f} F1={m['f1']:.4f}")
 
 
 if __name__ == '__main__':

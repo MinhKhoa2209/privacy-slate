@@ -75,8 +75,12 @@ def test_hybrid_combines_injected_test_detector_and_rules():
     text = 'Alice at a@example.com'
     registry = SimpleNamespace(ready=True, version='test-only', failure=None, lock=Lock(), load=lambda: None,
                                nlp=lambda value: SimpleNamespace(ents=[SimpleNamespace(start_char=0, end_char=5, label_='PERSON')]))
+    from backend.app.nlp import engine
     with TestClient(create_app(registry)) as client:
-        analyzed = client.post('/api/v1/analyze', json={'text': text}).json()
+        balanced = client.post('/api/v1/analyze', json={'text': text}).json()
+        expected = ['PERSON'] if engine.PIPELINE == 'v3' and engine.BASE == 'ner' and not engine.STEPS else ['PERSON', 'EMAIL']
+        assert [s['label'] for s in balanced['spans']] == expected
+        analyzed = client.post('/api/v1/analyze', json={'text': text, 'sensitivity': 'recall'}).json()
         assert [s['label'] for s in analyzed['spans']] == ['PERSON', 'EMAIL']
         result = client.post('/api/v1/render', json=render_body(text, analyzed))
         assert result.json()['masked_text'] == '[PERSON_1] at [EMAIL_1]'

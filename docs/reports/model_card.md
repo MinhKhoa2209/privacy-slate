@@ -1,21 +1,35 @@
-# Model card — Privacy Slate NER
+# Model card — Privacy Slate NER v3
 
-Ngày cập nhật: 03/12/2026. **Đã train từ đầu và đánh giá test**. Model `ner-6e39eb3b0f24`.
+Model `ner-745f3e7a2fae`; checkpoint SHA-256 `745f3e7a2faebcbbcb190ac3460c5178e100ea5e48566573903bc14c92f5bea2`. Khởi tạo: `from_scratch`; không dùng trọng số bên ngoài (`external_weights: false`). Mọi vector và tok2vec pretrain (nếu có) đều tự học trên corpus Nemotron-PII đã loại validation/holdout.
 
-Kiến trúc spaCy blank English NER, ba nhãn PERSON/EMAIL/PHONE, không dùng pretrained weights. Train 6,000 / validation 1,000 / test 1,000; seed 42. Train GPU RTX 3050, backend cupy; inference CPU.
+## Kiến trúc và huấn luyện
 
-Đã chạy 12 epoch, chọn epoch 7 bằng validation exact micro F1 93.97%. Vòng training/validation/checkpoint mất 17.36 phút.
+- spaCy 3.8, tok2vec MultiHashEmbed + MaxoutWindowEncoder (width 96, depth 4), NER transition-based (hidden 64).
+- Static vectors tự train: có; tự pretrain tok2vec: không; lịch LR: warmup_linear; augmentation: không; nhãn phụ: primary.
+- Dữ liệu: 93,248 document train, 3,000 validation (mỗi UID một document); GPU RTX 3050; inference CPU.
+- Thành phần được giữ theo quy tắc khai báo trước: static_vectors, schedule; bị bỏ: aux_labels, pretrain, augmentation.
+- Hậu xử lý (chọn trên validation): .
 
-| Engine test | Precision | Recall | F1 | TP | FP | FN |
-| --- | --- | --- | --- | --- | --- | --- |
-| REGEX | 99.03% | 34.36% | 51.02% | 612 | 6 | 1169 |
-| NER | 96.16% | 91.30% | 93.66% | 1626 | 65 | 155 |
-| HYBRID | 96.46% | 91.80% | 94.07% | 1635 | 60 | 146 |
+## Kết quả holdout v3 (3,000 document, chấm một lần)
 
-Chi tiết theo nhãn, lỗi và masking: [training_evaluation.md](training_evaluation.md). Các metric phản ánh benchmark synthetic ba nhãn; không bảo đảm loại bỏ mọi dữ liệu cá nhân. Người dùng cần rà soát output.
+| Engine | Precision | Recall | F1 | CI 95% F1 |
+|---|---:|---:|---:|---:|
+| regex_v2 | 99.70% | 37.27% | 54.26% | 52.65–55.62% |
+| ner_v3 | 98.75% | 98.53% | 98.64% | 98.31–98.94% |
+| hybrid_v3 | 98.75% | 98.53% | 98.64% | 98.31–98.94% |
+| hybrid_v3_recall | 96.61% | 99.04% | 97.81% | 97.34–98.21% |
+| hybrid_v3_precision | 98.85% | 98.45% | 98.65% | 98.33–98.96% |
+| hybrid_v2_shipped | 95.09% | 88.72% | 91.79% | 91.01–92.57% |
+| hybrid_e0 | 97.56% | 89.09% | 93.13% | 92.35–93.82% |
 
-Engine có exact F1 cao nhất: **HYBRID**. Hybrid có chênh lệch +9 TP và -5 FP so với NER. Regex PHONE có 6 FP theo gold. Recall NER/hybrid là 91.30%/91.80%; Precision tương ứng 96.16%/96.46%. Backend vẫn giữ contract hybrid đã thiết kế; việc thêm regex không tự đảm bảo chất lượng tốt hơn. Các quy tắc được giữ nguyên trong lần đánh giá này; cần dùng validation để quyết định cải tiến tiếp theo và test mới nếu đã tối ưu theo các lỗi test hiện tại.
+So với hệ thống v2 trên cùng holdout: ΔF1 +6.84 điểm (CI 95% 6.14–7.55%).
 
-Checkpoint `artifacts/ner/model-best`; SHA-256 `6e39eb3b0f2448eef34c83f8cce3a9f581cc9115e6fe25b1792fca689a53970d`; split SHA-256 `b5a2f114e13f37fef0954e5a2ea78783feaef80e75bde6661f4b66b94240fbb2`. API kiểm tra manifest/checksum và chạy hybrid bằng checkpoint này.
+Độ trễ CPU p95 lớn nhất so với ngân sách: 29.6 ms cho 3000 ký tự (recall), ngân sách 300 ms.
 
-Nguồn: [NVIDIA Nemotron-PII](https://huggingface.co/datasets/nvidia/Nemotron-PII), CC BY 4.0. Mapping, audit, subset và giới hạn nguồn: [dataset_card.md](dataset_card.md). Chưa đánh giá trên nguồn thực tế độc lập hoặc nhiều seed; dedup hiện tại không loại mọi template/persona gần trùng.
+## Giới hạn
+
+- Dữ liệu synthetic một nguồn (NVIDIA Nemotron-PII, CC BY 4.0); chưa đánh giá trên văn bản thật độc lập.
+- Chỉ tiếng Anh; phục vụ PERSON/EMAIL/PHONE. Output luôn cần người rà soát.
+- Ít seed; validation (official train) và holdout (official test) có phân bố PERSON khác nhau.
+
+Chi tiết: [training_evaluation_v3.md](training_evaluation_v3.md). Bản v2: [training_evaluation.md](training_evaluation.md).

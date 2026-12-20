@@ -1,12 +1,12 @@
 {
   "config": {
     "argv": [
-      "C:\\Program Files\\nodejs\\node.exe",
-      "D:\\Documents\\NLP\\privacy-slate\\frontend\\node_modules\\@playwright\\test\\cli.js",
+      "/opt/node22/bin/node",
+      "/home/claude/repo/frontend/node_modules/.bin/playwright",
       "test"
     ],
-    "configFile": "D:\\Documents\\NLP\\privacy-slate\\frontend\\playwright.config.ts",
-    "rootDir": "D:/Documents/NLP/privacy-slate/frontend/tests/e2e",
+    "configFile": "/home/claude/repo/frontend/playwright.config.ts",
+    "rootDir": "/home/claude/repo/frontend/tests/e2e",
     "failOnFlakyTests": false,
     "forbidOnly": false,
     "fullyParallel": false,
@@ -22,7 +22,7 @@
     "preserveOutput": "always",
     "projects": [
       {
-        "outputDir": "D:/Documents/NLP/privacy-slate/frontend/test-results",
+        "outputDir": "/home/claude/repo/frontend/test-results",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
@@ -30,7 +30,7 @@
         },
         "id": "",
         "name": "",
-        "testDir": "D:/Documents/NLP/privacy-slate/frontend/tests/e2e",
+        "testDir": "/home/claude/repo/frontend/tests/e2e",
         "testIgnore": [],
         "testMatch": [
           "**/*.@(spec|test).?(c|m)[jt]s?(x)"
@@ -42,15 +42,15 @@
       {
         "grep": {},
         "grepInvert": null,
-        "outputDir": "D:\\Documents\\NLP\\privacy-slate\\frontend\\test-results",
+        "outputDir": "/home/claude/repo/frontend/test-results",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
           "actualWorkers": 1
         },
         "name": "",
-        "testDir": "D:\\Documents\\NLP\\privacy-slate\\frontend\\tests\\e2e",
-        "snapshotDir": "D:\\Documents\\NLP\\privacy-slate\\frontend\\tests\\e2e",
+        "testDir": "/home/claude/repo/frontend/tests/e2e",
+        "snapshotDir": "/home/claude/repo/frontend/tests/e2e",
         "testIgnore": [],
         "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
         "timeout": 40000,
@@ -74,7 +74,8 @@
           "permissions": [
             "clipboard-read",
             "clipboard-write"
-          ]
+          ],
+          "channel": "chrome"
         },
         "dependencies": [],
         "ignoreSnapshots": false,
@@ -108,6 +109,82 @@
   },
   "suites": [
     {
+      "title": "v3.spec.ts",
+      "file": "v3.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "v3: sensitivity, manual marking, removal, mask styles, shortcut and TXT import",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 40000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1617,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T09:22:44.708Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "db0217481e7e2341cf40-a9d7d6f7857731069338",
+          "file": "v3.spec.ts",
+          "line": 5,
+          "column": 1
+        },
+        {
+          "title": "v3: non-English warning and evaluation v3 section",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 40000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 682,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T09:22:46.918Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "db0217481e7e2341cf40-b20f2ecfb1034e2cc2a4",
+          "file": "v3.spec.ts",
+          "line": 64,
+          "column": 1
+        }
+      ]
+    },
+    {
       "title": "workspace.spec.ts",
       "file": "workspace.spec.ts",
       "column": 0,
@@ -129,12 +206,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1918,
+                  "duration": 1402,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-03T05:32:59.817Z",
+                  "startTime": "2026-12-20T09:22:47.645Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -163,12 +240,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 551,
+                  "duration": 864,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-03T05:33:02.138Z",
+                  "startTime": "2026-12-20T09:22:49.057Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -197,12 +274,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 323,
+                  "duration": 525,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-03T05:33:02.698Z",
+                  "startTime": "2026-12-20T09:22:49.944Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -231,12 +308,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 430,
+                  "duration": 612,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-03T05:33:03.029Z",
+                  "startTime": "2026-12-20T09:22:50.481Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -265,12 +342,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 694,
+                  "duration": 813,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-03T05:33:03.469Z",
+                  "startTime": "2026-12-20T09:22:51.105Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -299,12 +376,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 575,
+                  "duration": 722,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-03T05:33:04.173Z",
+                  "startTime": "2026-12-20T09:22:51.930Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -333,12 +410,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 488,
+                  "duration": 757,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-03T05:33:04.758Z",
+                  "startTime": "2026-12-20T09:22:52.664Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -367,12 +444,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1149,
+                  "duration": 1561,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-03T05:33:05.254Z",
+                  "startTime": "2026-12-20T09:22:53.432Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -401,12 +478,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 545,
+                  "duration": 857,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-03T05:33:06.411Z",
+                  "startTime": "2026-12-20T09:22:55.005Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -424,9 +501,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-03T05:32:54.392Z",
-    "duration": 13001.820000000002,
-    "expected": 9,
+    "startTime": "2026-12-20T09:22:41.420Z",
+    "duration": 14580.288999999999,
+    "expected": 11,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0

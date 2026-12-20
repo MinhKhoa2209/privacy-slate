@@ -80,6 +80,44 @@ def main():
     out = ROOT / 'docs/reports/training_evaluation_v3.md'
     out.write_text('\n'.join(L) + '\n', encoding='utf-8')
     print('wrote', out.relative_to(ROOT).as_posix(), len(L), 'lines')
+    if train and final:
+        write_model_card(train, final, split, holdout, policy, latency, state)
+
+
+def write_model_card(train, final, split, holdout, policy, latency, state):
+    spec, h = train['spec'], final['holdout']
+    hy, v2 = h['engines']['hybrid_v3'], h['engines'].get('hybrid_v2_shipped')
+    kept = [d['component'] for d in state.get('decisions', []) if d['kept']]
+    dropped = [d['component'] for d in state.get('decisions', []) if not d['kept']]
+    M = ['# Model card — Privacy Slate NER v3', '',
+         f"Model `{train['model_version']}`; checkpoint SHA-256 `{train['checkpoint_sha256']}`. Khởi tạo: `{train['initialization']}`; "
+         'không dùng trọng số bên ngoài (`external_weights: false`). Mọi vector và tok2vec pretrain (nếu có) đều tự học trên corpus Nemotron-PII đã loại validation/holdout.', '',
+         '## Kiến trúc và huấn luyện', '',
+         f"- spaCy 3.8, tok2vec MultiHashEmbed + MaxoutWindowEncoder (width {spec.get('width', 96)}, depth {spec.get('depth', 4)}), NER transition-based (hidden {spec.get('hidden', 64)}).",
+         f"- Static vectors tự train: {'có' if spec.get('vectors') else 'không'}; tự pretrain tok2vec: {'có' if spec.get('pretrain') else 'không'}; "
+         f"lịch LR: {spec.get('schedule')}; augmentation: {'có' if spec.get('augment') else 'không'}; nhãn phụ: {spec.get('mode')}.",
+         f"- Dữ liệu: {split['splits']['train']['documents']:,} document train, {split['splits']['validation']['documents']:,} validation (mỗi UID một document); GPU RTX 3050; inference CPU.",
+         f"- Thành phần được giữ theo quy tắc khai báo trước: {', '.join(kept) or 'không'}; bị bỏ: {', '.join(dropped) or 'không'}.",
+         f"- Hậu xử lý (chọn trên validation): {', '.join(policy['selected_steps']) if policy else 'N/A'}.", '',
+         f"## Kết quả holdout v3 ({h['documents']:,} document, chấm một lần)", '',
+         '| Engine | Precision | Recall | F1 | CI 95% F1 |', '|---|---:|---:|---:|---:|']
+    for name in ['regex_v2', 'ner_v3', 'hybrid_v3', 'hybrid_v3_recall', 'hybrid_v3_precision', 'hybrid_v2_shipped', 'hybrid_e0']:
+        if name in h['engines']:
+            e = h['engines'][name]
+            M.append(f"| {name} | {pct(e['precision'])} | {pct(e['recall'])} | {pct(e['f1'])} | {ci(e['ci95'].get('f1'))} |")
+    if v2:
+        p = h['paired'].get('hybrid_v3_vs_hybrid_v2_shipped')
+        M += ['', f"So với hệ thống v2 trên cùng holdout: ΔF1 {p['f1']['delta'] * 100:+.2f} điểm (CI 95% {ci(p['f1']['ci95'])})." if p else '']
+    if latency:
+        worst = max(latency['rows'], key=lambda r: r['p95_ms'] / r['budget_p95_ms'])
+        M += ['', f"Độ trễ CPU p95 lớn nhất so với ngân sách: {worst['p95_ms']:.1f} ms cho {worst['characters']} ký tự ({worst['sensitivity']}), ngân sách {worst['budget_p95_ms']:.0f} ms."]
+    M += ['', '## Giới hạn', '',
+          '- Dữ liệu synthetic một nguồn (NVIDIA Nemotron-PII, CC BY 4.0); chưa đánh giá trên văn bản thật độc lập.',
+          '- Chỉ tiếng Anh; phục vụ PERSON/EMAIL/PHONE. Output luôn cần người rà soát.',
+          '- Ít seed; validation (official train) và holdout (official test) có phân bố PERSON khác nhau.', '',
+          'Chi tiết: [training_evaluation_v3.md](training_evaluation_v3.md). Bản v2: [training_evaluation.md](training_evaluation.md).']
+    (ROOT / 'docs/reports/model_card.md').write_text('\n'.join(x for x in M if x is not None) + '\n', encoding='utf-8')
+    print('wrote docs/reports/model_card.md')
 
 
 if __name__ == '__main__':

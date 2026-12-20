@@ -54,11 +54,11 @@ def main(run_dir, policy_path):
     for name in ['training_history.json', 'training_environment.json']:
         (target / name).unlink(missing_ok=True)
     rules = {'version': 'privacy-slate-rules-v3', 'implementation': 'backend/app/nlp/engine.py', 'pipeline': 'v3',
-             'selected_policy': 'email_guard', 'postprocess': policy['selected_steps'],
+             'selected_policy': 'v3', 'base': policy.get('base', 'email_guard'), 'postprocess': policy['selected_steps'],
              'selection_source': 'reports/v3/policy_selection.json; validation v3 only',
              'policy_selection_sha256': sha(policy_path), 'supported_types': ['EMAIL', 'PHONE'],
              'sensitivity': {'balanced': 'selected steps', 'recall': 'selected + phone_rules_v3 + field_cues + propagate_names',
-                             'precision': 'guarded NER + regex EMAIL + denylist'},
+                             'precision': 'selected base + denylist'},
              'confidence': None,
              'limitations': ['Not full RFC email validation', 'Phone-like IDs may be false positives',
                              'PERSON requires trained NER', 'English only']}

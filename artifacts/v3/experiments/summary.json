@@ -1,0 +1,344 @@
+{
+ "E0/v2_recipe_6k": {
+  "exp": "E0",
+  "variant": "v2_recipe_6k",
+  "spec": {
+   "arch": "v2_internal",
+   "width": 96,
+   "depth": 4,
+   "rows": [
+    5000,
+    1000,
+    2500,
+    2500
+   ],
+   "hidden": 64,
+   "vectors": false,
+   "pretrain": false,
+   "schedule": "constant",
+   "factory": "ner",
+   "mode": "primary",
+   "subset": 6000,
+   "augment": false,
+   "dropout": 0.2,
+   "max_steps": 15000,
+   "eval_frequency": 500,
+   "patience": 2500
+  },
+  "seeds": [
+   42,
+   43
+  ],
+  "precision_mean": 0.9658366321814112,
+  "recall_mean": 0.9298500783172969,
+  "f1_mean": 0.9472721511307446,
+  "f2_mean": 0.9366891882041095,
+  "precision_std": 0.015417723632921059,
+  "recall_std": 0.026107097537654993,
+  "f1_std": 0.006136189588241695,
+  "f2_std": 0.018298294332051976,
+  "per_seed_f1": [
+   0.9429332098622526,
+   0.9516110923992366
+  ]
+ },
+ "E1/base_6000": {
+  "exp": "E1",
+  "variant": "base_6000",
+  "spec": {
+   "arch": "tok2vec",
+   "width": 96,
+   "depth": 4,
+   "rows": [
+    5000,
+    1000,
+    2500,
+    2500
+   ],
+   "hidden": 64,
+   "vectors": false,
+   "pretrain": false,
+   "schedule": "constant",
+   "factory": "ner",
+   "mode": "primary",
+   "subset": 6000,
+   "augment": false,
+   "dropout": 0.2,
+   "max_steps": 10000,
+   "eval_frequency": 1000,
+   "patience": 3000
+  },
+  "seeds": [
+   42
+  ],
+  "precision_mean": 0.9684854186265287,
+  "recall_mean": 0.9214589393600358,
+  "f1_mean": 0.9443871115697741,
+  "f2_mean": 0.9304953000723066,
+  "precision_std": 0.0,
+  "recall_std": 0.0,
+  "f1_std": 0.0,
+  "f2_std": 0.0,
+  "per_seed_f1": [
+   0.9443871115697741
+  ]
+ },
+ "E1/base_full": {
+  "exp": "E1",
+  "variant": "base_full",
+  "spec": {
+   "arch": "tok2vec",
+   "width": 96,
+   "depth": 4,
+   "rows": [
+    5000,
+    1000,
+    2500,
+    2500
+   ],
+   "hidden": 64,
+   "vectors": false,
+   "pretrain": false,
+   "schedule": "constant",
+   "factory": "ner",
+   "mode": "primary",
+   "subset": "full",
+   "augment": false,
+   "dropout": 0.2,
+   "max_steps": 10000,
+   "eval_frequency": 1000,
+   "patience": 3000
+  },
+  "seeds": [
+   42,
+   43
+  ],
+  "precision_mean": 0.981864998305058,
+  "recall_mean": 0.980756321324681,
+  "f1_mean": 0.9813059023138989,
+  "f2_mean": 0.9809750148714551,
+  "precision_std": 0.003375685628235182,
+  "recall_std": 0.002531597336984748,
+  "f1_std": 0.00041870919108063,
+  "f2_std": 0.001352268901418879,
+  "per_seed_f1": [
+   0.9810098302055407,
+   0.9816019744222572
+  ]
+ },
+ "E2/aux_min": {
+  "exp": "E2",
+  "variant": "aux_min",
+  "spec": {
+   "arch": "tok2vec",
+   "width": 96,
+   "depth": 4,
+   "rows": [
+    5000,
+    1000,
+    2500,
+    2500
+   ],
+   "hidden": 64,
+   "vectors": false,
+   "pretrain": false,
+   "schedule": "constant",
+   "factory": "ner",
+   "mode": "aux_min",
+   "subset": "full",
+   "augment": false,
+   "dropout": 0.2,
+   "max_steps": 10000,
+   "eval_frequency": 1000,
+   "patience": 3000
+  },
+  "seeds": [
+   42,
+   43
+  ],
+  "precision_mean": 0.9817101849945056,
+  "recall_mean": 0.9788543298277019,
+  "f1_mean": 0.9802795726441047,
+  "f2_mean": 0.9794237847858662,
+  "precision_std": 0.00011805360191830936,
+  "recall_std": 0.002056922836300083,
+  "f1_std": 0.0009726054504197357,
+  "f2_std": 0.0016239539664534958,
+  "per_seed_f1": [
+   0.9809673085535154,
+   0.9795918367346939
+  ]
+ },
+ "E3/vectors": {
+  "exp": "E3",
+  "variant": "vectors",
+  "spec": {
+   "arch": "tok2vec",
+   "width": 96,
+   "depth": 4,
+   "rows": [
+    5000,
+    1000,
+    2500,
+    2500
+   ],
+   "hidden": 64,
+   "vectors": true,
+   "pretrain": false,
+   "schedule": "constant",
+   "factory": "ner",
+   "mode": "primary",
+   "subset": "full",
+   "augment": false,
+   "dropout": 0.2,
+   "max_steps": 10000,
+   "eval_frequency": 1000,
+   "patience": 3000
+  },
+  "seeds": [
+   42,
+   43
+  ],
+  "precision_mean": 0.9824731479813167,
+  "recall_mean": 0.984448422465876,
+  "f1_mean": 0.9834588002447708,
+  "f2_mean": 0.984052095648713,
+  "precision_std": 0.002318785464788634,
+  "recall_std": 0.00047467450068466475,
+  "f1_std": 0.0009248626660280348,
+  "f2_std": 8.581625927949924e-05,
+  "per_seed_f1": [
+   0.9828048235819562,
+   0.9841127769075856
+  ]
+ },
+ "E4/pretrain": {
+  "exp": "E4",
+  "variant": "pretrain",
+  "spec": {
+   "arch": "tok2vec",
+   "width": 96,
+   "depth": 4,
+   "rows": [
+    5000,
+    1000,
+    2500,
+    2500
+   ],
+   "hidden": 64,
+   "vectors": true,
+   "pretrain": true,
+   "schedule": "constant",
+   "factory": "ner",
+   "mode": "primary",
+   "subset": "full",
+   "augment": false,
+   "dropout": 0.2,
+   "max_steps": 10000,
+   "eval_frequency": 1000,
+   "patience": 3000
+  },
+  "seeds": [
+   42,
+   43
+  ],
+  "precision_mean": 0.9781468571147756,
+  "recall_mean": 0.9853434772879839,
+  "f1_mean": 0.9817250036391814,
+  "f2_mean": 0.9838912003448868,
+  "precision_std": 0.006903173009379065,
+  "recall_std": 0.00047467450068466475,
+  "f1_std": 0.0032413566898780665,
+  "f2_std": 0.001018311421416444,
+  "per_seed_f1": [
+   0.9794330183435241,
+   0.9840169889348385
+  ]
+ },
+ "E6/warmup_linear": {
+  "exp": "E6",
+  "variant": "warmup_linear",
+  "spec": {
+   "arch": "tok2vec",
+   "width": 96,
+   "depth": 4,
+   "rows": [
+    5000,
+    1000,
+    2500,
+    2500
+   ],
+   "hidden": 64,
+   "vectors": true,
+   "pretrain": false,
+   "schedule": "warmup_linear",
+   "factory": "ner",
+   "mode": "primary",
+   "subset": "full",
+   "augment": false,
+   "dropout": 0.2,
+   "max_steps": 10000,
+   "eval_frequency": 1000,
+   "patience": 3000
+  },
+  "seeds": [
+   42,
+   43
+  ],
+  "precision_mean": 0.985895162862833,
+  "recall_mean": 0.9853434772879839,
+  "f1_mean": 0.9856190915718904,
+  "f2_mean": 0.9854536682177651,
+  "precision_std": 0.0003009958984580279,
+  "recall_std": 0.0007911241678076699,
+  "f1_std": 0.00024536984037189507,
+  "f2_std": 0.0005728957247519073,
+  "per_seed_f1": [
+   0.9854455888938648,
+   0.985792594249916
+  ]
+ },
+ "E7/augment": {
+  "exp": "E7",
+  "variant": "augment",
+  "spec": {
+   "arch": "tok2vec",
+   "width": 96,
+   "depth": 4,
+   "rows": [
+    5000,
+    1000,
+    2500,
+    2500
+   ],
+   "hidden": 64,
+   "vectors": true,
+   "pretrain": false,
+   "schedule": "warmup_linear",
+   "factory": "ner",
+   "mode": "primary",
+   "subset": "full",
+   "augment": true,
+   "dropout": 0.2,
+   "max_steps": 10000,
+   "eval_frequency": 1000,
+   "patience": 3000
+  },
+  "seeds": [
+   42,
+   43
+  ],
+  "precision_mean": 0.9836224919310613,
+  "recall_mean": 0.9875811143432536,
+  "f1_mean": 0.9855966043865243,
+  "f2_mean": 0.986786056752565,
+  "precision_std": 0.0019970526443359657,
+  "recall_std": 0.0011075738349307536,
+  "f1_std": 0.00045097654230813233,
+  "f2_std": 0.0004826487991471953,
+  "per_seed_f1": [
+   0.9859154929577465,
+   0.9852777158153022
+  ]
+ }
+}

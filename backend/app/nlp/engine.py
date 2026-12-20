@@ -3,7 +3,7 @@ import hashlib
 import json
 from pathlib import Path
 from .detectors import candidates_from_doc
-from .policies import combine, guarded_rules
+from .policies import EMAIL, combine, guarded_rules, valid_phone
 from . import postprocess
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -16,15 +16,22 @@ SENSITIVITY = ('balanced', 'recall', 'precision')
 RECALL_EXTRA = ['phone_rules_v3', 'field_cues', 'propagate_names']
 
 
+BASE = CONFIG.get('base', 'email_guard')  # v3: 'ner' (raw NER) or 'email_guard' (guarded NER + regex EMAIL)
+
+
+def _base(text, ner):
+    return list(ner) if BASE == 'ner' else combine(text, ner, 'email_guard')
+
+
 def _balanced(text, ner):
     if PIPELINE == 'v3':
-        return postprocess.apply(text, combine(text, ner, 'email_guard'), STEPS)
+        return postprocess.apply(text, _base(text, ner), STEPS)
     return combine(text, ner, POLICY)
 
 
 def prediction_candidates(text, ner, mode='hybrid', sensitivity='balanced'):
     """balanced = the validation-selected policy; recall adds every recall-oriented rule;
-    precision keeps guarded NER + regex EMAIL (+ denylist), without rule-only PHONE/PERSON additions."""
+    precision keeps validated NER spans (+ denylist) without any rule-only additions."""
     if mode == 'ner':
         return list(ner)
     if mode == 'regex':
@@ -33,10 +40,14 @@ def prediction_candidates(text, ner, mode='hybrid', sensitivity='balanced'):
         raise ValueError('Unknown sensitivity.')
     if sensitivity == 'recall':
         base = _balanced(text, ner)
+        if PIPELINE == 'v3' and BASE == 'ner':  # add regex EMAIL on top of raw NER
+            base = base + [c for c in guarded_rules(text) if c.label == 'EMAIL']
         extra = [step for step in RECALL_EXTRA if step not in STEPS]
         return postprocess.apply(text, base, extra)
-    if sensitivity == 'precision':
-        return postprocess.apply(text, combine(text, ner, 'email_guard'), ['denylist'])
+    if sensitivity == 'precision':  # validated NER spans only (no rule-only additions) + denylist
+        guarded = [c for c in ner if (c.label != 'EMAIL' or EMAIL.fullmatch(text[c.start:c.end]))
+                   and (c.label != 'PHONE' or valid_phone(text[c.start:c.end]))]
+        return postprocess.apply(text, guarded, ['denylist'])
     return _balanced(text, ner)
 
 

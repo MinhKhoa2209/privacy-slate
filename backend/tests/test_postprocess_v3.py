@@ -44,4 +44,5 @@ def test_sensitivity_modes_are_ordered():
     get = lambda mode: spans(text, engine.prediction_candidates(text, ner, sensitivity=mode))
     precision, balanced, recall = get('precision'), get('balanced'), get('recall')
     assert precision <= balanced <= recall
-    assert ('Tumur', 'PERSON') in recall and ('a@b.co', 'EMAIL') in precision
+    assert ('Tumur', 'PERSON') in recall and ('a@b.co', 'EMAIL') in recall
+    assert ('Tumur Tumen', 'PERSON') in precision

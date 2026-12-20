@@ -1,5 +1,7 @@
 # Privacy Slate — Kế hoạch nâng cấp v3
 
+> ✅ **Trạng thái 20/12/2026: đã hoàn thành theo phương án tối giản** (điều chỉnh 19/12, ghi trong `configs/v3/selection_rule.json`): E5 (lưới kiến trúc), E8 (beam), E9 (ensemble), nhãn mở rộng trên UI (P7.2) và phím tắt điều hướng span không thực hiện. Kết quả: [README](README.md), [training_evaluation_v3.md](reports/training_evaluation_v3.md).
+
 > **Ràng buộc chốt:** model phải do nhóm **tự train**. Không dùng trọng số pretrained bên ngoài (transformer, word vectors, `en_core_web_*`). Mọi bước "pretrain" trong kế hoạch này đều tự học trên corpus Nemotron-PII đã pin.
 >
 > **Ngày lập:** 18/12/2026 · **Baseline:** `ner-6e39eb3b0f24` + policy `phone_context` (rules v2)
