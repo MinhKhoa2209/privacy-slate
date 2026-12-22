@@ -1,6 +1,6 @@
 # Privacy Slate — Báo cáo đồ án NLP
 
-Cập nhật: 22/12/2026. Engine v4.1 (`privacy-slate-rules-v4.1`), model tiếng Anh `ner-745f3e7a2fae` (v3). Phạm vi: web app chạy cục bộ, giao diện tiếng Việt, xử lý văn bản và tài liệu (TXT, DOCX, PDF, PDF scan qua OCR tùy chọn) tiếng Anh và tiếng Việt cho 8 loại thông tin, xuất lại DOCX/PDF đã che. Các mục 1–9 mô tả lớp tiếng Anh (v3); mục 10 mô tả v4, mục 11 mô tả v4.1.
+Cập nhật: 22/12/2026. Engine v4.2 (`privacy-slate-rules-v4.2`), model tiếng Anh `ner-745f3e7a2fae` (v3). Phạm vi: web app chạy cục bộ, giao diện tiếng Việt, xử lý văn bản và tài liệu (TXT, DOCX, PDF, PDF scan qua OCR tùy chọn) tiếng Anh và tiếng Việt cho 8 loại thông tin, xuất lại DOCX/PDF đã che. Các mục 1–9 mô tả lớp tiếng Anh (v3); mục 10 mô tả v4, mục 11 mô tả v4.1, mục 12 mô tả v4.2.
 
 ## 1. Bài toán và đầu ra
 
@@ -198,11 +198,37 @@ Precision giữ cao (94,9% tiếng Việt, 92,1% trộn); lỗi chủ yếu là 
 
 **Giao diện.** Nhãn "Địa chỉ" có màu riêng; nút tải DOCX/PDF đã che; trên màn hình hẹp, danh sách vùng thành bảng trượt từ dưới lên với nút mở/thu gọn. Kiểm thử E2E chạy axe-core với chuẩn WCAG 2.1 A/AA trên trang trống, trang rà soát, bản đã che, màn hình điện thoại và trang Đánh giá; lỗi tương phản của nhãn tên người và số điện thoại đã được sửa (màu chữ đậm hơn, tỉ lệ ≥ 5:1).
 
-## 12. Giới hạn và hướng phát triển
+## 12. Bổ sung v4.2: tên không có họ, địa chỉ kiểu tiếng Anh, tập test v3
+
+**Quy trình.** Tập test v2 đã được chấm cho v4.1, nên trước khi chỉnh v4.2 Claude viết và khóa tập test v3 mới (commit `480f4fc`): 248 văn bản tiếng Việt (318 thực thể) và 191 văn bản trộn (287 thực thể), với thể loại chưa có trong các tập trước (nhóm Zalo, phiếu giao hàng, hóa đơn, hợp đồng, CV, SMS ngân hàng, Slack, code review, chat hỗ trợ khách hàng, tên không dấu và viết thường). Sau đó các tập đã xem (dev, test v1, test v2; 797 văn bản) trở thành dữ liệu phát triển. Engine được chốt (commit `d6d1d04`) rồi mới chấm test v3, một lần.
+
+**Phân tích lỗi trên dữ liệu phát triển.** 135 lần bỏ sót và 43 nhận nhầm. Phần lớn bỏ sót là tên không có họ: sau danh xưng viết hoa đầu câu ("Chị Hải Yến"), sau vai trò ("shipper", "tổng đài viên", "Driver"), trong danh sách, tên hai âm tiết không có họ ("Bảo Long đi học"), tên không dấu trong câu tiếng Anh ("Hoai Nam"), họ ít gặp (Bế, Cầm, Lò, Mã, Phó). Địa chỉ kiểu tiếng Anh bị cắt sai vì một biểu thức tìm "anh", "em", "nha" ngay bên trong "Thanh", "Kiem", "Nha Trang".
+
+**Thay đổi.**
+
+- Tên: danh xưng và vai trò (tiếng Việt và tiếng Anh, kể cả Mr./Ms.); hai–ba âm tiết đều là tên phổ biến (danh sách ~250 âm tiết) và không thuộc danh sách địa danh (~250 tỉnh, quận, phường, địa điểm); tên cạnh một tên đã biết trong danh sách hoặc sau "gồm", "members", "cc"; lặp lại tên đã thấy (tên một âm tiết không lặp ở đầu câu); tên sau "cho", "của", "nhà", "tên", "từ" nếu là tên phổ biến hoặc tên nước ngoài; tên viết thường khi gọi ("bạn hoàng ơi"). Các luật này chỉ chạy trong đoạn tiếng Việt và đoạn trộn; trên validation tiếng Anh, chạy cả trong đoạn tiếng Anh làm thêm ~850 nhận nhầm nên đã bị giới hạn.
+- Làm sạch tên: bỏ vai trò dính vào tên của model tiếng Anh ("Driver Sang" → "Sang"), bỏ tên trùng thương hiệu, phòng ban, địa danh.
+- Địa chỉ: sửa lỗi cắt trong từ, nhận "5th floor", "Quốc lộ 1A", tên tòa nhà trước số nhà ("Dreamplex, 21 Nguyen Trung Ngan, District 1"), cắt phần đuôi viết thường ("Ha Noi truoc 18h").
+- Số: tổng đài 1800/1900; số tài khoản sau "tài khoản", "TK", "account"; không coi số sau "mật khẩu", "wifi" là số điện thoại.
+- Lớp tiếng Anh không đổi; trên validation, F1 Cân bằng 98,55% so với 98,58% của v3.
+
+**Kết quả trên test v3 (chấm một lần, Cân bằng, bootstrap 1.000 lần):**
+
+| Tập | v4.1 | v4.2 | CI 95% v4.2 | Tên người v4.1 → v4.2 | Địa chỉ v4.1 → v4.2 |
+|---|---:|---:|---:|---:|---:|
+| Tiếng Việt · test v3 | 79,29% | **91,47%** | 88,46–94,12% | 77,6% → 92,3% | 58,8% → 70,4% |
+| Trộn Việt – Anh · test v3 | 78,28% | **85,60%** | 81,57–89,26% | 77,8% → 86,4% | 55,6% → 55,6% |
+| Tiếng Anh · holdout v3 (hồi quy) | 98,64% | 98,64% | 98,32–98,92% | – | – |
+
+Precision giữ cao (93,7% và 95,3%); lỗi chính vẫn là bỏ sót: 49 tên trong văn bản trộn (tên một âm tiết không có tín hiệu, tên nước ngoài model tiếng Anh không nhận) và địa chỉ không có số nhà. Trên dữ liệu phát triển F1 đạt 98,3%, cao hơn test 7–13 điểm: quy tắc vẫn khớp dữ liệu đã thấy hơn văn bản mới. Số liệu: [`reports/vi/v4_2_test_v3.json`](../reports/vi/v4_2_test_v3.json).
+
+**Model tiếng Việt, lần thứ ba.** Lần này model học từ văn bản viết tay (các fold còn lại ×5) cộng 12.000 văn bản tổng hợp, đánh giá bằng kiểm định chéo 3 fold trên dữ liệu phát triển. Model thêm 40 nhận nhầm mà không giảm bỏ sót (F1 tên người 94,6% so với 97,6% của quy tắc), nên vẫn không dùng ([kết quả](../reports/vi/cv_experiment.json)). So sánh này thiên về quy tắc vì quy tắc đã chỉnh trên mọi fold, nhưng model cũng không tìm được các tên mà quy tắc bỏ sót.
+
+## 13. Giới hạn và hướng phát triển
 
 - Dữ liệu tiếng Anh là synthetic từ một nguồn; các tập tiếng Việt do một tác giả AI viết, cùng tác giả với quy tắc. Chưa đo trên văn bản thật.
-- Tên người trong tin nhắn trộn (recall 73%) và địa chỉ không có số nhà vẫn là lỗi chính. Chưa nhận diện ngày sinh, mật khẩu, mã OTP, địa chỉ nước ngoài.
+- Tên người trong tin nhắn trộn (recall 77% trên test v3) và địa chỉ không có số nhà vẫn là lỗi chính. Chưa nhận diện ngày sinh, mật khẩu, mã OTP; địa chỉ nước ngoài chỉ nhận được khi giống dạng địa chỉ Việt Nam.
 - PDF xuất dạng ảnh không che được chữ nằm sẵn trong ảnh; bản scan chỉ xuất được `.txt`.
 - Lớp tiếng Anh chỉ 2 seed; PERSON vẫn là nguồn lỗi chính.
 
-Hướng phát triển: gán nhãn văn bản tiếng Việt thật để có tập đánh giá độc lập với tác giả quy tắc; model tiếng Việt học từ dữ liệu thật thay vì mẫu tổng hợp; dùng vị trí chữ của OCR để xuất PDF scan đã che. Các tập test v2 nay cũng đã được xem, nên cải tiến tiếp theo cần tập test mới. Người dùng vẫn cần tự rà soát kết quả trước khi chia sẻ.
+Hướng phát triển: gán nhãn văn bản tiếng Việt thật để có tập đánh giá độc lập với tác giả quy tắc; model tiếng Việt học từ dữ liệu thật thay vì mẫu tổng hợp; dùng vị trí chữ của OCR để xuất PDF scan đã che. Tập test v3 nay cũng đã được xem, nên cải tiến tiếp theo cần tập test mới. Người dùng vẫn cần tự rà soát kết quả trước khi chia sẻ.

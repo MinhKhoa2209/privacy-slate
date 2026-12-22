@@ -79,6 +79,39 @@ def repair_boundaries(text, spans):
     return out
 
 
+ROLE_PREFIX = {'ask', 'driver', 'coach', 'customer', 'student', 'patient', 'recruiter', 'courier', 'agent', 'kindly', 'dear', 'hi',
+               'hello', 'hey', 'thanks', 'mr', 'mrs', 'ms', 'dr', 'prof', 'sếp', 'team', 'lead', 'teacher', 'uncle', 'auntie',
+               'aunt', 'client', 'supplier', 'vendor', 'tour', 'guide', 'shipper', 'pls', 'please', 'cc', 'fyi', 'ping', 'host',
+               'speaker', 'mentor', 'intern', 'tenant', 'landlord', 'nominee', 'interviewer', 'stylist', 'chef', 'ceo', 'cto',
+               'coo', 'cfo', 'director', 'manager', 'engineer', 'officer', 'captain', 'congrats', 'congratulations', 'welcome',
+               'cảm', 'gửi', 'chào', 'kính'}
+NOT_PERSON_VALUES = {'CV', 'Kindly', 'Danh', 'Luật', 'Cô', 'Thầy', 'Quý', 'HR', 'QA', 'PR', 'CEO', 'CTO', 'COO', 'CFO', 'PIC',
+                     'Sếp', 'Team', 'Admin', 'IT', 'AI', 'Dev', 'Sales', 'Marketing', 'Finance', 'Legal', 'Design', 'Zalo',
+                     'Grab', 'Shopee', 'Momo', 'MoMo', 'Lazada', 'Tiki', 'Gmail', 'Slack', 'Jira', 'Figma', 'Google', 'Facebook'}
+
+
+def person_cleanup(text, spans):
+    """Cut role words the English model keeps in a name ("Driver Sang", "Ask Tuyet"); drop non-names and places."""
+    out = []
+    for s in spans:
+        if s.label == 'PERSON':
+            value = text[s.start:s.end]
+            words = value.split()
+            start = s.start
+            while len(words) > 1 and words[0].lower().rstrip('.,:') in ROLE_PREFIX:
+                start = text.index(words[1], start + len(words[0]))
+                words.pop(0)
+            value = ' '.join(words)
+            if text[start:start + len(value)] != value:
+                value = text[start:s.end]
+            if value in NOT_PERSON_VALUES or value.endswith(' City') or value.lower() in ROLE_PREFIX or \
+                    rules_vi._place(value) and not rules_vi._is_name(value.split()):
+                continue
+            s = Candidate(start, start + len(value), s.label, s.detectors)
+        out.append(s)
+    return out
+
+
 def _chunks(text):
     """Pieces of at most CHUNK code points, cut at line breaks where possible."""
     start = 0
@@ -141,11 +174,18 @@ def analyze(text, en_nlp=None, vi_nlp=None, sensitivity='balanced'):
             return True
         lang = next((lg for a, b, lg in lang_at if a <= c.start < b), 'en')
         value = t[c.start:c.end]
+        if lang != 'en' and rules_vi._blocked(t, c.start, value):  # "chung cư Sky Garden"
+            return False
         if lang == 'vi':  # keep foreign names ("Peter Lang") the English model finds inside Vietnamese text
             return rules_vi.looks_foreign(value)
         return lang == 'en' or not any(ch in VI_LETTERS for ch in value.lower())
     found = [c for c in en if keep(c)] + vi_layer(t, sensitivity, vi_nlp, segs)
-    found = repair_boundaries(t, found)
+    found = person_cleanup(t, repair_boundaries(t, found))
+    if sensitivity != 'precision':  # list neighbours and repeats of names, inside Vietnamese and mixed paragraphs only
+        non_en = [(a, b) for a, b, lang in segs if lang != 'en']
+        inside = lambda c: any(a <= c.start and c.end <= b for a, b in non_en)
+        found += [c for c in rules_vi.list_names(t, found) if inside(c)]
+        found += [c for c in rules_vi.propagate(t, found) if inside(c)]
     mapped = []
     for c in found:
         a, b = norm.to_original(c.start, c.end)

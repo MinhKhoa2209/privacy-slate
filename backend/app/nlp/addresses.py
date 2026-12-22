@@ -1,4 +1,4 @@
-"""Rules for postal addresses (Vietnamese and English-style Vietnamese addresses), v4.1.
+"""Rules for postal addresses (Vietnamese and English-style Vietnamese addresses), v4.2.
 
 An address is a run of comma-separated parts that starts with a house number, a building/lot/floor,
 or a field label ("Địa chỉ:", "Address:"), and is accepted only with evidence: an administrative
@@ -18,7 +18,8 @@ START = re.compile(
     r'(?<![\w/])(?:(?:số\s+)?\d{1,5}[A-Za-z]?(?:/\d{1,4}[A-Za-z]?)*\s+(?=[' + UP + r'a-zđ])'
     r'|(?:số|so)\s+\d'
     r'|(?:tầng|lầu|phòng|p\.|block|tòa(?:\s+nhà)?|nhà|lô|kho|ki-ốt|kiốt|hẻm|hem|ngõ|ngo|ngách|kiệt|ấp|thôn|xóm|'
-    r'chung\s+cư|khu\s+tập\s+thể|floor|room|lot|apartment|unit|gate|tower|block)\s+(?=(?-i:[\d' + UP + r'])))', re.I)
+    r'chung\s+cư|khu\s+tập\s+thể|floor|room|lot|apartment|unit|gate|tower|block|quốc\s+lộ|tỉnh\s+lộ|ql|tl)\s+(?=(?-i:[\d' + UP + r']))'
+    r'|\d{1,3}(?:st|nd|rd|th)\s+floor)', re.I)
 CUE = re.compile(
     r'(?<![\w])(?:địa\s+chỉ(?:\s+(?:liên\s+hệ|nhận(?:\s+thư)?|giao\s+hàng|công\s+ty|kinh\s+doanh|cũ|mới))?|đ/c|đc|dia\s+chi|'
     r'nơi\s+ở(?:\s+hiện\s+tại)?|thường\s+trú|tạm\s+trú(?:\s+tại)?|trụ\s+sở(?:\s+chính)?|giao(?:\s+hàng)?\s+(?:tới|đến|den|toi|về)|'
@@ -26,9 +27,12 @@ CUE = re.compile(
     r'(?:delivery|shipping|office|new|our\s+\w+\s+office)?\s*address|venue|location|pickup\s+point)\s*(?:is|:|-|–|tại|at)?\s*:?\s*',
     re.I)
 STOP = re.compile(r'\n|;|\s[–—|]\s|\s\(|\.\s+(?=[' + UP + r'])(?<!TP\.\s)(?<!Tp\.\s)(?<!Q\.\s)(?<!P\.\s)|[.!?](?=\s*$)')
-TAIL = re.compile(r'(?:,\s*)?(?:người\s+nhận|receiver|recipient|sđt|điện\s+thoại|phone|tel|người\s+liên\s+hệ|anh|chị|em|'
-                  r'mở\s+cửa|trước|từ\s+tháng|để|nhờ|là|rồi|nhé|nha|lúc|vào|khai\s+giảng|dress\s+code|bring|'
-                  r'đặt|còn|tạm|parking|gửi\s+xe|driver|văn\s+phòng\s+hcm)\b.*$', re.I | re.S)
+TAIL = re.compile(r'(?:,\s*)?(?<![\w])(?:người\s+nhận|receiver|recipient|sđt|điện\s+thoại|phone|tel|người\s+liên\s+hệ|anh|chị|em|'
+                  r'mở\s+cửa|trước|truoc|từ\s+tháng|để|nhờ|là|rồi|(?-i:nhé|nha|nhe)|lúc|luc|vào|khai\s+giảng|dress\s+code|'
+                  r'bring|đặt|còn|tạm|parking|gửi\s+xe|driver|văn\s+phòng\s+hcm|move-in|please|pls|ai|mọi\s+người)\b.*$',
+                  re.I | re.S)
+ADMIN_WORDS = re.compile(r'^(?:phường|p\.|xã|thị\s+trấn|thị\s+xã|quận|q\.|huyện|tỉnh|tp\.?|thành\s+phố|ấp|thôn|xóm|tổ|ward|'
+                         r'district|city|province|phuong|quan|huyen|tinh)$', re.I)
 
 
 def _parts(value):
@@ -41,7 +45,8 @@ MONTHS = re.compile(r'^(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|tháng
 
 
 UNIT = re.compile(r'(?:số|so|tầng|lầu|phòng|block|tòa(?:\s+nhà)?|nhà|lô|kho|ki-ốt|kiốt|hẻm|ngõ|ngách|kiệt|ấp|thôn|xóm|chung\s+cư|'
-                  r'khu|floor|room|lot|apartment|unit|gate|tower)(?![\w])', re.I)
+                  r'khu|floor|room|lot|apartment|unit|gate|tower|chợ|bệnh\s+viện|trường|ga|sân\s+bay|cảng|bến|bản|'
+                  r'level|suite|villa|warehouse|ktx|kí\s+túc\s+xá|hộp\s+thư|căn(?:\s+hộ)?|\d+(?:st|nd|rd|th))(?![\w])', re.I)
 
 
 def _shaped(part):
@@ -63,13 +68,38 @@ def _accept(value):
     return bool(ADMIN.search(value)) or bool(STREET.search(value)) or len(parts) >= 3
 
 
+def _trim_last(value):
+    """The last part ends at its first lower-case word ("Ha Noi truoc 18h"); a lone given name there is dropped."""
+    parts = value.split(',')
+    if len(parts) < 2:
+        return value
+    last = parts[-1]
+    words = last.split()
+    if not words or ADMIN.match(last.strip()) or STREET.match(last.strip()) or UNIT.match(last.strip()):
+        return value
+    keep = []
+    for w in words:
+        if w[:1].islower() and not w[:1].isdigit():
+            break
+        keep.append(w)
+    if not keep:
+        return ','.join(parts[:-1])
+    if len(keep) == 1 and not keep[0].isupper() and len(keep) < len(words) and keep[0] not in ('Hanoi', 'Saigon', 'HCMC', 'Huế'):
+        return ','.join(parts[:-1])  # "District 1, Bảo qua nhé": a name, not a place
+    return ','.join(parts[:-1]) + ',' + last[:last.index(keep[-1]) + len(keep[-1])]
+
+
 def _extent(text, start, limit=160):
     """End of an address that begins at `start`: stop at a line break, a dash, a bracket or a sentence end."""
     window = text[start:start + limit]
     m = STOP.search(window)
     value = window[:m.start()] if m else window
-    value = TAIL.sub('', value).rstrip(' ,.')
+    value = _trim_last(TAIL.sub('', value).rstrip(' ,.')).rstrip(' ,.')
     return start + len(value)
+
+
+PLACE_NAME_BEFORE = re.compile(r'(?:(?<![\w])(?:at|tại|ở|venue|location|address|office|địa\s+chỉ|to)\s*:?\s*)'
+                               r'((?:[A-Z' + UP + r'][\w\-&\']*|[a-zà-ỹđ]+)(?:\s+(?:[A-Z' + UP + r'][\w\-&\']*|[a-zà-ỹđ]+)){0,5}),\s*$')
 
 
 def detect(text):
@@ -78,7 +108,12 @@ def detect(text):
         a = m.end()
         b = _extent(text, a)
         value = text[a:b]
-        if b > a and _accept(value) and (any(c.isdigit() for c in value) or ADMIN.search(value)):
+        parts = _parts(value)
+        numbered = any(any(ch.isdigit() for ch in p) and not ADMIN.match(p) for p in parts)
+        admin_parts = sum(1 for p in parts if ADMIN.match(p))
+        if not parts or ADMIN_WORDS.match(parts[-1].split()[-1]):
+            continue  # "Công an phường": an admin word with no name after it
+        if b > a and _accept(value) and (numbered or admin_parts >= 2 or len(parts) >= 3):
             found.append(Candidate(a, b, 'ADDRESS', ('rule:address-cue',)))
     for m in START.finditer(text):
         a = m.start()
@@ -86,7 +121,16 @@ def detect(text):
             continue
         b = _extent(text, a)
         value = text[a:b]
-        if b > a and len(_parts(value)) >= 2 and _accept(value):
+        if b <= a or len(_parts(value)) < 2:
+            continue
+        # a building or venue name before the number: "at Dreamplex, 21 Nguyen Trung Ngan, District 1"
+        head = PLACE_NAME_BEFORE.search(text[max(0, a - 60):a])
+        if head and head.group(1)[:1].isupper() and len(head.group(1)) <= 45:
+            a2 = a - len(text[max(0, a - 60):a]) + head.start(1)
+            if _accept(text[a2:b]) and (_accept(value) or len(_parts(text[a2:b])) >= 3):
+                found.append(Candidate(a2, b, 'ADDRESS', ('rule:address',)))
+                continue
+        if _accept(value):
             found.append(Candidate(a, b, 'ADDRESS', ('rule:address',)))
     kept = []
     for c in sorted(found, key=lambda c: (-(c.end - c.start), c.start)):

@@ -90,5 +90,13 @@
       "street names (\"Lý Tự Trọng\", \"77 Phan Xích Long\")"
     ],
     "decision": "not shipped again: worse than rules on every dev set. The rules stay the Vietnamese PERSON layer; the model remains an experiment script."
+  },
+  "retry_v4_2": {
+    "protocol": "see reports/vi/cv_experiment.json (3-fold cross-validation on the seen hand-written sets, model trained on hand-written + synthetic text)",
+    "mean_person_f1": {
+      "rules_only": 0.9755,
+      "rules_plus_model": 0.9457
+    },
+    "decision": "not shipped (third attempt)"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "version": "privacy-slate-rules-v4.1",
+  "version": "privacy-slate-rules-v4.2",
   "implementation": "backend/app/nlp/engine.py",
   "pipeline": "v4",
   "base": "ner",

@@ -1,0 +1,74 @@
+{
+  "question": "Does a PERSON model trained on hand-written Vietnamese text add to the v4.2 rules?",
+  "protocol": "3-fold cross-validation over the seen hand-written sets (797 documents); model = blank spaCy xx NER, 3 epochs, trained on the other folds x5 + 12000 synthetic documents; rules were tuned on all folds (bias towards rules); test v3 not used",
+  "folds": [
+    {
+      "fold": 0,
+      "held_out_documents": 275,
+      "train_seconds": 128,
+      "rules": {
+        "micro_f1": 0.973293768545994,
+        "person_f1": 0.9681818181818181,
+        "person_fp": 3,
+        "person_fn": 11
+      },
+      "rules_plus_model": {
+        "micro_f1": 0.9437229437229437,
+        "person_f1": 0.9237472766884531,
+        "person_fp": 23,
+        "person_fn": 12
+      }
+    },
+    {
+      "fold": 1,
+      "held_out_documents": 242,
+      "train_seconds": 122,
+      "rules": {
+        "micro_f1": 0.9785123966942149,
+        "person_f1": 0.9692307692307692,
+        "person_fp": 2,
+        "person_fn": 10
+      },
+      "rules_plus_model": {
+        "micro_f1": 0.9644012944983819,
+        "person_f1": 0.9478908188585607,
+        "person_fp": 13,
+        "person_fn": 8
+      }
+    },
+    {
+      "fold": 2,
+      "held_out_documents": 280,
+      "train_seconds": 123,
+      "rules": {
+        "micro_f1": 0.9898697539797395,
+        "person_f1": 0.9890590809628009,
+        "person_fp": 0,
+        "person_fn": 5
+      },
+      "rules_plus_model": {
+        "micro_f1": 0.9742120343839542,
+        "person_f1": 0.9655172413793104,
+        "person_fp": 9,
+        "person_fn": 7
+      }
+    }
+  ],
+  "mean": {
+    "rules": {
+      "micro_f1": 0.9806,
+      "person_f1": 0.9755,
+      "person_fp": 5,
+      "person_fn": 26
+    },
+    "rules_plus_model": {
+      "micro_f1": 0.9608,
+      "person_f1": 0.9457,
+      "person_fp": 45,
+      "person_fn": 27
+    }
+  },
+  "decision_rule": "ship only if rules_plus_model improves both mean micro F1 and mean PERSON F1",
+  "decision": "not shipped: on held-out folds the model adds 40 false alarms and removes no misses (PERSON F1 0.946 vs 0.976 for rules alone)",
+  "caveat": "the rules were tuned on every fold, so the comparison favours them; but the model also fails to find the names the rules miss, so the bias does not explain the result"
+}

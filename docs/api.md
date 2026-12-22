@@ -1,4 +1,4 @@
-# API (engine v4.1)
+# API (engine v4.2)
 
 Base URL: `http://127.0.0.1:8000/api/v1`. Schema đầy đủ tại `/docs` hoặc [`openapi.json`](openapi.json). Mọi response có `Cache-Control: no-store`; server không lưu và không log nội dung.
 
@@ -33,7 +33,7 @@ Body: `{"text": "...", "sensitivity": "balanced" | "recall" | "precision"}` (`mo
 
 Response: `document_hash`, `engine_version`, `language` (`vi`, `en`, `mixed`), `segments` (đoạn và ngôn ngữ), `offset_unit: "unicode_code_point"`, `spans`, `warnings`. Mỗi span có `id`, `start`, `end`, `label`, `detectors`, `group_id`, `placeholder`, `confidence` (`null`: engine không cung cấp xác suất đã hiệu chỉnh).
 
-`detectors` cho biết nguồn: `ner:self-trained` (model tiếng Anh), `rule:name-vi`, `rule:name-field-vi`, `rule:name-title-vi`, `rule:phone-vn`, `rule:phone-vn-cue`, `rule:national-id-cue`…, `regex:*`, `postprocess:*`, `manual`.
+`detectors` cho biết nguồn: `ner:self-trained` (model tiếng Anh), `rule:name-vi`, `rule:name-field-vi`, `rule:name-title-vi`, `rule:name-given-vi`, `rule:name-list`, `rule:name-repeat`, `rule:name-cue-vi`, `rule:name-vocative-vi`, `rule:phone-vn`, `rule:phone-vn-cue`, `rule:phone-hotline`, `rule:national-id-cue`…, `rule:address`, `regex:*`, `postprocess:*`, `manual`.
 
 | `sensitivity` | Hành vi |
 |---|---|

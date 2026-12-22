@@ -58,7 +58,7 @@ Chúng tôi cũng thử train một model tiếng Việt từ dữ liệu tổng
 
 Tiếng Anh dùng NVIDIA Nemotron-PII, chia theo UID, loại văn bản gần trùng bằng MinHash LSH. Tập holdout 3.000 văn bản được khóa trước thí nghiệm đầu tiên và chấm đúng một lần.
 
-Với tiếng Việt chưa có bộ dữ liệu phù hợp, nên chúng tôi soạn và gán nhãn thủ công: các tập dev chỉ để phát triển quy tắc, và hai tập kiểm tra mới gồm 380 văn bản tiếng Việt và 160 văn bản trộn Việt–Anh. Tập kiểm tra được viết và khóa manifest trước khi chỉnh quy tắc, rồi chỉ chấm một lần.
+Với tiếng Việt chưa có bộ dữ liệu phù hợp, nên chúng tôi soạn và gán nhãn thủ công: các tập dev chỉ để phát triển quy tắc, và tập kiểm tra mới nhất gồm 248 văn bản tiếng Việt và 191 văn bản trộn Việt–Anh, với những thể loại chưa từng xuất hiện khi phát triển: nhóm Zalo, phiếu giao hàng, hóa đơn, Slack. Mỗi tập kiểm tra được viết và khóa manifest trước khi chỉnh quy tắc, rồi chỉ chấm một lần. Tập kiểm tra cũ, sau khi chấm, mới được dùng làm dữ liệu phát triển.
 
 [Chỉ dòng trạng thái đầu trang Đánh giá.]
 
@@ -66,13 +66,13 @@ Trang này chỉ hiện số liệu khi báo cáo khớp với model, quy tắc 
 
 ## 5:20–6:40 — Kết quả
 
-[Chuyển các tab Tiếng Anh, Tiếng Việt · test v2, Trộn · test v2.]
+[Chuyển các tab Tiếng Anh, Tiếng Việt · test v3, Trộn · test v3.]
 
 Tiếng Anh: F1 98,6%, gần như không đổi so với 98,64% của v3 trên cùng holdout. So với phiên bản v2, v3 tăng 6,84 điểm F1 với khoảng tin cậy từ 6,14 đến 7,55.
 
-Tiếng Việt: F1 91,3%, tính cả địa chỉ. CCCD, mã số thuế, hộ chiếu và email đúng hết; tên người 89%, địa chỉ 85%.
+Tiếng Việt: F1 91,5%, tính cả địa chỉ; phiên bản trước chỉ đạt 79% trên cùng tập. Tên người tăng từ 78% lên 92%.
 
-Văn bản trộn: F1 82,3%. Trên cùng tập kiểm tra, phiên bản trước chỉ đạt 59%, nên phần tên người trong tin nhắn trộn tăng từ 53% lên 82%. Trên tập dev chúng tôi đạt khoảng 98%; khoảng cách đó cho thấy quy tắc vẫn khớp tập dev hơn mức tổng quát, và chúng tôi báo cáo đúng con số trên tập kiểm tra.
+Văn bản trộn: F1 85,6%, tăng từ 78%. Precision trên 93% ở cả hai tập, lỗi còn lại chủ yếu là bỏ sót tên trong tin nhắn trộn và địa chỉ không có số nhà. Trên dữ liệu phát triển chúng tôi đạt khoảng 98%; khoảng cách đó cho thấy quy tắc vẫn khớp dữ liệu đã thấy hơn văn bản mới, và chúng tôi báo cáo đúng con số trên tập kiểm tra.
 
 ## 6:40–7:50 — Giới hạn và kết luận
 
