@@ -1,5 +1,5 @@
 import pytest
-from backend.app.nlp.detectors import detect_rules
+from backend.app.nlp.policies import guarded_rules
 from backend.app.nlp.entities import Candidate
 from backend.app.nlp.span_resolver import resolve
 from backend.app.nlp.pseudonymizer import annotate, render
@@ -23,7 +23,7 @@ def test_longest_same_type_and_invalid_span():
 
 def test_regex_keeps_original_unicode_offsets_and_avoids_bare_id_and_date():
     text = '😀 Contact alice@example.com; call +1 202-555-0147. ID 1234567890, date 2026-12-02.'
-    spans, _ = resolve(text, detect_rules(text))
+    spans, _ = resolve(text, guarded_rules(text))
     assert [(text[e.start:e.end], e.label) for e in spans] == [
         ('alice@example.com', 'EMAIL'), ('+1 202-555-0147', 'PHONE')]
     assert spans[0].start == text.index('alice@')

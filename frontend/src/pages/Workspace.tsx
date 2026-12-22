@@ -1,50 +1,102 @@
-import { useRef, useState } from 'react';
-import { AlertCircle, Check, Copy, Download, FileText, FileUp, Highlighter, Info, LoaderCircle, LockKeyhole, ScanLine, ShieldCheck, Sparkles, Trash2 } from 'lucide-react';
-import type { WorkspaceState } from '../app/useWorkspace';
-import { labelNames, labels, sensitivityNames, styleNames, type Example, type Health, type MaskStyle, type Sensitivity } from '../lib/types';
-import { codePointCount, looksNonEnglish, selectionToCodePoints } from '../lib/offsets';
-import { EntityReview } from '../components/EntityReview';
-import { HighlightedText } from '../components/HighlightedText';
+import { useRef, useState, type DragEvent } from 'react';
+import { Check, LoaderCircle, Upload } from 'lucide-react';
+import { MAX_CHARACTERS, type WorkspaceState } from '../app/useWorkspace';
+import { DocumentView } from '../components/DocumentView';
+import { Inspector } from '../components/Inspector';
+import { codePointCount, codePointSlice, selectionToCodePoints } from '../lib/offsets';
+import { labelNames, labels, languageNames, number, sensitivityHints, sensitivityNames, type Example, type Health, type Label, type Sensitivity } from '../lib/types';
 
-const exampleNames: Record<string, string> = { contact: 'Email hỗ trợ', unicode: 'Emoji & xuống dòng', ambiguous: 'Trường hợp dễ nhầm', placeholder: 'Placeholder có sẵn' };
-export function Workspace({ state: s, health, examples, healthError, refreshHealth }: { state: WorkspaceState; health: Health | null; examples: Example[]; healthError: string; refreshHealth: () => void }) {
-  const output = useRef<HTMLTextAreaElement>(null);
-  const marked = useRef<HTMLDivElement>(null);
+const exampleNames: Record<string, string> = { vi_form: 'Biểu mẫu tiếng Việt', mixed: 'Email Việt – Anh', contact: 'Email tiếng Anh', ambiguous: 'Trường hợp dễ nhầm', unicode: 'Emoji và xuống dòng' };
+const warningText = (w: string) => w.startsWith('EMPTY_PAGES:') ? `Trang ${w.split(':')[1].replaceAll(',', ', ')} không có chữ, có thể là ảnh scan. Nội dung các trang này không được kiểm tra.`
+  : w === 'DIACRITICS_DETACHED' ? 'Dấu tiếng Việt bị tách rời khỏi chữ (font của PDF thiếu ký tự). Nhận diện tên sẽ kém chính xác; nên dùng bản DOCX nếu có.'
+  : w === 'GARBLED_TEXT' ? 'Có nhiều ký tự không đọc được trong bản trích xuất.'
+  : w === 'TEXT_BOXES_SKIPPED' ? 'Tài liệu có text box; nội dung trong text box không được trích xuất.' : w;
+
+export function Workspace({ s, health, examples, healthError, refreshHealth }: { s: WorkspaceState; health: Health | null; examples: Example[]; healthError: string; refreshHealth: () => void }) {
   const fileInput = useRef<HTMLInputElement>(null);
+  const docRef = useRef<HTMLDivElement>(null);
+  const [view, setView] = useState<'original' | 'masked'>('original');
   const [pending, setPending] = useState<{ start: number; end: number } | null>(null);
-  const captureSelection = () => { if (marked.current) setPending(selectionToCodePoints(marked.current, s.text)); };
-  const nonEnglish = looksNonEnglish(s.text);
+  const [dragging, setDragging] = useState(false);
   const count = codePointCount(s.text);
-  const canAnalyze = !!health?.ready && !!s.text.trim() && count <= 10000 && !s.analyzing;
-  const locate = (id: string) => { s.setView('highlight'); requestAnimationFrame(() => { const element = document.getElementById(`span-${id}`); element?.scrollIntoView({ behavior: 'smooth', block: 'center' }); element?.focus({ preventScroll: true }); }); };
-  return <>
-    <div className="page-heading"><div><p className="eyebrow">KHÔNG GIAN LÀM VIỆC</p><h1>Rà soát trước. <span>Chia sẻ sau.</span></h1><p className="page-description">Phát hiện tên, email và số điện thoại trong văn bản tiếng Anh.<br className="desktop-break" /> Bạn quyết định phần nào được che trước khi chia sẻ.</p></div><div className="local-note"><LockKeyhole size={17} /><div><strong>Nội dung ở trên máy bạn</strong><span>Không lưu lịch sử · Không gọi AI bên ngoài</span></div></div></div>
-    {healthError || (health && !health.ready) ? <div className="notice error-notice" role="alert"><AlertCircle size={19} /><span>{healthError || 'Model NER chưa sẵn sàng. Hãy kiểm tra checkpoint rồi khởi động lại backend. Không tự chuyển sang regex.'}</span><button className="text-button" onClick={refreshHealth}>Kết nối lại</button></div> : null}
-    <div className="workspace-toolbar"><div className="example-picker"><Sparkles size={16} /><label htmlFor="example-select">Thử với ví dụ</label><select id="example-select" value="" disabled={!examples.length} onChange={e => { const example = examples.find(item => item.id === e.target.value); if (example) s.changeText(example.text); }}><option value="">Chọn một tình huống</option>{examples.map(example => <option key={example.id} value={example.id}>{exampleNames[example.id] ?? example.id}</option>)}</select></div><div className="segmented sensitivity" role="group" aria-label="Độ nhạy phát hiện">{(['recall', 'balanced', 'precision'] as Sensitivity[]).map(level => <button key={level} aria-pressed={s.sensitivity === level} className={s.sensitivity === level ? 'active' : ''} onClick={() => s.setSensitivity(level)}>{sensitivityNames[level]}</button>)}</div>
-      <button className="button ghost" onClick={() => fileInput.current?.click()}><FileUp size={16} />Nhập TXT</button><input ref={fileInput} type="file" accept=".txt,text/plain" hidden aria-label="Chọn file TXT" onChange={e => { const file = e.target.files?.[0]; if (file) void s.importFile(file); e.target.value = ''; }} /></div>
-    <div className="workspace-grid">
-      <section className="panel document-panel input-panel" aria-labelledby="input-heading">
-        <div className="panel-heading"><div className="heading-label"><FileText size={19} /><h2 id="input-heading">Văn bản gốc</h2></div>{s.analysis && <div className="segmented" aria-label="Chế độ xem văn bản"><button aria-pressed={s.view === 'edit'} className={s.view === 'edit' ? 'active' : ''} onClick={() => s.setView('edit')}>Chỉnh sửa</button><button aria-pressed={s.view === 'highlight'} className={s.view === 'highlight' ? 'active' : ''} onClick={() => s.setView('highlight')}>Vùng phát hiện</button></div>}</div>
-        {s.view === 'highlight' && s.analysis ? <><HighlightedText ref={marked} text={s.text} spans={s.analysis.spans} selected={s.selected} onSelectText={captureSelection} />
-          <div className="manual-bar" aria-live="polite"><Highlighter size={15} />{pending ? <><span>Đánh dấu “{Array.from(s.text).slice(pending.start, pending.end).join('').slice(0, 40)}” là:</span>{labels.map(label => <button key={label} className="text-button" disabled={s.editing} onClick={() => { void s.addSpan(pending.start, pending.end, label); setPending(null); window.getSelection()?.removeAllRanges(); }}>{labelNames[label]}</button>)}<button className="text-button muted" onClick={() => setPending(null)}>Hủy</button></> : <span>Bôi đen một đoạn chưa được phát hiện để tự đánh dấu.</span>}</div></> : <textarea id="document-input" className="document-body input-text" aria-label="Văn bản gốc" aria-describedby="input-guidance character-count" aria-invalid={count > 10000} value={s.text} onChange={e => s.changeText(e.target.value)} onKeyDown={e => { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && canAnalyze) { e.preventDefault(); void s.analyze(); } }} spellCheck={false} placeholder={'Dán đoạn văn bản tiếng Anh tại đây…\n\nVí dụ: Hi Alice, please contact me at alice@example.com.'} />}
-        <div className="input-meta"><span id="input-guidance">Tiếng Anh · tối đa 10.000 ký tự · Ctrl+Enter để phát hiện</span><span id="character-count" className={count > 10000 ? 'over-limit' : ''} aria-live="polite">{count.toLocaleString('vi-VN')} / 10.000</span></div>
-        {count > 10000 && <p className="inline-error" role="alert">Văn bản vượt giới hạn 10.000 ký tự. Hãy chia thành đoạn ngắn hơn.</p>}
-        {nonEnglish && <p className="inline-warning" role="note">Văn bản có vẻ không phải tiếng Anh. Model và quy tắc chỉ hỗ trợ tiếng Anh, nên nhiều thông tin có thể bị bỏ sót.</p>}
-        <div className="panel-actions"><button className="button primary" disabled={!canAnalyze} onClick={() => s.analyze()}>{s.analyzing ? <LoaderCircle className="spin" size={17} /> : <ScanLine size={17} />}{s.analyzing ? 'Đang phát hiện…' : 'Phát hiện thông tin'}</button><button className="button ghost" disabled={!s.text && !s.analysis} onClick={() => s.changeText('', true)}><Trash2 size={16} />Xóa</button></div>
-      </section>
-      <section className="panel document-panel preview-panel" aria-labelledby="preview-heading" aria-busy={s.rendering}>
-        <div className="panel-heading"><div className="heading-label"><ShieldCheck size={19} /><h2 id="preview-heading">Bản xem trước</h2></div><div className="preview-controls"><select aria-label="Kiểu che" value={s.style} onChange={e => s.setStyle(e.target.value as MaskStyle)}>{(Object.keys(styleNames) as MaskStyle[]).map(style => <option key={style} value={style}>{styleNames[style]}</option>)}</select>{s.preview && <span className="soft-badge">{s.preview.replaced_occurrences} lần đã thay</span>}</div></div>
-        {s.preview ? <textarea ref={output} className="document-body output-text" aria-label="Bản đã che" value={s.preview.masked_text} readOnly spellCheck={false} /> : <div className="preview-empty">{s.rendering || s.analyzing ? <><LoaderCircle className="spin" size={30} /><h3>{s.analyzing ? 'Đang tìm thông tin…' : 'Đang cập nhật bản che…'}</h3><p>Nội dung gốc luôn được giữ nguyên.</p></> : <><div className="empty-icon"><LockKeyhole size={26} /></div><h3>Một phiên bản sẵn sàng để rà soát</h3><p>Phát hiện thông tin ở bên trái.<br />Các vị trí được chọn sẽ thành placeholder.</p><div className="placeholder-demo" aria-hidden="true"><span>[PERSON_1]</span><span>[EMAIL_1]</span></div></>}</div>}
-        <div className="preview-meta">{s.preview?.retained_occurrences ? <span className="retained-notice"><AlertCircle size={14} />Đang giữ lại {s.preview.retained_occurrences} vị trí đã phát hiện</span> : <span><Info size={14} />Hãy rà soát trước khi chia sẻ.</span>}</div>
-        <div className="panel-actions"><button className="button primary" disabled={!s.preview || s.rendering} onClick={s.copy}>{s.copyStatus.startsWith('Đã') ? <Check size={17} /> : <Copy size={17} />}Sao chép bản đã che</button><button className="button secondary" disabled={!s.preview || s.rendering} onClick={s.download}><Download size={16} />Tải TXT</button></div>
-      </section>
-      {s.analysis && s.analysis.spans.length > 0 && <EntityReview text={s.text} spans={s.analysis.spans} selected={s.selected} update={s.updateSelection} locate={locate} remove={s.removeSpans} />}
+  const ready = !!health?.ready;
+  const canAnalyze = ready && !!s.text.trim() && count <= MAX_CHARACTERS && !s.analyzing && !s.extracting;
+  const extracted = s.source.kind === 'file' ? s.source.extracted : null;
+  const segments = extracted?.segments ?? [];
+  const busy = s.extracting || s.analyzing;
+  const pickFile = () => fileInput.current?.click();
+  const onDrop = (e: DragEvent) => { e.preventDefault(); setDragging(false); const f = e.dataTransfer.files?.[0]; if (f) { setView('original'); void s.loadFile(f); } };
+  const captureSelection = () => { if (docRef.current) setPending(selectionToCodePoints(docRef.current, s.text)); };
+  const mark = (label: Label) => { if (pending) { void s.addSpan(pending.start, pending.end, label); setPending(null); window.getSelection()?.removeAllRanges(); } };
+  const status = s.extracting ? 'Đang đọc tệp…' : s.analyzing ? 'Đang tìm thông tin nhạy cảm…' : s.editing ? 'Đang cập nhật danh sách vùng…' : s.copyStatus || s.notice;
+
+  return <div className="workspace" onDragOver={e => { e.preventDefault(); setDragging(true); }} onDragLeave={e => { if (e.currentTarget === e.target) setDragging(false); }} onDrop={onDrop}>
+    <h1 className="sr-only">Rà soát tài liệu</h1>
+    <div className="docbar">
+      <div className="doc-meta">
+        <strong>{extracted && s.source.kind === 'file' ? s.source.name : s.text ? 'Văn bản dán' : 'Tài liệu mới'}</strong>
+        <span>{[extracted?.pages ? `${extracted.pages} trang` : null, s.text ? `${number(count)} ký tự` : null, s.analysis?.language ? languageNames[s.analysis.language] : null].filter(Boolean).join(' · ')}</span>
+      </div>
+      <div className="doc-actions">
+        <div className="segmented" role="group" aria-label="Độ nhạy">
+          {(['precision', 'balanced', 'recall'] as Sensitivity[]).map(level => <button key={level} type="button" aria-pressed={s.sensitivity === level} title={sensitivityHints[level]} onClick={() => s.setSensitivity(level)}>{sensitivityNames[level]}</button>)}
+        </div>
+        {busy ? <button type="button" className="btn" onClick={s.cancel}>Hủy</button>
+          : <button type="button" className="btn primary" disabled={!canAnalyze} onClick={() => { setView('original'); void s.analyze(); }}>{s.analysis ? 'Phát hiện lại' : 'Phát hiện'}</button>}
+        <button type="button" className="btn" onClick={pickFile} disabled={busy}><Upload size={16} />Tải tệp</button>
+        <button type="button" className="btn quiet" disabled={!s.text && !s.analysis} onClick={() => { setView('original'); s.changeText('', true); }}>Xóa phiên</button>
+        <input ref={fileInput} type="file" hidden accept=".txt,.docx,.pdf,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-label="Chọn tệp TXT, DOCX hoặc PDF" onChange={e => { const f = e.target.files?.[0]; if (f) { setView('original'); void s.loadFile(f); } e.target.value = ''; }} />
+      </div>
     </div>
-    <div className="live-message" role="status" aria-live="polite">{s.copyStatus || (s.analyzing ? 'Đang phát hiện thông tin.' : s.rendering ? 'Đang cập nhật bản xem trước.' : s.notice)}</div>
-    {s.copyStatus.startsWith('Không') && <button className="text-button manual-copy" onClick={() => { output.current?.focus(); output.current?.select(); }}>Chọn bản xem trước để sao chép thủ công</button>}
-    {s.error && <div className="notice error-notice" role="alert"><AlertCircle size={18} /><span>{s.error}</span></div>}
-    {s.analysis?.warnings.includes('OVERLAPPING_CANDIDATES_RESOLVED') && <div className="notice compact-notice"><Info size={16} />Có dự đoán chồng lấn; engine đã chọn các vùng không chồng nhau theo quy tắc ưu tiên.</div>}
-    {s.style !== 'placeholder' && s.preview && <div className="notice compact-notice"><Info size={16} />{s.style === 'partial' ? 'Che một phần vẫn để lại một phần thông tin (chữ cái đầu, tên miền, 4 số cuối). Hãy cân nhắc trước khi chia sẻ.' : 'Giá trị giả chỉ để dễ đọc; người đọc có thể tưởng là thông tin thật. Hãy báo rằng văn bản đã được ẩn danh.'}</div>}
-    <div className="scope-note"><Info size={17} /><p>Hỗ trợ <strong>PERSON, EMAIL, PHONE</strong>. Địa chỉ, tài khoản, mật khẩu và các thông tin nhạy cảm khác có thể vẫn còn trong văn bản. Việc che thông tin không thay thế bước tự rà soát.</p></div>
-  </>;
+    <div className={`statusline ${s.error ? 'error' : ''}`} role="status" aria-live="polite">
+      {busy && <LoaderCircle className="spin" size={15} />}
+      <span>{s.error || status || (ready ? '' : healthError || 'Model chưa sẵn sàng.')}</span>
+      {!ready && (healthError || health) && <button type="button" className="link" onClick={refreshHealth}>Kết nối lại</button>}
+    </div>
+    <div className={`desk ${s.stage === 'reviewing' ? 'with-inspector' : ''}`}>
+      <section className="pane" aria-label="Tài liệu">
+        {s.stage === 'reviewing' && s.analysis && <div className="pane-tabs" role="tablist" aria-label="Chế độ xem">
+          <button role="tab" type="button" aria-selected={view === 'original'} onClick={() => setView('original')}>Gốc</button>
+          <button role="tab" type="button" aria-selected={view === 'masked'} onClick={() => setView('masked')} disabled={!s.preview}>Đã che</button>
+          <span className="pane-hint">J/K chuyển vùng · Space bật/tắt · Delete xóa · M đánh dấu</span>
+        </div>}
+        {s.stage === 'checking' && extracted && <div className="check-head">
+          <ol className="stepper" aria-label="Các bước xử lý tệp">
+            <li className="done"><Check size={14} />Tải lên</li><li className="done"><Check size={14} />Trích xuất</li><li aria-current="step">Kiểm tra</li><li>Phân tích</li>
+          </ol>
+          <p><strong>{extracted.pages ? `${extracted.pages} trang` : `${segments.length} đoạn`}, {number(extracted.characters)} ký tự.</strong> Hãy xem nhanh bản trích xuất dưới đây trước khi phân tích.</p>
+          {extracted.warnings.map(w => <p key={w} className="warn-text">{warningText(w)}</p>)}
+          <p className="muted small">Ứng dụng kiểm tra và che trên văn bản trích xuất. Tệp gốc không bị sửa.</p>
+          <div className="row"><button type="button" className="btn primary" disabled={!canAnalyze} onClick={() => void s.analyze()}>Phân tích</button><button type="button" className="btn" onClick={pickFile}>Chọn tệp khác</button></div>
+        </div>}
+        {s.stage === 'reviewing' && s.analysis ? (view === 'masked' && s.preview
+          ? <pre className="document-text masked" tabIndex={0} aria-label="Bản đã che" data-testid="masked-view">{s.preview.masked_text}</pre>
+          : <DocumentView ref={docRef} text={s.text} spans={s.analysis.spans} selected={s.selected} activeId={s.activeId}
+              pageStarts={segments.filter(x => x.kind === 'page')} onActivate={s.setActiveId}
+              onToggle={id => s.updateSelection([id], !s.selected.has(id))} onRemove={id => void s.removeSpans([id])} onMarkRequest={captureSelection} />)
+          : s.stage === 'checking' || s.stage === 'extracting' || (s.analyzing && s.source.kind === 'file')
+            ? <pre className="document-text extracted" tabIndex={0} aria-label="Văn bản trích xuất" aria-busy={busy}>{s.text || ' '}</pre>
+            : <div className={`dropzone ${dragging ? 'over' : ''}`}>
+              <textarea className="document-text input" aria-label="Văn bản cần kiểm tra" value={s.text} spellCheck={false} disabled={s.analyzing}
+                placeholder="Dán văn bản hoặc kéo tệp vào đây" onChange={e => s.changeText(e.target.value)}
+                onKeyDown={e => { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && canAnalyze) { e.preventDefault(); void s.analyze(); } }} />
+              {!s.text && <p className="drop-hint">TXT, DOCX, PDF có chữ · tối đa 10 MB · xử lý trên máy này. <button type="button" className="link" onClick={pickFile}>Chọn tệp</button></p>}
+              {dragging && <div className="drop-overlay" aria-hidden="true">Thả tệp để đọc</div>}
+            </div>}
+        {pending && view === 'original' && s.stage === 'reviewing' && <div className="markbar" role="group" aria-label="Đánh dấu đoạn đã chọn">
+          <span>Đánh dấu “{codePointSlice(s.text, pending.start, pending.end).slice(0, 40)}” là</span>
+          {labels.map(label => <button key={label} type="button" className="chip" data-label={label} disabled={s.editing} onClick={() => mark(label)}>{labelNames[label]}</button>)}
+          <button type="button" className="link" onClick={() => setPending(null)}>Hủy</button>
+        </div>}
+        {count > MAX_CHARACTERS && <p className="error-text" role="alert">Văn bản dài hơn 200.000 ký tự. Hãy chia nhỏ.</p>}
+      </section>
+      {s.stage === 'reviewing' ? <Inspector s={s} segments={segments} /> : <aside className="guide" aria-label="Hướng dẫn">
+        <h2>Ứng dụng tìm gì</h2>
+        <p>Tên người, email, số điện thoại trong văn bản tiếng Việt và tiếng Anh. Với tiếng Việt còn có CCCD/CMND, mã số thuế, hộ chiếu và số tài khoản, nhưng chỉ khi có nhãn đi kèm như “CCCD:” hoặc “STK”.</p>
+        <p className="muted">Địa chỉ, ngày sinh, mật khẩu và các mã khác chưa được nhận diện. Không tìm thấy gì không có nghĩa là văn bản đã an toàn.</p>
+        {examples.length > 0 && <><h2>Thử với ví dụ</h2><ul className="examples">{examples.map(x => <li key={x.id}><button type="button" className="link" onClick={() => { setView('original'); s.changeText(x.text); }}>{exampleNames[x.id] ?? x.id}</button></li>)}</ul></>}
+        <p className="muted small">Nội dung chỉ nằm trong bộ nhớ của trang và máy chủ cục bộ; không lưu lịch sử, không gửi ra ngoài.</p>
+      </aside>}
+    </div>
+  </div>;
 }

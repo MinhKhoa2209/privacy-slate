@@ -1,6 +1,8 @@
 from dataclasses import dataclass
 import hashlib
 
+LABELS = ('PERSON', 'EMAIL', 'PHONE', 'NATIONAL_ID', 'TAX_ID', 'PASSPORT', 'BANK_ACCOUNT')
+
 
 @dataclass(frozen=True)
 class Candidate:

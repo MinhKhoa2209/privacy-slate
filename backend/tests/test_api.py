@@ -46,7 +46,7 @@ def test_invalid_selection_and_boundaries(client):
     assert client.post('/api/v1/render', json=body).status_code == 422
 
 
-@pytest.mark.parametrize('body', [{'text': ' '}, {'text': 'a'*10001}, {'text': 123}, {'text': '\ud800'},
+@pytest.mark.parametrize('body', [{'text': ' '}, {'text': 'a'*200001}, {'text': 123}, {'text': '\ud800'},
                                   {'text': 'safe', 'secret@example.com': 'secret@example.com'}])
 def test_validation_has_no_raw_input_echo(client, body):
     response = client.post('/api/v1/analyze', content=json.dumps(body, ensure_ascii=True),
@@ -62,12 +62,12 @@ def test_malformed_json_body_limit_and_cors(client):
                            headers={'Content-Type': 'application/json'})
     assert response.status_code == 422
     assert 'secret@example.com' not in response.text
-    assert client.post('/api/v1/analyze', content=b'x'*262145).status_code == 413
+    assert client.post('/api/v1/analyze', content=b'x'*(4*1024*1024+1)).status_code == 413
     preflight = client.options('/api/v1/analyze', headers={'Origin': 'http://localhost:5173',
                                 'Access-Control-Request-Method': 'POST'})
     assert preflight.headers['access-control-allow-origin'] == 'http://localhost:5173'
     assert client.get('/api/v1/examples').status_code == 200
-    assert client.get('/api/v1/evaluation').json()['status'] == 'not_evaluated'
+    assert client.get('/api/v1/evaluation').json()['status'] == 'missing'
 
 
 def test_hybrid_combines_injected_test_detector_and_rules():
@@ -78,7 +78,7 @@ def test_hybrid_combines_injected_test_detector_and_rules():
     from backend.app.nlp import engine
     with TestClient(create_app(registry)) as client:
         balanced = client.post('/api/v1/analyze', json={'text': text}).json()
-        expected = ['PERSON'] if engine.PIPELINE == 'v3' and engine.BASE == 'ner' and not engine.STEPS else ['PERSON', 'EMAIL']
+        expected = ['PERSON'] if engine.BASE == 'ner' and not engine.STEPS else ['PERSON', 'EMAIL']
         assert [s['label'] for s in balanced['spans']] == expected
         analyzed = client.post('/api/v1/analyze', json={'text': text, 'sensitivity': 'recall'}).json()
         assert [s['label'] for s in analyzed['spans']] == ['PERSON', 'EMAIL']

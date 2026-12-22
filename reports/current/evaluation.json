@@ -1,0 +1,998 @@
+{
+ "evaluated_at_utc": "2026-12-22T07:44:38.666084+00:00",
+ "engine": {
+  "rules_version": "privacy-slate-rules-v4",
+  "source_hashes": {
+   "configs/rules.json": "09ac7506d5357f6f6296c4b6e54e2af0c1d04345b65e06f05f5ab69b7407b219",
+   "configs/v3/person_denylist.json": "d10debf47536b70e3663e0ff90e2e51c56e020cc492fa346d2eb25538a19e108",
+   "backend/app/nlp/detectors.py": "b8cd6e14ddf507c033414e01b63a2d6b8657952d0bd075c1f6acd0c2c6281edf",
+   "backend/app/nlp/policies.py": "e0c231d2ef1682dc73cf33c4edf194bb45093abded271845b128068fe2c9fadb",
+   "backend/app/nlp/engine.py": "2b77cc30ef157a269a26fbf86b06643939ea3293637262ede3c625d1e5802f4a",
+   "backend/app/nlp/span_resolver.py": "c2f2e683f4b4c033fdcc87c75fcdc115ce9c2208fccee88dadf882410ba81f46",
+   "backend/app/nlp/postprocess.py": "d6203d636104634f402fb31fcb5bb57b8cd8fbf4b6e62a1b4dd595737f908567",
+   "backend/app/nlp/rules_vi.py": "a84d6616ca0acf94b4c3f21a8e0b097894e18b98fa47feec8cf5249b1f4fc784",
+   "backend/app/nlp/normalize.py": "9e8c81c52a58f8104c611dad7ab207442e4fd7aa4169f4d772ef96c3d2b0796c",
+   "backend/app/nlp/language.py": "79ac5b105b6b4626303d0142d598b439e640173c9e72fcd09ed5009106d13cb2"
+  },
+  "en_model_version": "ner-745f3e7a2fae",
+  "vi_model_version": null
+ },
+ "datasets": [
+  {
+   "id": "en_holdout_v3",
+   "title": "Tiếng Anh · holdout v3",
+   "language": "en",
+   "independent": false,
+   "note": "Văn bản tổng hợp NVIDIA Nemotron-PII. Holdout này đã được chấm một lần cho v3; lớp tiếng Anh của v4 giữ nguyên model và policy, các thay đổi khác chỉ phát triển trên validation, nên đây là kiểm tra hồi quy.",
+   "labels": [
+    "PERSON",
+    "EMAIL",
+    "PHONE"
+   ],
+   "documents": 3000,
+   "manifest_path": "artifacts/v3/holdout_manifest.json",
+   "manifest_sha256": "8526c5c8ab16db11e2591ad2715a9e37e8753584297729d654c0b72537737d53",
+   "modes": {
+    "balanced": {
+     "PERSON": {
+      "tp": 2871,
+      "fp": 61,
+      "fn": 68,
+      "gold": 2939,
+      "precision": 0.9791950886766713,
+      "recall": 0.9768628785301123,
+      "f1": 0.9780275932549821
+     },
+     "EMAIL": {
+      "tp": 1571,
+      "fp": 3,
+      "fn": 10,
+      "gold": 1581,
+      "precision": 0.9980940279542567,
+      "recall": 0.9936748893105629,
+      "f1": 0.9958795562599049
+     },
+     "PHONE": {
+      "tp": 911,
+      "fp": 7,
+      "fn": 2,
+      "gold": 913,
+      "precision": 0.9923747276688453,
+      "recall": 0.9978094194961665,
+      "f1": 0.9950846531949754
+     },
+     "micro": {
+      "tp": 5353,
+      "fp": 71,
+      "fn": 80,
+      "gold": 5433,
+      "precision": 0.986910029498525,
+      "recall": 0.9852751702558439,
+      "f1": 0.986091922262135,
+      "ci95_f1": [
+       0.9829795917479915,
+       0.9889193987548563
+      ]
+     },
+     "not_fully_masked": 77,
+     "other_label_predictions": 293,
+     "documents": 3000
+    },
+    "recall": {
+     "PERSON": {
+      "tp": 2898,
+      "fp": 178,
+      "fn": 41,
+      "gold": 2939,
+      "precision": 0.9421326397919376,
+      "recall": 0.986049676760803,
+      "f1": 0.9635910224438903
+     },
+     "EMAIL": {
+      "tp": 1571,
+      "fp": 6,
+      "fn": 10,
+      "gold": 1581,
+      "precision": 0.9961953075459734,
+      "recall": 0.9936748893105629,
+      "f1": 0.9949335022165928
+     },
+     "PHONE": {
+      "tp": 911,
+      "fp": 7,
+      "fn": 2,
+      "gold": 913,
+      "precision": 0.9923747276688453,
+      "recall": 0.9978094194961665,
+      "f1": 0.9950846531949754
+     },
+     "micro": {
+      "tp": 5380,
+      "fp": 191,
+      "fn": 53,
+      "gold": 5433,
+      "precision": 0.9657153114342129,
+      "recall": 0.9902448002944966,
+      "f1": 0.9778262450018175,
+      "ci95_f1": [
+       0.9734593326043661,
+       0.981841823341849
+      ]
+     },
+     "not_fully_masked": 47,
+     "other_label_predictions": 293,
+     "documents": 3000
+    },
+    "precision": {
+     "PERSON": {
+      "tp": 2868,
+      "fp": 54,
+      "fn": 71,
+      "gold": 2939,
+      "precision": 0.9815195071868583,
+      "recall": 0.9758421231711466,
+      "f1": 0.9786725814707388
+     },
+     "EMAIL": {
+      "tp": 1571,
+      "fp": 2,
+      "fn": 10,
+      "gold": 1581,
+      "precision": 0.9987285441830897,
+      "recall": 0.9936748893105629,
+      "f1": 0.9961953075459734
+     },
+     "PHONE": {
+      "tp": 909,
+      "fp": 3,
+      "fn": 4,
+      "gold": 913,
+      "precision": 0.9967105263157895,
+      "recall": 0.9956188389923329,
+      "f1": 0.9961643835616438
+     },
+     "micro": {
+      "tp": 5348,
+      "fp": 59,
+      "fn": 85,
+      "gold": 5433,
+      "precision": 0.9890882189754022,
+      "recall": 0.9843548683968342,
+      "f1": 0.9867158671586715,
+      "ci95_f1": [
+       0.9837088937897333,
+       0.9896186207452924
+      ]
+     },
+     "not_fully_masked": 82,
+     "other_label_predictions": 293,
+     "documents": 3000
+    }
+   }
+  },
+  {
+   "id": "vi_test_v1",
+   "title": "Tiếng Việt",
+   "language": "vi",
+   "independent": true,
+   "note": "Tập do Claude soạn và gán nhãn thủ công; tên và số đều giả. Quy tắc được chỉnh trên tập dev riêng (40 văn bản), tập này chỉ chấm sau khi chốt. Cùng một tác giả viết quy tắc và dữ liệu, nên kết quả có thể lạc quan.",
+   "labels": [
+    "PERSON",
+    "EMAIL",
+    "PHONE",
+    "NATIONAL_ID",
+    "TAX_ID",
+    "PASSPORT",
+    "BANK_ACCOUNT"
+   ],
+   "documents": 127,
+   "manifest_path": "data/eval/vi_test_v1_manifest.json",
+   "manifest_sha256": "c49eb423b109ecd3952a78eac1dfc39ed9cd7c14526eed1b9fc48ced65d52bc8",
+   "modes": {
+    "balanced": {
+     "PERSON": {
+      "tp": 86,
+      "fp": 2,
+      "fn": 10,
+      "gold": 96,
+      "precision": 0.9772727272727273,
+      "recall": 0.8958333333333334,
+      "f1": 0.9347826086956522
+     },
+     "EMAIL": {
+      "tp": 14,
+      "fp": 0,
+      "fn": 1,
+      "gold": 15,
+      "precision": 1.0,
+      "recall": 0.9333333333333333,
+      "f1": 0.9655172413793104
+     },
+     "PHONE": {
+      "tp": 27,
+      "fp": 3,
+      "fn": 4,
+      "gold": 31,
+      "precision": 0.9,
+      "recall": 0.8709677419354839,
+      "f1": 0.8852459016393442
+     },
+     "NATIONAL_ID": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "gold": 8,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "TAX_ID": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "gold": 4,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "PASSPORT": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "gold": 4,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "BANK_ACCOUNT": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 1,
+      "gold": 7,
+      "precision": 1.0,
+      "recall": 0.8571428571428571,
+      "f1": 0.9230769230769231
+     },
+     "micro": {
+      "tp": 149,
+      "fp": 5,
+      "fn": 16,
+      "gold": 165,
+      "precision": 0.9675324675324676,
+      "recall": 0.9030303030303031,
+      "f1": 0.9341692789968652,
+      "ci95_f1": [
+       0.9013137589343729,
+       0.9631957953015113
+      ]
+     },
+     "not_fully_masked": 14,
+     "other_label_predictions": 0,
+     "documents": 127
+    },
+    "recall": {
+     "PERSON": {
+      "tp": 86,
+      "fp": 2,
+      "fn": 10,
+      "gold": 96,
+      "precision": 0.9772727272727273,
+      "recall": 0.8958333333333334,
+      "f1": 0.9347826086956522
+     },
+     "EMAIL": {
+      "tp": 15,
+      "fp": 0,
+      "fn": 0,
+      "gold": 15,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "PHONE": {
+      "tp": 27,
+      "fp": 3,
+      "fn": 4,
+      "gold": 31,
+      "precision": 0.9,
+      "recall": 0.8709677419354839,
+      "f1": 0.8852459016393442
+     },
+     "NATIONAL_ID": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "gold": 8,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "TAX_ID": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "gold": 4,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "PASSPORT": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "gold": 4,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "BANK_ACCOUNT": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 1,
+      "gold": 7,
+      "precision": 1.0,
+      "recall": 0.8571428571428571,
+      "f1": 0.9230769230769231
+     },
+     "micro": {
+      "tp": 150,
+      "fp": 5,
+      "fn": 15,
+      "gold": 165,
+      "precision": 0.967741935483871,
+      "recall": 0.9090909090909091,
+      "f1": 0.9375,
+      "ci95_f1": [
+       0.9045936395759717,
+       0.9663809393399972
+      ]
+     },
+     "not_fully_masked": 13,
+     "other_label_predictions": 0,
+     "documents": 127
+    },
+    "precision": {
+     "PERSON": {
+      "tp": 84,
+      "fp": 2,
+      "fn": 12,
+      "gold": 96,
+      "precision": 0.9767441860465116,
+      "recall": 0.875,
+      "f1": 0.9230769230769231
+     },
+     "EMAIL": {
+      "tp": 14,
+      "fp": 0,
+      "fn": 1,
+      "gold": 15,
+      "precision": 1.0,
+      "recall": 0.9333333333333333,
+      "f1": 0.9655172413793104
+     },
+     "PHONE": {
+      "tp": 27,
+      "fp": 1,
+      "fn": 4,
+      "gold": 31,
+      "precision": 0.9642857142857143,
+      "recall": 0.8709677419354839,
+      "f1": 0.9152542372881356
+     },
+     "NATIONAL_ID": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "gold": 8,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "TAX_ID": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "gold": 4,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "PASSPORT": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "gold": 4,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "BANK_ACCOUNT": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 1,
+      "gold": 7,
+      "precision": 1.0,
+      "recall": 0.8571428571428571,
+      "f1": 0.9230769230769231
+     },
+     "micro": {
+      "tp": 147,
+      "fp": 3,
+      "fn": 18,
+      "gold": 165,
+      "precision": 0.98,
+      "recall": 0.8909090909090909,
+      "f1": 0.9333333333333333,
+      "ci95_f1": [
+       0.9019392372333549,
+       0.9616575402901409
+      ]
+     },
+     "not_fully_masked": 18,
+     "other_label_predictions": 0,
+     "documents": 127
+    }
+   }
+  },
+  {
+   "id": "mixed_test_v1",
+   "title": "Trộn Việt – Anh",
+   "language": "mixed",
+   "independent": true,
+   "note": "Tập nhỏ do Claude soạn thủ công: email, ghi chú họp, hồ sơ trộn tiếng Việt và tiếng Anh.",
+   "labels": [
+    "PERSON",
+    "EMAIL",
+    "PHONE",
+    "NATIONAL_ID",
+    "TAX_ID",
+    "PASSPORT",
+    "BANK_ACCOUNT"
+   ],
+   "documents": 40,
+   "manifest_path": "data/eval/mixed_test_v1_manifest.json",
+   "manifest_sha256": "46e108da22d7c7c5cc46849111f3f59adb0e51c76e87099d4cc92387b1a8388d",
+   "modes": {
+    "balanced": {
+     "PERSON": {
+      "tp": 26,
+      "fp": 1,
+      "fn": 18,
+      "gold": 44,
+      "precision": 0.9629629629629629,
+      "recall": 0.5909090909090909,
+      "f1": 0.7323943661971831
+     },
+     "EMAIL": {
+      "tp": 7,
+      "fp": 0,
+      "fn": 1,
+      "gold": 8,
+      "precision": 1.0,
+      "recall": 0.875,
+      "f1": 0.9333333333333333
+     },
+     "PHONE": {
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "gold": 10,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "NATIONAL_ID": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "gold": 3,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "TAX_ID": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "gold": 2,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "PASSPORT": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "gold": 2,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "BANK_ACCOUNT": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 1,
+      "gold": 2,
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6666666666666666
+     },
+     "micro": {
+      "tp": 51,
+      "fp": 1,
+      "fn": 20,
+      "gold": 71,
+      "precision": 0.9807692307692307,
+      "recall": 0.7183098591549296,
+      "f1": 0.8292682926829268,
+      "ci95_f1": [
+       0.742179808674654,
+       0.9022686925647452
+      ]
+     },
+     "not_fully_masked": 20,
+     "other_label_predictions": 0,
+     "documents": 40
+    },
+    "recall": {
+     "PERSON": {
+      "tp": 26,
+      "fp": 1,
+      "fn": 18,
+      "gold": 44,
+      "precision": 0.9629629629629629,
+      "recall": 0.5909090909090909,
+      "f1": 0.7323943661971831
+     },
+     "EMAIL": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "gold": 8,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "PHONE": {
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "gold": 10,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "NATIONAL_ID": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "gold": 3,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "TAX_ID": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "gold": 2,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "PASSPORT": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "gold": 2,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "BANK_ACCOUNT": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 1,
+      "gold": 2,
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6666666666666666
+     },
+     "micro": {
+      "tp": 52,
+      "fp": 1,
+      "fn": 19,
+      "gold": 71,
+      "precision": 0.9811320754716981,
+      "recall": 0.7323943661971831,
+      "f1": 0.8387096774193549,
+      "ci95_f1": [
+       0.75,
+       0.9032258064516129
+      ]
+     },
+     "not_fully_masked": 19,
+     "other_label_predictions": 0,
+     "documents": 40
+    },
+    "precision": {
+     "PERSON": {
+      "tp": 21,
+      "fp": 1,
+      "fn": 23,
+      "gold": 44,
+      "precision": 0.9545454545454546,
+      "recall": 0.4772727272727273,
+      "f1": 0.6363636363636364
+     },
+     "EMAIL": {
+      "tp": 7,
+      "fp": 0,
+      "fn": 1,
+      "gold": 8,
+      "precision": 1.0,
+      "recall": 0.875,
+      "f1": 0.9333333333333333
+     },
+     "PHONE": {
+      "tp": 9,
+      "fp": 0,
+      "fn": 1,
+      "gold": 10,
+      "precision": 1.0,
+      "recall": 0.9,
+      "f1": 0.9473684210526315
+     },
+     "NATIONAL_ID": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "gold": 3,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "TAX_ID": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "gold": 2,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "PASSPORT": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "gold": 2,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "BANK_ACCOUNT": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 1,
+      "gold": 2,
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6666666666666666
+     },
+     "micro": {
+      "tp": 45,
+      "fp": 1,
+      "fn": 26,
+      "gold": 71,
+      "precision": 0.9782608695652174,
+      "recall": 0.6338028169014085,
+      "f1": 0.7692307692307693,
+      "ci95_f1": [
+       0.66,
+       0.8480389380530973
+      ]
+     },
+     "not_fully_masked": 26,
+     "other_label_predictions": 0,
+     "documents": 40
+    }
+   }
+  }
+ ],
+ "examples": [
+  {
+   "dataset": "vi_test_v1",
+   "kind": "missed",
+   "label": "PERSON",
+   "value": "Thảo",
+   "context": "e M không ạ? Sđt mình 0365 774 213, tên Thảo."
+  },
+  {
+   "dataset": "vi_test_v1",
+   "kind": "false_alarm",
+   "label": "PERSON",
+   "value": "Phạm Gia",
+   "context": "số 12/2026/HĐ-DV, bên B là Công ty TNHH Phạm Gia, mã số thuế 0108765432, đại diện bởi ôn"
+  },
+  {
+   "dataset": "vi_test_v1",
+   "kind": "missed",
+   "label": "EMAIL",
+   "value": "tam.ly@hcmus.edu.vn",
+   "context": "hội thảo, cô ấy nói sẽ gửi tài liệu qua tam.ly@hcmus.edu.vn."
+  },
+  {
+   "dataset": "vi_test_v1",
+   "kind": "false_alarm",
+   "label": "PHONE",
+   "value": "0988776655",
+   "context": "Mật khẩu wifi phòng họp là 0988776655, vui lòng không chia sẻ ra ngoài."
+  },
+  {
+   "dataset": "vi_test_v1",
+   "kind": "missed",
+   "label": "PERSON",
+   "value": "An",
+   "context": "Bé An lớp Lá 2 hôm nay ăn hết suất, ngủ trưa "
+  },
+  {
+   "dataset": "vi_test_v1",
+   "kind": "missed",
+   "label": "PERSON",
+   "value": "minh",
+   "context": "gửi minh, file báo cáo t gửi qua mail minh.dq@fp"
+  },
+  {
+   "dataset": "vi_test_v1",
+   "kind": "missed",
+   "label": "PERSON",
+   "value": "Thanh Hương",
+   "context": "Kính chào quý khách, tổng đài viên Thanh Hương xin nghe."
+  },
+  {
+   "dataset": "vi_test_v1",
+   "kind": "missed",
+   "label": "PERSON",
+   "value": "Ngọc Trâm",
+   "context": "Hôm nay sinh nhật Ngọc Trâm, cả nhóm hẹn ăn tối ở quán quen lúc 7 g"
+  },
+  {
+   "dataset": "vi_test_v1",
+   "kind": "missed",
+   "label": "PERSON",
+   "value": "Lan Anh",
+   "context": "Hôm trước Lan Anh có nhắn là sẽ đến muộn, mọi người cứ bắ"
+  },
+  {
+   "dataset": "vi_test_v1",
+   "kind": "missed",
+   "label": "PERSON",
+   "value": "Phó Đức Toàn",
+   "context": "Kính gửi: Phó Đức Toàn V/v: xác nhận thông tin nhân sự"
+  },
+  {
+   "dataset": "vi_test_v1",
+   "kind": "missed",
+   "label": "BANK_ACCOUNT",
+   "value": "6868686868",
+   "context": "Tài khoản nhận tiền: 6868686868 MB Bank, nội dung: Họ tên + lớp."
+  },
+  {
+   "dataset": "vi_test_v1",
+   "kind": "missed",
+   "label": "PERSON",
+   "value": "Ông Văn Tình",
+   "context": "Ông Văn Tình đã chuyển công tác sang chi nhánh Cần T"
+  },
+  {
+   "dataset": "vi_test_v1",
+   "kind": "false_alarm",
+   "label": "PERSON",
+   "value": "Văn Tình",
+   "context": "Ông Văn Tình đã chuyển công tác sang chi nhánh Cần T"
+  },
+  {
+   "dataset": "vi_test_v1",
+   "kind": "missed",
+   "label": "PHONE",
+   "value": "18001090",
+   "context": "Số tổng đài chăm sóc khách hàng: 18001090 (miễn phí)."
+  },
+  {
+   "dataset": "vi_test_v1",
+   "kind": "missed",
+   "label": "PHONE",
+   "value": "0918 776 554",
+   "context": "êu Minh Trí – Trưởng phòng Kinh doanh – 0918 776 554 – tri.tm@sales.vn"
+  },
+  {
+   "dataset": "vi_test_v1",
+   "kind": "false_alarm",
+   "label": "PHONE",
+   "value": "0918 776 554 –",
+   "context": "êu Minh Trí – Trưởng phòng Kinh doanh – 0918 776 554 – tri.tm@sales.vn"
+  },
+  {
+   "dataset": "vi_test_v1",
+   "kind": "missed",
+   "label": "PERSON",
+   "value": "NGUYEN VAN THANH",
+   "context": "NGUYEN VAN THANH, 0912 443 556, thanh.nv@gmail.com"
+  },
+  {
+   "dataset": "vi_test_v1",
+   "kind": "missed",
+   "label": "PHONE",
+   "value": "0899 123 456",
+   "context": "Người nhận: Lê Minh Hiếu – 0899 123 456 – 12/3 Lê Văn Sỹ, P.13, Q.3"
+  },
+  {
+   "dataset": "vi_test_v1",
+   "kind": "false_alarm",
+   "label": "PHONE",
+   "value": "0899 123 456 –",
+   "context": "Người nhận: Lê Minh Hiếu – 0899 123 456 – 12/3 Lê Văn Sỹ, P.13, Q.3"
+  },
+  {
+   "dataset": "vi_test_v1",
+   "kind": "missed",
+   "label": "PERSON",
+   "value": "Kim Thị Ngọc",
+   "context": "Ban biên tập xin cảm ơn độc giả Kim Thị Ngọc đã gửi bài cộng tác."
+  },
+  {
+   "dataset": "vi_test_v1",
+   "kind": "missed",
+   "label": "PHONE",
+   "value": "19009095",
+   "context": "Đường dây nóng phòng chống dịch: 19009095."
+  },
+  {
+   "dataset": "mixed_test_v1",
+   "kind": "missed",
+   "label": "PERSON",
+   "value": "Emily Tran",
+   "context": "Recruiter Emily Tran said: \"Bạn Khang có thể phỏng vấn vào t"
+  },
+  {
+   "dataset": "mixed_test_v1",
+   "kind": "missed",
+   "label": "BANK_ACCOUNT",
+   "value": "0071002345678",
+   "context": "Please transfer to account 0071002345678 (Vietcombank), account holder Dang Thi "
+  },
+  {
+   "dataset": "mixed_test_v1",
+   "kind": "missed",
+   "label": "PERSON",
+   "value": "Dang Thi Ngoc Han",
+   "context": "002345678 (Vietcombank), account holder Dang Thi Ngoc Han."
+  },
+  {
+   "dataset": "mixed_test_v1",
+   "kind": "missed",
+   "label": "PERSON",
+   "value": "David Lee",
+   "context": "Bên mình đã ký NDA với David Lee từ Singapore office, số hộ chiếu E12345"
+  },
+  {
+   "dataset": "mixed_test_v1",
+   "kind": "missed",
+   "label": "PERSON",
+   "value": "Tran Bao Ngoc",
+   "context": "Hue Street, District 1, HCMC. Receiver: Tran Bao Ngoc, tel 0911 223 344."
+  },
+  {
+   "dataset": "mixed_test_v1",
+   "kind": "missed",
+   "label": "PERSON",
+   "value": "John Smith",
+   "context": "Cảm ơn John Smith đã chia sẻ tại workshop. Slide sẽ được "
+  },
+  {
+   "dataset": "mixed_test_v1",
+   "kind": "missed",
+   "label": "PERSON",
+   "value": "Quynh",
+   "context": "ha mọi người. Any questions please ping Quynh trên Slack."
+  },
+  {
+   "dataset": "mixed_test_v1",
+   "kind": "missed",
+   "label": "PERSON",
+   "value": "Do Thanh Tam",
+   "context": "Patient Do Thanh Tam, DOB 1988-05-12, phone 0977 889 001. Bệ"
+  },
+  {
+   "dataset": "mixed_test_v1",
+   "kind": "false_alarm",
+   "label": "PERSON",
+   "value": "Minh City",
+   "context": "Our office in Ho Chi Minh City is on Le Loi Street. Văn phòng mở cửa t"
+  },
+  {
+   "dataset": "mixed_test_v1",
+   "kind": "missed",
+   "label": "PERSON",
+   "value": "Anna Müller",
+   "context": "Anna Müller và Trần Quốc Việt sẽ co-host buổi lives"
+  },
+  {
+   "dataset": "mixed_test_v1",
+   "kind": "missed",
+   "label": "PERSON",
+   "value": "Nguyen Van Toan",
+   "context": "K 1903 4455 6677 88 Techcombank, chủ TK Nguyen Van Toan."
+  },
+  {
+   "dataset": "mixed_test_v1",
+   "kind": "missed",
+   "label": "PERSON",
+   "value": "Bảo",
+   "context": "Hey Bảo, gửi tớ số của Jessica với, tớ cần call"
+  },
+  {
+   "dataset": "mixed_test_v1",
+   "kind": "missed",
+   "label": "PERSON",
+   "value": "Jessica",
+   "context": "Hey Bảo, gửi tớ số của Jessica với, tớ cần call gấp."
+  },
+  {
+   "dataset": "mixed_test_v1",
+   "kind": "missed",
+   "label": "PERSON",
+   "value": "Ho Van Phuoc",
+   "context": "Driver Ho Van Phuoc — license plate 51G-456.78 — hotline 19"
+  },
+  {
+   "dataset": "mixed_test_v1",
+   "kind": "missed",
+   "label": "PERSON",
+   "value": "Tom",
+   "context": "Chị Kim ơi, sếp Tom hỏi report Q4 xong chưa ạ?"
+  },
+  {
+   "dataset": "mixed_test_v1",
+   "kind": "missed",
+   "label": "PERSON",
+   "value": "Kevin Nguyen",
+   "context": "Bạn Kevin Nguyen (Việt kiều Mỹ) sẽ join team từ tháng 1."
+  },
+  {
+   "dataset": "mixed_test_v1",
+   "kind": "missed",
+   "label": "PERSON",
+   "value": "Lisa",
+   "context": "Lisa ơi, cho mình xin email của anh Hùng... "
+  },
+  {
+   "dataset": "mixed_test_v1",
+   "kind": "missed",
+   "label": "EMAIL",
+   "value": "hung.dv@abc.com",
+   "context": "in email của anh Hùng... à mình có rồi: hung.dv@abc.com."
+  },
+  {
+   "dataset": "mixed_test_v1",
+   "kind": "missed",
+   "label": "PERSON",
+   "value": "Mark Wilson",
+   "context": "Chuyến bay của Mark Wilson hạ cánh lúc 14:30 tại Nội Bài."
+  },
+  {
+   "dataset": "mixed_test_v1",
+   "kind": "missed",
+   "label": "PERSON",
+   "value": "Bích Ngọc",
+   "context": "Note từ Bích Ngọc: please don't share mã OTP 482913 với b"
+  },
+  {
+   "dataset": "mixed_test_v1",
+   "kind": "missed",
+   "label": "PERSON",
+   "value": "Duy",
+   "context": "@Duy can you review PR #45? Anh Thắng đã app"
+  }
+ ]
+}

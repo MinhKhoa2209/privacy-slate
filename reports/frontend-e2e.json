@@ -2,11 +2,11 @@
   "config": {
     "argv": [
       "/opt/node22/bin/node",
-      "/home/claude/repo/frontend/node_modules/.bin/playwright",
+      "/home/claude/ps/frontend/node_modules/.bin/playwright",
       "test"
     ],
-    "configFile": "/home/claude/repo/frontend/playwright.config.ts",
-    "rootDir": "/home/claude/repo/frontend/tests/e2e",
+    "configFile": "/home/claude/ps/frontend/playwright.config.ts",
+    "rootDir": "/home/claude/ps/frontend/tests/e2e",
     "failOnFlakyTests": false,
     "forbidOnly": false,
     "fullyParallel": false,
@@ -22,7 +22,7 @@
     "preserveOutput": "always",
     "projects": [
       {
-        "outputDir": "/home/claude/repo/frontend/test-results",
+        "outputDir": "/home/claude/ps/frontend/test-results",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
@@ -30,7 +30,7 @@
         },
         "id": "",
         "name": "",
-        "testDir": "/home/claude/repo/frontend/tests/e2e",
+        "testDir": "/home/claude/ps/frontend/tests/e2e",
         "testIgnore": [],
         "testMatch": [
           "**/*.@(spec|test).?(c|m)[jt]s?(x)"
@@ -42,15 +42,15 @@
       {
         "grep": {},
         "grepInvert": null,
-        "outputDir": "/home/claude/repo/frontend/test-results",
+        "outputDir": "/home/claude/ps/frontend/test-results",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
           "actualWorkers": 1
         },
         "name": "",
-        "testDir": "/home/claude/repo/frontend/tests/e2e",
-        "snapshotDir": "/home/claude/repo/frontend/tests/e2e",
+        "testDir": "/home/claude/ps/frontend/tests/e2e",
+        "snapshotDir": "/home/claude/ps/frontend/tests/e2e",
         "testIgnore": [],
         "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
         "timeout": 40000,
@@ -109,89 +109,13 @@
   },
   "suites": [
     {
-      "title": "v3.spec.ts",
-      "file": "v3.spec.ts",
-      "column": 0,
-      "line": 0,
-      "specs": [
-        {
-          "title": "v3: sensitivity, manual marking, removal, mask styles, shortcut and TXT import",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 40000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 1922,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-20T11:52:27.707Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "db0217481e7e2341cf40-a9d7d6f7857731069338",
-          "file": "v3.spec.ts",
-          "line": 5,
-          "column": 1
-        },
-        {
-          "title": "v3: non-English warning and evaluation v3 section",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 40000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 967,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-20T11:52:30.242Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "db0217481e7e2341cf40-b20f2ecfb1034e2cc2a4",
-          "file": "v3.spec.ts",
-          "line": 64,
-          "column": 1
-        }
-      ]
-    },
-    {
       "title": "workspace.spec.ts",
       "file": "workspace.spec.ts",
       "column": 0,
       "line": 0,
       "specs": [
         {
-          "title": "real checkpoint: analyze, select occurrence, preview, copy, download, navigate and reset",
+          "title": "Vietnamese review: marks, keyboard, masked view, copy, download, manual mark, sensitivity, reset",
           "ok": true,
           "tags": [],
           "tests": [
@@ -206,12 +130,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1635,
+                  "duration": 1804,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-20T11:52:31.254Z",
+                  "startTime": "2026-12-22T07:54:45.493Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -219,13 +143,13 @@
               "status": "expected"
             }
           ],
-          "id": "b163ed09f68681248ada-6748425e77172dd36863",
+          "id": "b163ed09f68681248ada-c525dcf55786dfe9d8cf",
           "file": "workspace.spec.ts",
-          "line": 4,
+          "line": 14,
           "column": 1
         },
         {
-          "title": "limits, empty text, no entities and manual clipboard fallback",
+          "title": "English text still works and nothing found is not presented as safe",
           "ok": true,
           "tags": [],
           "tests": [
@@ -240,12 +164,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 894,
+                  "duration": 1176,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-20T11:52:32.907Z",
+                  "startTime": "2026-12-22T07:54:47.932Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -253,13 +177,13 @@
               "status": "expected"
             }
           ],
-          "id": "b163ed09f68681248ada-23740e223971af39bb1d",
+          "id": "b163ed09f68681248ada-8c22015340a2121feaeb",
           "file": "workspace.spec.ts",
-          "line": 49,
+          "line": 67,
           "column": 1
         },
         {
-          "title": "503 model unavailable is explicit and never falls back",
+          "title": "uploads: DOCX and PDF are checked before analysis; locked PDF explains the problem",
           "ok": true,
           "tags": [],
           "tests": [
@@ -274,12 +198,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 592,
+                  "duration": 1603,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-20T11:52:33.811Z",
+                  "startTime": "2026-12-22T07:54:49.128Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -287,13 +211,13 @@
               "status": "expected"
             }
           ],
-          "id": "b163ed09f68681248ada-3488de716a9fae6b22d6",
+          "id": "b163ed09f68681248ada-a490609dd13fbca98273",
           "file": "workspace.spec.ts",
-          "line": 65,
+          "line": 74,
           "column": 1
         },
         {
-          "title": "input edits during inference discard the old response",
+          "title": "evaluation shows the current report per language and the v2/v3 history",
           "ok": true,
           "tags": [],
           "tests": [
@@ -308,12 +232,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 768,
+                  "duration": 664,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-20T11:52:34.413Z",
+                  "startTime": "2026-12-22T07:54:50.749Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -321,13 +245,13 @@
               "status": "expected"
             }
           ],
-          "id": "b163ed09f68681248ada-e84308653032faa66473",
+          "id": "b163ed09f68681248ada-5e42df5cc03095a66e4a",
           "file": "workspace.spec.ts",
-          "line": 76,
+          "line": 99,
           "column": 1
         },
         {
-          "title": "responsive and keyboard flow on a phone viewport",
+          "title": "screenshots for the report",
           "ok": true,
           "tags": [],
           "tests": [
@@ -342,12 +266,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1003,
+                  "duration": 1630,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-20T11:52:35.202Z",
+                  "startTime": "2026-12-22T07:54:51.421Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -355,145 +279,9 @@
               "status": "expected"
             }
           ],
-          "id": "b163ed09f68681248ada-f52644981af969bdd245",
+          "id": "b163ed09f68681248ada-c02dbb5e4916c97bc432",
           "file": "workspace.spec.ts",
-          "line": 90,
-          "column": 1
-        },
-        {
-          "title": "CRLF supplied through an example stays exact in API and TXT; existing placeholders do not collide",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 40000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 868,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-20T11:52:36.227Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "b163ed09f68681248ada-00832dd436ef793f020d",
-          "file": "workspace.spec.ts",
-          "line": 106,
-          "column": 1
-        },
-        {
-          "title": "request failure keeps input and evaluation without artifacts does not invent scores",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 40000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 914,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-20T11:52:37.112Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "b163ed09f68681248ada-be296eaa15c7f37dc674",
-          "file": "workspace.spec.ts",
-          "line": 122,
-          "column": 1
-        },
-        {
-          "title": "capture desktop and mobile layouts with real synthetic demo data",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 40000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 1644,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-20T11:52:38.046Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "b163ed09f68681248ada-09c6dd2536ca1b005b88",
-          "file": "workspace.spec.ts",
-          "line": 138,
-          "column": 1
-        },
-        {
-          "title": "keyboard activates detection and toggles the selected entity",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 40000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 997,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-20T11:52:39.704Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "b163ed09f68681248ada-e0950b5d5be39687f2b9",
-          "file": "workspace.spec.ts",
-          "line": 163,
+          "line": 108,
           "column": 1
         }
       ]
@@ -501,9 +289,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-20T11:52:23.054Z",
-    "duration": 17806.406000000003,
-    "expected": 11,
+    "startTime": "2026-12-22T07:54:41.617Z",
+    "duration": 11610.714,
+    "expected": 5,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0

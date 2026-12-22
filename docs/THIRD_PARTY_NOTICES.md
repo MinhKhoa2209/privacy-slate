@@ -22,6 +22,6 @@ Privacy Slate sử dụng **Nemotron-PII: Synthesized Data for Privacy-Preservin
 
 ## Thư viện
 
-Frontend sử dụng React, React DOM, React Router và Lucide; build bằng Vite/TypeScript/Tailwind. File license của các dependency npm runtime được gom nguyên văn vào `notices/npm/` khi đóng gói, kèm metadata phiên bản. Backend dùng spaCy/Thinc, FastAPI/Pydantic và Uvicorn; môi trường training thêm CuPy. Các phiên bản nằm trong lockfiles; thư viện Python được cài từ package gốc, không kèm trong ZIP demo.
+Frontend sử dụng React, React DOM, React Router, Lucide và font Be Vietnam Pro, IBM Plex Mono (SIL Open Font License, đóng gói qua Fontsource, không tải từ CDN); build bằng Vite/TypeScript. File license của các dependency npm runtime được gom nguyên văn vào `notices/npm/` khi đóng gói, kèm metadata phiên bản. Backend dùng spaCy/Thinc, FastAPI/Pydantic, Uvicorn, python-docx (MIT), lxml (BSD) và pypdf (BSD); môi trường training thêm CuPy. Các phiên bản nằm trong lockfiles; thư viện Python được cài từ package gốc, không kèm trong ZIP demo.
 
 Giữ các thông báo license của thư viện và dataset khi phân phối bộ bàn giao. Tài liệu này ghi nhận nguồn sử dụng; dự án chưa gán một license riêng cho toàn bộ mã nguồn của nhóm.

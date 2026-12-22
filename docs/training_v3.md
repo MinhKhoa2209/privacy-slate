@@ -1,6 +1,6 @@
 # Huấn luyện và đánh giá v3 (tự train)
 
-Ràng buộc: mọi trọng số do nhóm tự học trên Nemotron-PII đã pin. Không dùng transformer, word vectors hay pipeline `en_core_web_*` có sẵn. Kế hoạch chi tiết: [kế hoạch v3](enhancement_plan_v3.md) và `configs/v3/`.
+Ràng buộc: mọi trọng số do nhóm tự học trên Nemotron-PII đã pin. Không dùng transformer, word vectors hay pipeline `en_core_web_*` có sẵn. Cấu hình và quy tắc chọn: `configs/v3/`. Phần tiếng Việt và tài liệu (v4) xem [báo cáo đồ án](project_report.md).
 
 ## Thứ tự chạy
 

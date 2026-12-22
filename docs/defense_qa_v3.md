@@ -30,4 +30,21 @@ Nhóm đã kiểm chứng: giải mã beam trên model train greedy cho xác su�
 Không trực tiếp. Validation lấy từ official train, còn holdout lấy từ official test, và official test có mật độ PERSON cao hơn (khoảng 0,98 so với khoảng 0,65 mỗi document). So sánh giữa các hệ thống chỉ được làm trên cùng một tập.
 
 **Giới hạn lớn nhất là gì?**
-Dữ liệu synthetic từ một nguồn, chỉ tiếng Anh, chỉ ba nhãn được phục vụ. Hệ thống không thay thế việc người dùng rà soát trước khi chia sẻ văn bản.
+Dữ liệu tiếng Anh là synthetic từ một nguồn; tập tiếng Việt nhỏ và do một tác giả AI viết, nên chưa có số liệu trên văn bản thật. Văn bản trộn Việt–Anh còn bỏ sót nhiều tên (recall 59%). Hệ thống không thay thế việc người dùng rà soát trước khi chia sẻ.
+
+## Bổ sung v4
+
+**Vì sao tiếng Việt dùng quy tắc mà không dùng model?**
+Yêu cầu là tự train, nên không dùng được PhoBERT hay trọng số có sẵn. Nhóm đã train một model PERSON tiếng Việt từ đầu trên 21.600 văn bản tổng hợp. Nó đạt 99,95% trên dữ liệu tổng hợp nhưng chỉ 85,7% trên tập dev viết tay, thấp hơn quy tắc (96,6%), nên theo quy tắc khai báo trước, nhóm không dùng nó. Kết quả nằm ở `reports/vi/model_experiment.json`.
+
+**Sao biết quy tắc không "học thuộc" tập kiểm tra?**
+Quy tắc được phát triển trên một tập dev riêng 40 văn bản. Tập kiểm tra tiếng Việt và tập trộn được khóa manifest và chỉ chấm sau khi chốt. Sau khi thấy lỗi trên tập trộn, nhóm không sửa quy tắc theo nó; cải tiến tiếp theo cần một tập dev trộn mới. Tuy vậy cùng một tác giả viết quy tắc và dữ liệu, nên kết quả có thể lạc quan.
+
+**Dãy 12 chữ số có bị coi là CCCD không?**
+Không, trừ khi có nhãn như "CCCD:", "căn cước", "số định danh" ở gần, và ba số đầu là mã tỉnh hợp lệ. Số tài khoản, mã số thuế, hộ chiếu cũng chỉ được nhận khi có nhãn. Số điện thoại cần đầu số Việt Nam hợp lệ hoặc từ gợi ý như "SĐT", "hotline".
+
+**Tải PDF lên thì file gốc có được làm sạch không?**
+Không. Ứng dụng che trên văn bản trích xuất và nói rõ điều đó trên giao diện. Che trực tiếp trong PDF đòi hỏi xóa chữ khỏi content stream (phủ hình chữ nhật không phải là xóa) và là giai đoạn sau.
+
+**Tiếng Anh có bị ảnh hưởng bởi phần tiếng Việt không?**
+Trên cùng holdout tiếng Anh, F1 là 98,61% so với 98,64% của v3, trong khoảng tin cậy; trên validation hai phiên bản bằng nhau. CI chặn nếu F1 tiếng Anh giảm quá 0,5 điểm.

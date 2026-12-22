@@ -1,6 +1,27 @@
 [
-  {"id":"contact","text":"Please contact Alice Smith at alice@example.com or call +1 202-555-0147. Alice Smith will reply tomorrow.","purpose":"Synthetic contact details and repeated name; predictions are not predefined."},
-  {"id":"unicode","text":"😀 Contact Bob Jones at bob@example.com.\nPlease keep the rest of this text unchanged.","purpose":"Unicode code point offsets and newline preservation."},
-  {"id":"ambiguous","text":"May will review the report in May. The account ID is 1234567890.","purpose":"Potential name and phone false positives."},
-  {"id":"placeholder","text":"[EMAIL_1] is already a placeholder. Contact alice@example.com for details.","purpose":"Avoid collisions with existing placeholders."}
+  {
+    "id": "vi_form",
+    "purpose": "Biểu mẫu tiếng Việt với số có nhãn trường",
+    "text": "Họ và tên: Trần Thị Bích Ngọc\nSố CCCD: 079203001234\nĐiện thoại: 0912 345 678\nEmail: ngoc.tran@gmail.com\nSTK: 0071000123456 (Vietcombank)\n\nNgười giới thiệu: anh Lê Minh Khoa, SĐT 0903 112 457.\nGhi chú: mã đơn hàng 0981234567 không phải số điện thoại."
+  },
+  {
+    "id": "mixed",
+    "purpose": "Email trộn Việt – Anh",
+    "text": "Hi team,\nKhách hàng Nguyễn Văn An (SĐT: +84 912 345 678) muốn dời lịch demo sang thứ Năm.\nPlease email Sarah Johnson at sarah.j@globex.com to confirm.\n\nThanks,\nMinh"
+  },
+  {
+    "id": "contact",
+    "text": "Please contact Alice Smith at alice@example.com or call +1 202-555-0147. Alice Smith will reply tomorrow.",
+    "purpose": "Synthetic contact details and repeated name; predictions are not predefined."
+  },
+  {
+    "id": "ambiguous",
+    "text": "May will review the report in May. The account ID is 1234567890.",
+    "purpose": "Potential name and phone false positives."
+  },
+  {
+    "id": "unicode",
+    "text": "😀 Contact Bob Jones at bob@example.com.\nPlease keep the rest of this text unchanged.",
+    "purpose": "Unicode code point offsets and newline preservation."
+  }
 ]

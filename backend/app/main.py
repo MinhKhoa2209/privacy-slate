@@ -1,15 +1,18 @@
 from contextlib import asynccontextmanager
-import hashlib
 import json
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
-from .schemas import AnalyzeRequest, AnalyzeResponse, AnnotateRequest, AnnotateResponse, RenderRequest, RenderResponse
+from .schemas import MAX_CHARACTERS, MAX_SPANS, AnalyzeRequest, AnalyzeResponse, AnnotateRequest, AnnotateResponse, RenderRequest, RenderResponse
 from .nlp.entities import Candidate, document_hash, entity_id
-from .nlp.engine import detect, VERSION, PIPELINE, STEPS, SENSITIVITY, source_hashes
+from .nlp import engine
+from .nlp.engine import VERSION, SENSITIVITY
+from .nlp.entities import LABELS
+from .documents import MAX_BYTES as MAX_UPLOAD, ExtractionError, extract
+from .evaluation_report import evaluation_payload
 from .nlp.span_resolver import resolve
 from .nlp.pseudonymizer import annotate, render
 from .services.model_registry import ModelRegistry, ROOT
@@ -17,12 +20,13 @@ from .services.model_registry import ModelRegistry, ROOT
 
 class PrivateBodyLimit:
     """Bound request data and disable caching of both errors and results."""
-    def __init__(self, app, max_bytes=262144):
-        self.app, self.max_bytes = app, max_bytes
+    def __init__(self, app, max_bytes=4 * 1024 * 1024, upload_bytes=MAX_UPLOAD + 65536):
+        self.app, self.max_bytes, self.upload_bytes = app, max_bytes, upload_bytes
 
     async def __call__(self, scope, receive, send):
         if scope['type'] != 'http':
             return await self.app(scope, receive, send)
+        limit = self.upload_bytes if scope.get('path') == '/api/v1/extract' else self.max_bytes
 
         response_started = False
 
@@ -41,7 +45,7 @@ class PrivateBodyLimit:
                 return
             data = event.get('body', b'')
             size += len(data)
-            if size > self.max_bytes:
+            if size > limit:
                 return await JSONResponse({'error': {'code': 'PAYLOAD_TOO_LARGE'}}, status_code=413)(scope, receive, private_send)
             parts.append(data)
             if not event.get('more_body', False):
@@ -96,32 +100,46 @@ def create_app(registry=None):
 
     @app.get('/api/v1/health')
     def health():
-        result = {'ready': registry.ready, 'engine_version': registry.version,
-                  'supported_types': ['PERSON', 'EMAIL', 'PHONE'], 'regex_diagnostics_available': True,
-                  'model_version': registry.version, 'rules_version': VERSION,
-                  'pipeline': PIPELINE, 'postprocess': STEPS, 'sensitivity_modes': list(SENSITIVITY),
-                  'reason': registry.failure}
+        result = {'ready': registry.ready, 'engine_version': registry.version, 'model_version': registry.version,
+                  'vi_model_version': getattr(registry, 'vi_version', None), 'rules_version': VERSION,
+                  'supported_types': list(LABELS), 'languages': ['en', 'vi'],
+                  'sensitivity_modes': list(SENSITIVITY), 'reason': registry.failure,
+                  'limits': {'characters': MAX_CHARACTERS, 'spans': MAX_SPANS, 'upload_bytes': MAX_UPLOAD}}
         return JSONResponse(result, status_code=200 if registry.ready else 503)
 
     @app.post('/api/v1/analyze', response_model=AnalyzeResponse)
     def analyze(body: AnalyzeRequest):
-        if body.mode == 'hybrid' and not registry.ready:
-            raise HTTPException(503, 'NER_CHECKPOINT_NOT_READY')
-        if body.mode == 'hybrid':
-            with registry.lock:
-                candidates = detect(body.text, registry.nlp, sensitivity=body.sensitivity)
+        if body.mode == 'regex':
+            candidates, language, segments = engine.detect(body.text, mode='regex'), 'en', []
         else:
-            candidates = detect(body.text, mode='regex')
+            if not registry.ready:
+                raise HTTPException(503, 'NER_CHECKPOINT_NOT_READY')
+            with registry.lock:
+                candidates, language, segments = engine.analyze(body.text, registry.nlp, getattr(registry, 'vi_nlp', None), body.sensitivity)
         spans, warnings = resolve(body.text, candidates)
-        if len(spans) > 500:
+        if len(spans) > MAX_SPANS:
             raise HTTPException(422, 'TOO_MANY_ENTITIES')
         if body.mode == 'regex':
             warnings.append('REGEX_DIAGNOSTIC_ONLY_PERSON_NOT_ANALYZED')
         if not spans:
             warnings.append('NO_SUPPORTED_ENTITIES_DETECTED_NOT_A_SAFETY_GUARANTEE')
-        return {'document_hash': document_hash(body.text), 'engine_version': registry.version if body.mode == 'hybrid' else VERSION,
+        if language != 'en' and getattr(registry, 'vi_nlp', None) is None:
+            warnings.append('VI_MODEL_NOT_LOADED_RULES_ONLY')
+        vi_version = getattr(registry, 'vi_version', None)
+        version = f'{registry.version}+{vi_version}' if vi_version else registry.version
+        return {'document_hash': document_hash(body.text), 'engine_version': f'{version}/{VERSION}' if body.mode == 'hybrid' else VERSION,
                 'mode': body.mode, 'sensitivity': body.sensitivity if body.mode == 'hybrid' else 'balanced',
+                'language': language, 'segments': [{'start': a, 'end': b, 'language': lang} for a, b, lang in segments],
                 'spans': annotate(body.text, spans), 'warnings': warnings}
+
+    @app.post('/api/v1/extract')
+    async def extract_document(request: Request):
+        """Raw file bytes in, extracted text out. Nothing is written to disk or logged."""
+        data = await request.body()
+        try:
+            return extract(data)
+        except ExtractionError as error:
+            raise HTTPException(413 if error.code in ('FILE_TOO_LARGE', 'TOO_MANY_PAGES', 'TOO_MANY_CHARACTERS') else 422, error.code) from None
 
     @app.post('/api/v1/render', response_model=RenderResponse)
     def render_document(body: RenderRequest):
@@ -161,89 +179,7 @@ def create_app(registry=None):
 
     @app.get('/api/v1/evaluation')
     def evaluation():
-        metrics_path = ROOT / 'artifacts/metrics.json'
-        metrics = json.loads(metrics_path.read_text(encoding='utf-8')) if metrics_path.exists() else None
-        audit_path = ROOT / 'artifacts/preprocessing_audit.json'
-        audit = json.loads(audit_path.read_text(encoding='utf-8')) if audit_path.exists() else None
-        split_path = ROOT / ((metrics or {}).get('split_manifest_path') or 'artifacts/split_manifest.json')
-        split_hash = hashlib.sha256(split_path.read_bytes()).hexdigest() if split_path.exists() else None
-        provenance = {
-            'model_ready': registry.ready,
-            'model_version_matches': metrics is not None and metrics.get('model_version') == registry.version,
-            'rule_version_matches': metrics is not None and metrics.get('rules_version') == VERSION,
-            'training_split_matches': metrics is not None and metrics.get('split_manifest_sha256') == split_hash,
-            'engine_sources_match': metrics is not None and (not metrics.get('engine_source_hashes') or metrics['engine_source_hashes'] == source_hashes()),
-        }
-        current = (metrics is not None and registry.ready
-                   and metrics.get('model_version') == registry.version
-                   and metrics.get('rules_version') == VERSION
-                   and split_hash is not None and metrics.get('split_manifest_sha256') == split_hash)
-        if current and metrics.get('engine_source_hashes'):
-            current = metrics['engine_source_hashes'] == source_hashes()
-        if current and metrics.get('evaluation_manifest_sha256'):
-            evaluation_path = ROOT / (metrics.get('evaluation_manifest_path') or 'artifacts/evaluation_manifest.json')
-            current = evaluation_path.is_file() and hashlib.sha256(evaluation_path.read_bytes()).hexdigest() == metrics['evaluation_manifest_sha256']
-        status = 'not_evaluated' if metrics is None else 'evaluated' if current else 'stale_checkpoint'
-        def artifact(name):
-            path = ROOT / 'artifacts' / name
-            return json.loads(path.read_text(encoding='utf-8')) if path.exists() else None
-        model_path = getattr(registry, 'path', None)
-        training = None
-        if model_path and status == 'evaluated':
-            manifest_path = model_path.parent / 'training_manifest.json'
-            history_path = model_path.parent / 'training_history.json'
-            if manifest_path.exists():
-                manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
-                if manifest.get('model_version') == registry.version:
-                    training = {**manifest, 'history': json.loads(history_path.read_text(encoding='utf-8')) if history_path.exists() else []}
-                    # v3 manifests point to the split and the source run instead of repeating their figures.
-                    split_doc = json.loads(split_path.read_text(encoding='utf-8')) if split_path.exists() else {}
-                    for key, split_name in (('train_documents', 'train'), ('validation_documents', 'validation')):
-                        documents = split_doc.get('splits', {}).get(split_name, {}).get('documents')
-                        if documents is not None:
-                            training.setdefault(key, documents)
-                    if isinstance(manifest.get('validation'), dict):
-                        training.setdefault('validation_best_f1', manifest['validation'].get('f1'))
-                    result_path = ROOT / str(manifest.get('source_run', '')) / 'result.json'
-                    if manifest.get('source_run') and result_path.is_file():
-                        training.setdefault('elapsed_seconds', json.loads(result_path.read_text(encoding='utf-8')).get('train_seconds'))
-        errors = artifact('error_examples.json')
-        if errors and (not metrics or errors.get('model_version') != metrics.get('model_version')):
-            errors = None
-        if errors and errors.get('rules_version') and errors['rules_version'] != metrics.get('rules_version'):
-            errors = None
-        return {'status': status, 'metrics': metrics, 'dataset_audit': audit,
-                'provenance': provenance,
-                'training': training, 'dataset_manifest': artifact('dataset_manifest.json'),
-                'error_examples': errors,
-                'scope': ['PERSON', 'EMAIL', 'PHONE'], 'offset_unit': 'unicode_code_point'}
-
-    @app.get('/api/v1/evaluation/v3')
-    def evaluation_v3():
-        """v3 experiment summary (validation) and, once frozen and scored, holdout v3 results."""
-        def load(relative):
-            path = ROOT / relative
-            return json.loads(path.read_text(encoding='utf-8')) if path.is_file() else None
-        summary = load('artifacts/v3/experiments/summary.json') or {}
-        state = load('artifacts/v3/experiments/state.json') or {}
-        final = load('reports/v3/final_report.json')
-        policy = load('reports/v3/policy_selection.json')
-        split = load('artifacts/v3/split_manifest.json')
-        rows = [{k: v[k] for k in ['exp', 'variant', 'f1_mean', 'f1_std', 'recall_mean', 'precision_mean', 'seeds']}
-                for v in summary.values()]
-        curve = []
-        for v in summary.values():
-            if v['exp'] == 'E1' and v['variant'].startswith('base_'):
-                n = v['variant'][5:]
-                docs = split['splits']['train']['documents'] if n == 'full' and split else int(n) if n.isdigit() else None
-                if docs:
-                    curve.append({'documents': docs, 'f1': v['f1_mean']})
-        status = 'final' if final else 'validation_only' if rows else 'not_available'
-        return {'status': status, 'experiments': rows, 'decisions': state.get('decisions', []),
-                'learning_curve': sorted(curve, key=lambda x: x['documents']),
-                'holdout': final.get('holdout') if final else None,
-                'policy': {'selected_steps': policy['selected_steps']} if policy else None,
-                'slices': final.get('slices') if final else None}
+        return evaluation_payload(registry)
 
     @app.get('/api/v1/examples')
     def examples():
