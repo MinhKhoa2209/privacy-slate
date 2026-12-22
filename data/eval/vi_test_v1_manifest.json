@@ -1,0 +1,22 @@
+{
+  "name": "vi_test_v1",
+  "language": "Tiếng Việt",
+  "documents": 127,
+  "entities": {
+    "PERSON": 96,
+    "PHONE": 31,
+    "NATIONAL_ID": 8,
+    "EMAIL": 15,
+    "BANK_ACCOUNT": 7,
+    "TAX_ID": 4,
+    "PASSPORT": 4
+  },
+  "documents_without_entities": 29,
+  "source": "data/eval/vi_test_v1.src.txt",
+  "source_sha256": "b9f6e41ab8883026246d129fdfe979d63432afa13a9202f156099945246fda2a",
+  "jsonl": "data/eval/vi_test_v1.jsonl",
+  "jsonl_sha256": "1dc9568aeca9640042156d30b018287162d76f5c5d36d9ed84af1567b425ff92",
+  "author": "hand-written by Claude (AI) for this project; all names and numbers are invented",
+  "locked_before": "training of the Vietnamese model (ner-vi) and any tuning on these sets",
+  "label_policy": "titles excluded from PERSON; street/school/company names are not PERSON; every phone number (personal, office, hotline) is PHONE; codes, OTPs, order ids are not labelled"
+}

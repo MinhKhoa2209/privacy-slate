@@ -1,101 +1,80 @@
 # Privacy Slate
 
-Ứng dụng web chạy cục bộ giúp phát hiện và che **tên người (PERSON), email (EMAIL) và số điện thoại (PHONE)** trong văn bản tiếng Anh trước khi chia sẻ. Giao diện tiếng Việt. Người dùng rà soát từng vị trí trước khi xuất kết quả.
+Ứng dụng web chạy cục bộ giúp tìm và che thông tin cá nhân trong văn bản **tiếng Việt và tiếng Anh**, kể cả tài liệu tải lên (TXT, DOCX, PDF có chữ), trước khi chia sẻ. Giao diện tiếng Việt. Người dùng rà soát từng vùng trước khi xuất kết quả.
 
-- **Tự huấn luyện hoàn toàn:** model nhận dạng thực thể và word vectors đều train từ đầu, không dùng trọng số pretrained bên ngoài.
-- **Chạy offline trên CPU:** không cần GPU, Internet, database hay dịch vụ bên ngoài. Văn bản chỉ nằm trong bộ nhớ của phiên làm việc.
-- **Đánh giá chặt chẽ:** mọi lựa chọn được thực hiện trên validation; tập holdout bị khóa trước khi thí nghiệm và chỉ được chấm một lần.
+- **Tự huấn luyện hoàn toàn:** model nhận dạng thực thể tiếng Anh và word vectors đều train từ đầu, không dùng trọng số pretrained. Tiếng Việt dùng quy tắc tự viết; một model tiếng Việt tự train đã được thử và không được dùng vì kém hơn quy tắc trên tập dev.
+- **Chạy offline trên CPU:** không cần GPU, Internet, database hay dịch vụ ngoài. Văn bản và tệp chỉ nằm trong bộ nhớ, không ghi đĩa, không lưu lịch sử.
+- **Đánh giá trung thực:** mọi lựa chọn làm trên validation hoặc tập dev; tập kiểm tra khóa manifest trước và chỉ chấm sau khi chốt. Trang *Đánh giá* chỉ hiện số liệu khi báo cáo khớp với engine đang chạy.
 
-## Kết quả
+## Kết quả (engine v4, chế độ Cân bằng)
 
-Đo trên **holdout v3**: 3.000 document, 5.433 entity gán nhãn, tách biệt theo UID với dữ liệu train/validation.
+| Tập đánh giá | Văn bản | Thực thể | Precision | Recall | F1 | CI 95% F1 |
+|---|---:|---:|---:|---:|---:|---:|
+| Tiếng Anh · holdout v3 | 3.000 | 5.433 | 98,69% | 98,53% | **98,61%** | 98,30–98,89% |
+| Tiếng Việt (viết tay) | 127 | 165 | 96,75% | 90,30% | **93,42%** | 90,13–96,32% |
+| Trộn Việt – Anh (viết tay) | 40 | 71 | 98,08% | 71,83% | **82,93%** | 74,22–90,23% |
 
-| Hệ thống | Precision | Recall | F1 | CI 95% của F1 |
-|---|---:|---:|---:|---:|
-| **v3, chế độ Cân bằng (mặc định)** | 98,75% | 98,53% | **98,64%** | 98,31–98,94% |
-| v3, Ưu tiên chính xác | 98,85% | 98,45% | 98,65% | 98,33–98,96% |
-| v3, Ưu tiên che đủ | 96,61% | 99,04% | 97,81% | 97,34–98,21% |
-| v2 (bản trước) | 95,09% | 88,72% | 91,79% | 91,01–92,57% |
-| Chỉ dùng regex | 99,70% | 37,27% | 54,26% | 52,65–55,62% |
+- **Tiếng Anh:** holdout v3 đã được chấm một lần cho v3 (F1 98,64%). Lớp tiếng Anh của v4 giữ nguyên model và policy, nên con số này là kiểm tra hồi quy, không phải ước lượng độc lập. So với v2 trên cùng holdout, v3 tăng **+6,84 điểm F1** (paired bootstrap, CI 95% +6,14 đến +7,55).
+- **Tiếng Việt:** CCCD/CMND, mã số thuế và hộ chiếu đạt 100% trên tập nhỏ này; tên người 93,5%; số điện thoại 88,5%.
+- **Văn bản trộn:** điểm yếu chính là tên tiếng Anh trong đoạn tiếng Việt và tên không dấu (recall tên người 59%).
+- Hai tập tiếng Việt do Claude soạn và gán nhãn thủ công, mọi tên và số đều giả. Tập nhỏ và do cùng một tác giả với quy tắc, nên khoảng tin cậy rộng và kết quả có thể lạc quan.
 
-- So với v2, F1 tăng **+6,84 điểm** (paired bootstrap, CI 95%: +6,14 đến +7,55); recall tăng +9,81 điểm.
-- F1 theo nhãn: PERSON 97,85%, EMAIL 99,59%, PHONE 99,51%.
-- Độ trễ p95 của API ≤ 30 ms với văn bản 3.000 ký tự trên CPU.
-
-Số liệu đo trên dữ liệu synthetic, nên chưa đảm bảo hiệu năng tương đương trên văn bản thực. Chi tiết: [báo cáo đánh giá v3](reports/training_evaluation_v3.md), [model card](reports/model_card.md).
+Chi tiết: [báo cáo đồ án](project_report.md), [báo cáo đánh giá v3](reports/training_evaluation_v3.md), [model card](reports/model_card.md), [dataset card](reports/dataset_card.md).
 
 ## Tính năng
 
-- Phát hiện PERSON, EMAIL, PHONE với ba mức độ nhạy: *Ưu tiên che đủ*, *Cân bằng*, *Ưu tiên chính xác*.
-- Rà soát từng vị trí: chọn hoặc bỏ chọn theo nhóm hay từng lần xuất hiện, xóa vùng nhận nhầm, tự đánh dấu vùng bị bỏ sót.
-- Ba kiểu che: placeholder (`[PERSON_1]`), che một phần (`j***@gmail.com`), hoặc giá trị giả nhất quán.
-- Nhập file TXT, sao chép bản đã che, tải về dạng TXT.
-- Trang *Đánh giá* hiển thị kết quả thí nghiệm, learning curve và kết quả holdout kèm khoảng tin cậy.
+- **Hai ngôn ngữ, bảy loại thông tin:** tên người, email, số điện thoại (Việt Nam và quốc tế), và với nhãn trường đi kèm: CCCD/CMND, mã số thuế, hộ chiếu, số tài khoản. Một dãy số đứng một mình không bị coi là dữ liệu nhạy cảm.
+- **Tài liệu tải lên:** chọn tệp hoặc kéo thả TXT, DOCX, PDF có chữ (tối đa 10 MB, 50 trang, 200.000 ký tự). Ứng dụng cho xem bản trích xuất, cảnh báo trang không có chữ hoặc dấu tiếng Việt bị tách, rồi mới phân tích. Vị trí của mỗi vùng được ghi theo trang hoặc đoạn. **Ứng dụng che trên văn bản trích xuất; tệp gốc không bị sửa.**
+- **Rà soát:** văn bản và danh sách vùng nằm cạnh nhau và đồng bộ hai chiều. Phím J/K chuyển vùng, Space bật/tắt che, Delete xóa vùng nhận nhầm, M đánh dấu đoạn đang bôi đen. Đổi độ nhạy vẫn giữ các vùng tự đánh dấu và lựa chọn của người dùng.
+- **Ba mức độ nhạy:** *Ít nhầm nhất*, *Cân bằng* (mặc định), *Che đủ nhất*.
+- **Ba cách che:** nhãn thay thế (`[PERSON_1]`), che một phần, hoặc giá trị giả nhất quán (tên Việt như "Nguyễn Văn A", số giả dùng đầu số không cấp phát).
 
 ## Kỹ thuật NLP áp dụng
 
-**Bài toán:** Named Entity Recognition ở mức span ký tự, đầu ra là offset theo Unicode code point trên văn bản gốc (không lowercase, không strip), để thay thế chính xác mà không làm đổi phần còn lại.
+**Bài toán:** nhận dạng thực thể ở mức span ký tự. Offset tính theo Unicode code point trên văn bản gốc; mọi thay thế chỉ xảy ra trong vùng được chọn.
 
-**Chuẩn bị dữ liệu**
-- Chuẩn hóa nhãn nguồn của Nemotron-PII về 3 nhãn; số fax tính là PHONE, danh xưng ("Dr.", "Nurse") không thuộc PERSON.
-- Tách từ bằng tokenizer luật của spaCy, căn span ký tự sang token theo chế độ strict và mã hóa nhãn theo sơ đồ **BILUO**.
-- Chia tập theo UID và nhóm văn bản chuẩn hóa; phát hiện văn bản gần trùng bằng **MinHash LSH** trên shingle 5 từ (128 hoán vị, ngưỡng Jaccard 0,8) để tránh rò rỉ giữa các tập.
+**Tiền xử lý chung**
+- **Chuẩn hóa Unicode NFC** trên một bản sao, kèm bảng ánh xạ offset về văn bản gốc (văn bản gõ dạng tổ hợp NFD vẫn được nhận và che đúng chỗ).
+- **Định tuyến ngôn ngữ theo đoạn** (`vi`, `en`, `mixed`) dựa trên tỉ lệ chữ cái tiếng Việt và từ chức năng, bỏ qua email và đường dẫn; dòng ngắn lấy ngôn ngữ của đoạn gần nhất.
+- **Sửa ranh giới span**: cắt nhãn trường dính vào giá trị (`email:a@b.vn`, `SĐT:0912…`) do tokenizer tiếng Anh gộp.
 
-**Biểu diễn từ**
-- **Word vectors FastText tự train** (CBOW, 128 chiều, subword n-gram 3–5 ký tự) trên văn bản của tập train, giúp xử lý từ hiếm và tên chưa gặp.
-- **Hash embedding** (MultiHashEmbed) từ các đặc trưng NORM, PREFIX, SUFFIX, SHAPE, ghép với static vectors.
+**Lớp tiếng Anh** (giữ nguyên từ v3)
+- Dữ liệu NVIDIA Nemotron-PII, nhãn mã hóa theo **BILUO**, chia tập theo UID và loại văn bản gần trùng bằng **MinHash LSH** (shingle 5 từ, 128 hoán vị, ngưỡng Jaccard 0,8).
+- **Word vectors FastText tự train** (CBOW, 128 chiều, subword 3–5 ký tự) ghép với **hash embedding** (NORM, PREFIX, SUFFIX, SHAPE).
+- Encoder **CNN Maxout** 4 lớp và bộ giải mã **transition-based**; Adam, **warmup + giảm tuyến tính**, dropout 0,2.
 
-**Mô hình nhận dạng thực thể**
-- Encoder ngữ cảnh **CNN Maxout** 4 lớp (cửa sổ ±1 token mỗi lớp).
-- Bộ giải mã **transition-based** (shift-reduce) dự đoán chuỗi hành động BILUO, giải mã greedy.
-- Huấn luyện với Adam, lịch learning rate **warmup + giảm tuyến tính**, dropout 0,2, batch size tăng dần, early stopping theo F1 trên validation.
+**Lớp tiếng Việt** (quy tắc, phát triển trên tập dev 40 văn bản)
+- Tên người: họ phổ biến + 1–4 âm tiết viết hoa, nhãn trường ("Họ và tên:", "Người liên hệ:"), danh xưng ("anh", "chị", "ông"…), câu tự giới thiệu ("mình là…"), tên viết hoa toàn bộ trên biểu mẫu, tên không dấu với họ đặc trưng. Loại trừ tên đường, trường, công ty, địa danh dựa vào từ đứng trước.
+- Số điện thoại: đầu số di động/cố định Việt Nam hợp lệ (kể cả +84), hoặc 8–11 chữ số sau từ gợi ý ("SĐT", "hotline", "Zalo"…); bỏ qua khi đứng sau "mã đơn", "hợp đồng", "STK"…
+- CCCD/CMND (kiểm tra mã tỉnh), mã số thuế, hộ chiếu, số tài khoản: chỉ khi có nhãn trường đi kèm.
 
-**Hậu xử lý theo luật (theo mức độ nhạy)**
-- Regex cho EMAIL và PHONE kèm kiểm tra ngữ cảnh (loại ngày tháng, yêu cầu 8–15 chữ số).
-- Bắt tên theo nhãn trường (`Name:`, `Patient name:`…), lan truyền tên đã phát hiện sang các lần xuất hiện khác, bỏ danh xưng, denylist từ viết hoa không phải tên (rút từ tập train).
-- Giải quyết chồng lấn theo độ ưu tiên EMAIL > PHONE > PERSON.
+**Giải quyết chồng lấn:** EMAIL > nhóm định danh có nhãn > PHONE > PERSON; cùng loại ưu tiên span dài hơn.
 
-**Ẩn danh hóa:** placeholder nhất quán theo giá trị đã chuẩn hóa (cùng tên → cùng `[PERSON_n]`), che một phần, hoặc thay bằng giá trị giả nhất quán.
-
-**Đánh giá:** Precision/Recall/F1 micro theo exact span, kèm overlap F1 và F2; khoảng tin cậy bằng **bootstrap**, so sánh hai hệ thống bằng **paired bootstrap**; phân tích theo lát cắt (độ dài, locale, định dạng tài liệu).
+**Đánh giá:** Precision/Recall/F1 exact span theo từng loại, số thực thể chưa được che hết, **bootstrap** theo văn bản cho CI, **paired bootstrap** khi so hai hệ thống.
 
 ## Kiến trúc
 
-**Huấn luyện** (offline, GPU, chạy một lần):
-
-```mermaid
-flowchart LR
-    A[("Nemotron-PII<br/>Parquet đã pin")] --> B["Chuẩn hóa nhãn v3<br/>span → token BILUO"]
-    B --> C["Chia theo UID<br/>MinHash LSH chống trùng"]
-    C --> H[("Holdout v3<br/>khóa trước thí nghiệm")]
-    C --> D["FastText tự train<br/>word vectors 128d"]
-    C --> E["spaCy NER<br/>CNN + transition-based"]
-    D --> E
-    E --> F["Chọn cấu hình trên validation<br/>2 seed, quy tắc khai báo trước"]
-    F --> G[("Checkpoint<br/>ner-745f3e7a2fae")]
-    G --> X["Chấm holdout<br/>một lần duy nhất"]
-    H --> X
-```
-
-**Ứng dụng** (offline, CPU):
-
 ```mermaid
 flowchart TB
-    U(["Người dùng dán văn bản / nhập TXT"]) --> UI
-    subgraph FE["Frontend · React + Vite"]
-        UI["Workspace<br/>chọn mức độ nhạy"]
-        RV["Rà soát<br/>chọn · bỏ chọn · tự đánh dấu"]
-        OUT["Bản đã che<br/>sao chép · tải TXT"]
-    end
-    subgraph BE["Backend · FastAPI"]
+    U(["Dán văn bản / tải TXT · DOCX · PDF"]) --> EX
+    subgraph BE["Backend · FastAPI · chạy cục bộ"]
+        EX["/extract<br/>trích xuất trong RAM<br/>trang · đoạn · bảng"]
         AN["/analyze"]
-        NER["spaCy NER<br/>model tự train"]
-        RULE["Luật theo độ nhạy<br/>regex · gợi ý trường · lan truyền tên · denylist"]
-        RES["Giải quyết chồng lấn<br/>EMAIL > PHONE > PERSON"]
-        RD["/render · Pseudonymizer<br/>placeholder · che một phần · giá trị giả"]
+        N["Chuẩn hóa NFC<br/>+ ánh xạ offset"]
+        L["Định tuyến ngôn ngữ<br/>theo đoạn"]
+        EN["Lớp tiếng Anh<br/>spaCy NER tự train"]
+        VI["Lớp tiếng Việt<br/>quy tắc tên · số · định danh"]
+        R["Sửa ranh giới<br/>giải quyết chồng lấn"]
+        RD["/render<br/>nhãn · che một phần · giá trị giả"]
     end
-    UI --> AN --> NER --> RULE --> RES --> RV
-    RV --> RD --> OUT
+    subgraph FE["Frontend · React"]
+        CK["Kiểm tra bản trích xuất"]
+        RV["Rà soát: văn bản ↔ danh sách vùng"]
+        OUT["Bản đã che<br/>sao chép · tải .txt"]
+    end
+    EX --> CK --> AN
+    U -.văn bản dán.-> AN
+    AN --> N --> L --> EN & VI --> R --> RV --> RD --> OUT
 ```
 
 Chi tiết: [kiến trúc](architecture.md), [API](api.md), [quy trình huấn luyện v3](training_v3.md).
@@ -113,6 +92,6 @@ cd frontend; npm ci; npm run build; cd ..
 .\.venv\Scripts\python.exe backend\scripts\run_app.py --production --open
 ```
 
-Ứng dụng mở tại http://127.0.0.1:8000/workspace. Checkpoint đã có sẵn trong `artifacts/ner/`. Nhấn Ctrl+C để dừng server.
+Ứng dụng mở tại http://127.0.0.1:8000/workspace. Checkpoint đã có sẵn trong `artifacts/ner/`. Nhấn Ctrl+C để dừng server. Cách dùng chi tiết có trong [hướng dẫn sử dụng](user_guide.md).
 
-Khi phát triển giao diện, chạy `run_app.py --open`: Vite phục vụ frontend ở cổng 5173, API ở cổng 8000. Cách dùng chi tiết có trong [hướng dẫn sử dụng](user_guide.md).
+Đánh giá lại engine hiện tại (cần `data/benchmark/v3/holdout.jsonl`, tạo bằng quy trình v3): `.\.venv\Scripts\python.exe backend\scripts\evaluate_current.py`.

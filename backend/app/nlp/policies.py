@@ -1,10 +1,10 @@
-"""Development policies; selection uses validation, never an evaluated test set."""
+"""v2/v3 development policies (kept to reproduce the v2 baseline and the v3 policy selection)."""
 import ipaddress
 import re
-from .detectors import EMAIL, PHONE, DATE, detect_rules
+from .detectors import EMAIL, PHONE, DATE
 from .entities import Candidate
 
-POLICIES = ('legacy', 'ner_only', 'email_guard', 'phone_context', 'phone_context_strict')
+POLICIES = ('ner_only', 'email_guard', 'phone_context', 'phone_context_strict')
 PHONE_CUE = re.compile(
     r'\b(?:phone(?:\s+(?:number|no\.?))?|telephone|tel\.?|mobile|cell(?:\s+phone)?|'
     r'contact(?:\s+number)?|call(?:\s+(?:me|us))?|reach(?:\s+(?:me|us))?)'
@@ -39,8 +39,6 @@ def guarded_rules(text, strict=False):
 def combine(text, ner, policy):
     if policy not in POLICIES:
         raise ValueError('Unknown development policy.')
-    if policy == 'legacy':
-        return list(ner)+detect_rules(text)
     if policy == 'ner_only':
         return list(ner)
     kept = [span for span in ner if (span.label != 'EMAIL' or EMAIL.fullmatch(text[span.start:span.end]))

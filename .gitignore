@@ -32,3 +32,4 @@ artifacts/v3/smoke/
 artifacts/v3/vectors/spacy/
 data/pretrain/
 run_local/
+data/vi/

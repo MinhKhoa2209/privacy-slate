@@ -59,6 +59,23 @@
         }
       }
     },
+    "/api/v1/extract": {
+      "post": {
+        "summary": "Extract Document",
+        "description": "Raw file bytes in, extracted text out. Nothing is written to disk or logged.",
+        "operationId": "extract_document_api_v1_extract_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/render": {
       "post": {
         "summary": "Render Document",
@@ -152,23 +169,6 @@
         }
       }
     },
-    "/api/v1/evaluation/v3": {
-      "get": {
-        "summary": "Evaluation V3",
-        "description": "v3 experiment summary (validation) and, once frozen and scored, holdout v3 results.",
-        "operationId": "evaluation_v3_api_v1_evaluation_v3_get",
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {}
-              }
-            }
-          }
-        }
-      }
-    },
     "/api/v1/examples": {
       "get": {
         "summary": "Examples",
@@ -192,7 +192,7 @@
         "properties": {
           "text": {
             "type": "string",
-            "maxLength": 10000,
+            "maxLength": 200000,
             "minLength": 1,
             "title": "Text"
           },
@@ -232,6 +232,24 @@
           "engine_version": {
             "type": "string",
             "title": "Engine Version"
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "vi",
+              "en",
+              "mixed"
+            ],
+            "title": "Language",
+            "default": "en"
+          },
+          "segments": {
+            "items": {
+              "$ref": "#/components/schemas/Segment"
+            },
+            "type": "array",
+            "title": "Segments",
+            "default": []
           },
           "mode": {
             "type": "string",
@@ -287,7 +305,7 @@
         "properties": {
           "text": {
             "type": "string",
-            "maxLength": 10000,
+            "maxLength": 200000,
             "minLength": 1,
             "title": "Text"
           },
@@ -301,7 +319,7 @@
               "$ref": "#/components/schemas/SpanDraft"
             },
             "type": "array",
-            "maxItems": 500,
+            "maxItems": 5000,
             "title": "Spans"
           }
         },
@@ -410,7 +428,11 @@
         "enum": [
           "PERSON",
           "EMAIL",
-          "PHONE"
+          "PHONE",
+          "NATIONAL_ID",
+          "TAX_ID",
+          "PASSPORT",
+          "BANK_ACCOUNT"
         ],
         "title": "EntityType"
       },
@@ -431,7 +453,7 @@
         "properties": {
           "text": {
             "type": "string",
-            "maxLength": 10000,
+            "maxLength": 200000,
             "minLength": 1,
             "title": "Text"
           },
@@ -445,7 +467,7 @@
               "$ref": "#/components/schemas/SpanRef"
             },
             "type": "array",
-            "maxItems": 500,
+            "maxItems": 5000,
             "title": "Spans"
           },
           "selected_ids": {
@@ -453,7 +475,7 @@
               "type": "string"
             },
             "type": "array",
-            "maxItems": 500,
+            "maxItems": 5000,
             "title": "Selected Ids"
           },
           "style": {
@@ -519,6 +541,35 @@
         ],
         "title": "RenderResponse"
       },
+      "Segment": {
+        "properties": {
+          "start": {
+            "type": "integer",
+            "title": "Start"
+          },
+          "end": {
+            "type": "integer",
+            "title": "End"
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "vi",
+              "en",
+              "mixed"
+            ],
+            "title": "Language"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "start",
+          "end",
+          "language"
+        ],
+        "title": "Segment"
+      },
       "SpanDraft": {
         "properties": {
           "start": {
@@ -536,19 +587,7 @@
           },
           "detectors": {
             "items": {
-              "type": "string",
-              "enum": [
-                "ner:self-trained",
-                "regex:email-v2",
-                "regex:phone-context-v2",
-                "regex:phone-context-v3",
-                "postprocess:field-cue",
-                "postprocess:propagation",
-                "postprocess:strip-title",
-                "regex:email-v1",
-                "regex:phone-v1",
-                "manual"
-              ]
+              "type": "string"
             },
             "type": "array",
             "maxItems": 8,

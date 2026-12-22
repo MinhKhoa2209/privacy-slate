@@ -1,15 +1,16 @@
-# Kiến trúc backend
+# Kiến trúc
 
-Offline: Hugging Face Parquet đã pin revision → kiểm tra SHA-256 → parse/validate mọi annotation → map 3 nhãn → dedup UID và văn bản → chọn mẫu có strict token alignment → DocBin train/validation/test → spaCy NER từ đầu trên GPU → chọn model-best bằng validation F1 → đánh giá test trên CPU.
+**Huấn luyện (offline):** tiếng Anh như v3: Parquet Nemotron-PII đã pin → kiểm tra SHA-256 → map 3 nhãn → chia theo UID, loại gần trùng bằng MinHash LSH → FastText và spaCy NER tự train trên GPU → chọn trên validation → chấm holdout một lần. Tiếng Việt: quy tắc phát triển trên tập dev viết tay; model tiếng Việt thử nghiệm (`backend/scripts/vi/`) không được dùng.
 
-Online: original text → regex + checkpoint NER trên CPU → loại overlap → metadata spans/placeholder → người dùng chọn occurrence → render trên original text. API không dùng tập train/test để trả lời request.
+**Phục vụ (CPU, cục bộ):**
 
-`ModelRegistry` load một lần trong lifespan, kiểm tra đủ nhãn, mục đích `project_training`, khởi tạo `from_scratch` và checksum checkpoint. Không có checkpoint hợp lệ thì hybrid trả 503. Chế độ regex là diagnostic có cảnh báo, không phát hiện PERSON. Inference NER dùng lock trong một process.
+1. `/extract` (nếu là tệp): nhận dạng định dạng bằng magic bytes, đọc trong RAM bằng python-docx hoặc pypdf, trả văn bản và segment (trang, đoạn, bảng). Không ghi tệp tạm, không log tên tệp hay nội dung.
+2. `/analyze`: chuẩn hóa NFC trên bản sao kèm bảng ánh xạ offset → chia đoạn và nhận diện ngôn ngữ → lớp tiếng Anh (spaCy NER theo khối ≤ 10.000 ký tự, policy v3) → lớp tiếng Việt (`rules_vi.py`) → sửa ranh giới → ánh xạ offset về văn bản gốc → giải quyết chồng lấn (EMAIL > định danh có nhãn > PHONE > PERSON; cùng loại ưu tiên span dài).
+3. Trong đoạn tiếng Việt, span PERSON của model tiếng Anh bị bỏ (model đọc chữ viết hoa tiếng Việt thành tên); trong đoạn trộn chỉ giữ tên không có chữ cái tiếng Việt.
+4. `/annotate`, `/render`: cấp ID theo hash văn bản + offset + nhãn, placeholder theo giá trị chuẩn hóa; render chỉ thay vùng được chọn trên văn bản gốc.
 
-Spans dùng Unicode code point, `[start,end)`. Văn bản không strip/lowercase/lemmatize; mọi thay thế chỉ dùng offset gốc. Resolver ưu tiên EMAIL > PHONE > PERSON; cùng loại ưu tiên span dài hơn, gom detector nếu cùng boundary/label.
+`ModelRegistry` nạp model tiếng Anh (bắt buộc) và model tiếng Việt (tùy chọn, `artifacts/ner-vi/`) một lần, kiểm tra nhãn, `from_scratch`, `external_weights: false` và checksum. Thiếu model tiếng Anh thì `/analyze` trả 503, không tự chuyển sang regex.
 
-Placeholder cố định theo thứ tự xuất hiện của **toàn bộ** spans đã resolve, trước khi người dùng chọn. Tên chuẩn hóa case/whitespace; email chỉ lower domain; phone dùng digits. Cùng chuỗi có cùng placeholder trong một tài liệu, không xác nhận đó là cùng người. Các placeholder sẵn có được dành số trước.
+Offset là Unicode code point, `[start, end)`. Văn bản gốc không bị strip, lowercase hay chuẩn hóa. Giới hạn: 200.000 ký tự, 5.000 vùng, body 4 MiB, tệp 10 MB / 50 trang. Response có `Cache-Control: no-store`; lỗi không lặp lại nội dung; Uvicorn chạy `--no-access-log` và chỉ bind loopback.
 
-Render là thao tác thay các spans được client gửi và chọn, không phải bằng chứng chúng đã được model xác nhận. Backend kiểm tra hash văn bản, IDs xác định từ hash/offset/label, boundary, nhãn, overlap và tập selected IDs. Không lưu session hoặc original text trên đĩa; không gọi dịch vụ AI ngoài.
-
-Request giới hạn 256 KiB, text 10.000 code point, tối đa 500 spans. Response đặt `Cache-Control: no-store`. Lỗi validation không echo input hoặc field name không nhận diện. Dùng Uvicorn `--no-access-log`; không triển khai payload analytics. Mặc định chỉ bind loopback. Đây là nền tảng demo local, chưa có cơ chế vận hành cho public multi-user hosting.
+**Báo cáo:** `backend/scripts/evaluate_current.py` chấm engine đang chạy trên holdout tiếng Anh, tập tiếng Việt và tập trộn, ghi `reports/current/evaluation.json` kèm hash mã nguồn engine, phiên bản model, phiên bản quy tắc và hash manifest. `/evaluation` chỉ trả số liệu khi mọi giá trị này khớp. CI (`check_quality_gate.py`) kiểm tra điều đó và chặn khi F1 holdout tiếng Anh giảm quá 0,5 điểm so với v3.

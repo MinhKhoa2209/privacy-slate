@@ -1,5 +1,6 @@
 import pytest
 import backend.app.main as app_module
+import backend.app.evaluation_report as report_module
 from fastapi.testclient import TestClient
 from backend.app.main import create_app
 from backend.app.services.model_registry import ModelRegistry
@@ -12,7 +13,8 @@ def client(tmp_path, monkeypatch):
     demo.mkdir(parents=True)
     (demo/'examples.json').write_bytes((app_module.ROOT/'data/demo/examples.json').read_bytes())
     monkeypatch.setattr(app_module, 'ROOT', tmp_path)
-    with TestClient(create_app(ModelRegistry(tmp_path/'absent'))) as connection:
+    monkeypatch.setattr(report_module, 'ROOT', tmp_path)
+    with TestClient(create_app(ModelRegistry(tmp_path/'absent', tmp_path/'absent-vi'))) as connection:
         yield connection
 
 

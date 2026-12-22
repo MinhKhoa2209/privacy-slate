@@ -33,3 +33,7 @@ So với hệ thống v2 trên cùng holdout: ΔF1 +6.84 điểm (CI 95% 6.14–
 - Ít seed; validation (official train) và holdout (official test) có phân bố PERSON khác nhau.
 
 Chi tiết: [training_evaluation_v3.md](training_evaluation_v3.md).
+
+## Sử dụng trong engine v4
+
+Model này là lớp tiếng Anh của engine v4 (`privacy-slate-rules-v4`), không thay đổi trọng số hay policy. Trong đoạn được nhận là tiếng Việt, span PERSON của model bị bỏ vì model đọc chữ viết hoa tiếng Việt thành tên; tên người Việt do quy tắc `rules_vi.py` đảm nhận. Kiểm tra hồi quy trên cùng holdout v3: F1 98,61% (Cân bằng), so với 98,64% của v3. Một model PERSON tiếng Việt tự train đã được thử và không được dùng ([kết quả](../../reports/vi/model_experiment.json)).

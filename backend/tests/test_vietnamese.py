@@ -1,0 +1,92 @@
+import pytest
+
+from backend.app.nlp import engine, language, rules_vi
+from backend.app.nlp.entities import Candidate
+from backend.app.nlp.normalize import normalize
+from backend.app.nlp.pseudonymizer import annotate, render
+from backend.app.nlp.span_resolver import resolve
+
+
+def found(text, sensitivity='balanced'):
+    spans, _ = resolve(text, engine.analyze(text, None, None, sensitivity)[0])
+    return [(s.label, text[s.start:s.end]) for s in spans]
+
+
+def test_vietnamese_names_phones_and_labelled_identifiers():
+    text = ('Họ tên: Phạm Thu Hà\nCCCD: 079203001234\nSĐT: 0912 345 678\nSTK: 0071000123456 Vietcombank\n'
+            'MST: 0312345678\nHộ chiếu: C1234567\nNgười giới thiệu là ông Nguyễn Văn An.')
+    assert found(text) == [('PERSON', 'Phạm Thu Hà'), ('NATIONAL_ID', '079203001234'), ('PHONE', '0912 345 678'),
+                           ('BANK_ACCOUNT', '0071000123456'), ('TAX_ID', '0312345678'), ('PASSPORT', 'C1234567'),
+                           ('PERSON', 'Nguyễn Văn An')]
+
+
+def test_numbers_without_evidence_are_not_reported():
+    text = 'Số 079203001234 nằm trong mã đơn 0912345678; mã hóa đơn 0071000123456.'
+    assert found(text) == []
+
+
+def test_places_streets_and_schools_are_not_names():
+    text = 'Văn phòng ở đường Lê Lợi, Hà Nội, gần trường THPT Trần Phú và bệnh viện Bạch Mai.'
+    assert [label for label, _ in found(text)] == []
+
+
+def test_names_without_diacritics_need_a_distinctive_surname():
+    assert found('Lien he Nguyen Van An qua so 0912345678') == [('PERSON', 'Nguyen Van An'), ('PHONE', '0912345678')]
+    assert found('Le Monde and Do Androids appear here.') == []
+
+
+def test_given_names_after_titles_and_recall_repeats_them():
+    text = 'Gặp anh Nam ở quán. Nam nói sẽ đến muộn.'
+    assert found(text) == [('PERSON', 'Nam')]
+    assert found(text, 'recall') == [('PERSON', 'Nam'), ('PERSON', 'Nam')]
+
+
+def test_international_and_landline_vietnamese_phones():
+    text = 'Gọi +84 912 345 678 hoặc (028) 3822 1234 hoặc 84-912-345-679.'
+    labels = found(text)
+    assert ('PHONE', '+84 912 345 678') in labels and ('PHONE', '84-912-345-679') in labels
+
+
+def test_nfd_text_keeps_original_offsets():
+    text = 'Liên hệ Nguye\u0302\u0303n Văn Bình 😀 qua 0912 345 678.'
+    spans = found(text)
+    assert spans[0] == ('PERSON', 'Nguye\u0302\u0303n Văn Bình')
+    norm = normalize(text)
+    assert norm.text != text and len(norm.text) == len(text) - 2
+
+
+def test_boundary_repair_cuts_glued_field_labels():
+    text = 'email:ngoc@gm.vn SĐT:0912.345.678'
+    ner = [Candidate(0, 16, 'EMAIL', ('ner:self-trained',)), Candidate(17, 33, 'PHONE', ('ner:self-trained',))]
+    repaired = engine.repair_boundaries(text, ner)
+    assert [text[c.start:c.end] for c in repaired] == ['ngoc@gm.vn', '0912.345.678']
+
+
+@pytest.mark.parametrize('text,expected', [
+    ('Chào anh Nguyễn Văn An, vui lòng liên hệ chị Ngọc.', 'vi'),
+    ('Please contact Alice at alice@example.com.', 'en'),
+    ('Hi team, khách hàng Lê Minh Khoa muốn đổi lịch. Please email me.', 'mixed'),
+    ('Chao anh Nguyen Van An, vui long lien he chi Ngoc qua so dien thoai', 'vi')])
+def test_language_detection(text, expected):
+    assert language.detect(text) == expected
+
+
+def test_new_labels_mask_and_partial_keep_only_three_characters():
+    text = 'CCCD 079203001234, STK 0071000123456'
+    spans = [Candidate(5, 17, 'NATIONAL_ID', ()), Candidate(23, 36, 'BANK_ACCOUNT', ())]
+    ids = [e['id'] for e in annotate(text, spans)]
+    assert render(text, spans, ids)['masked_text'] == 'CCCD [NATIONAL_ID_1], STK [BANK_ACCOUNT_1]'
+    assert render(text, spans, ids, 'partial')['masked_text'] == 'CCCD *********234, STK **********456'
+    assert render(text, spans, ids, 'surrogate')['masked_text'] == 'CCCD 000000000001, STK 0000000001'
+
+
+def test_vietnamese_surrogates_look_vietnamese_and_use_unassigned_prefix():
+    text = 'Anh Nguyễn Văn An, 0912 345 678'
+    spans = [Candidate(4, 17, 'PERSON', ()), Candidate(19, 31, 'PHONE', ())]
+    ids = [e['id'] for e in annotate(text, spans)]
+    assert render(text, spans, ids, 'surrogate')['masked_text'] == 'Anh Nguyễn Văn A, 0100 000 001'
+
+
+def test_rules_vi_detect_is_pure():
+    text = 'CCCD: 001099012345'
+    assert rules_vi.detect(text) == rules_vi.detect(text)

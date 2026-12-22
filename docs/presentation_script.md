@@ -1,90 +1,81 @@
 # Kịch bản trình bày Privacy Slate — khoảng 8 phút
 
-Phần trong ngoặc vuông là thao tác, không đọc thành tiếng. Thời gian đã tính cả thao tác và chờ chuyển màn hình. Nên tập nói một lần trên máy trình chiếu để điều chỉnh nhịp.
+Phần trong ngoặc vuông là thao tác, không đọc thành tiếng. Thời gian đã tính cả thao tác. Nên tập một lần trên máy trình chiếu.
 
 **Chuẩn bị trước:**
-- Chạy `run_app.py --production --open`, kiểm tra góc phải có "Model sẵn sàng".
-- Chuẩn bị sẵn để dán câu demo: `Contact: Ngoc Tran, tel 090-123-4567. Thanks, ngoc`
+- Nhấp đúp `run_local\start_app.bat` (hoặc chạy `run_app.py --production --open`), kiểm tra góc phải có "Model sẵn sàng".
+- Mở sẵn thư mục `backend\tests\fixtures\documents\` để kéo tệp `sample.pdf` vào ứng dụng.
 - Mở sẵn [Hỏi đáp v3](defense_qa_v3.md) để tra khi bị hỏi.
 
 ## 0:00–0:40 — Vấn đề và mục tiêu
 
-Khi nhờ AI viết lại một email hay tóm tắt một tài liệu, chúng ta rất dễ dán luôn tên, email và số điện thoại của người khác vào đó. Privacy Slate giúp rà soát những thông tin này trước khi chia sẻ.
+Khi nhờ AI viết lại email hay tóm tắt hợp đồng, chúng ta thường dán luôn tên, số điện thoại, số CCCD của người khác vào đó, và tất cả được gửi tới một máy chủ ta không kiểm soát.
 
-App tập trung vào ba loại thông tin: tên người, email và số điện thoại trong văn bản tiếng Anh. Người dùng xem kết quả, chọn phần cần che rồi lấy bản đã che. Mọi thứ chạy trên máy cá nhân, không gửi dữ liệu ra ngoài.
+Privacy Slate tìm những thông tin này trước khi văn bản được chia sẻ. Ứng dụng xử lý văn bản tiếng Việt và tiếng Anh, cả tài liệu Word và PDF. Người dùng rà soát, chọn phần cần che và lấy bản đã che. Mọi thứ chạy trên máy cá nhân, không gửi dữ liệu ra ngoài.
 
-## 0:40–1:30 — Demo cơ bản
+## 0:40–2:00 — Demo văn bản tiếng Việt
 
-[Mở Workspace, chọn ví dụ "Email hỗ trợ", nhấn Ctrl+Enter.]
+[Ở cột phải, chọn ví dụ "Biểu mẫu tiếng Việt", bấm Phát hiện.]
 
-Bên trái là văn bản gốc, các vùng được phát hiện có màu theo loại. Bên phải là bản xem trước: tên, email và số điện thoại đều đã thành placeholder.
+Bên trái là văn bản gốc, mỗi vùng có màu và tên loại ngay cạnh. Bên phải là danh sách vùng, gom theo loại. Ứng dụng tìm được tên, CCCD, số điện thoại, email và số tài khoản.
 
-Tên Alice Smith xuất hiện hai lần và nhận cùng một placeholder `[PERSON_1]`, nên bản đã che vẫn đọc hiểu được. Phần văn bản còn lại được giữ nguyên từng ký tự.
+[Chỉ vào dòng "mã đơn hàng 0981234567".]
 
-## 1:30–3:00 — Mức độ nhạy và quyền kiểm soát của người dùng
+Dãy số này có đúng mười chữ số và đầu số di động, nhưng đứng sau "mã đơn hàng" nên không bị coi là số điện thoại. Với CCCD hay số tài khoản, ứng dụng chỉ báo khi có nhãn trường đi kèm. Một dãy số đứng một mình không bị coi là dữ liệu nhạy cảm.
 
-[Dán câu demo, giữ chế độ Cân bằng, nhấn Ctrl+Enter.]
+[Bấm vào khung văn bản, nhấn J vài lần, nhấn Space ở một vùng.]
 
-Ở chế độ Cân bằng, model bắt được tên Ngoc Tran nhưng bỏ sót số điện thoại. Không model nào hoàn hảo, nên app cho người dùng thêm công cụ.
+Người dùng rà bằng bàn phím: J/K chuyển vùng, Space bật hoặc tắt che, Delete xóa vùng nhận nhầm. Vùng được giữ lại hiện gạch ngang, và danh sách bên phải luôn đồng bộ.
 
-[Chuyển sang "Ưu tiên che đủ".]
+[Mở tab "Đã che".]
 
-Chế độ Ưu tiên che đủ bật thêm các luật: regex cho số điện thoại, bắt tên theo nhãn trường như "Name:", và lan truyền một tên đã phát hiện sang các lần xuất hiện khác. Số điện thoại đã được bắt. Đổi lại, chế độ này dễ nhận nhầm hơn.
+Tab "Đã che" là kết quả cuối, có thể sao chép hoặc tải về.
 
-[Chỉ vào chữ "ngoc" viết thường cuối câu.]
+## 2:00–3:00 — Tài liệu tải lên
 
-Chữ "ngoc" viết thường vẫn bị sót ở mọi chế độ. [Ở chế độ xem "Vùng phát hiện", bôi đen "ngoc", chọn "Tên người".] Người dùng tự đánh dấu, vùng mới có nhãn nguồn "Thủ công" và được che ngay. Nếu app nhận nhầm, người dùng cũng có thể xóa vùng đó trong danh sách.
+[Kéo `sample.pdf` vào khung văn bản.]
 
-[Đổi "Kiểu che" sang "Che một phần", rồi "Giá trị giả nhất quán".]
+Với tài liệu, ứng dụng đọc tệp trong bộ nhớ rồi cho xem bản trích xuất trước khi phân tích, kèm cảnh báo nếu có trang không có chữ hoặc dấu tiếng Việt bị tách. Nó từ chối tệp có mật khẩu, tệp hỏng hay PDF scan kèm lý do.
 
-Ngoài placeholder, có thể che một phần hoặc thay bằng giá trị giả nhất quán. App hiện cảnh báo vì hai kiểu này vẫn để lộ một phần thông tin, hoặc có thể bị tưởng là thật.
+[Bấm Phân tích. Chỉ vào "Trang 1" trong danh sách.]
 
-## 3:00–3:40 — Những trường hợp dễ sai
+Mỗi vùng được ghi trang hoặc đoạn. Có một điểm chúng tôi nói rõ trên giao diện: ứng dụng che trên văn bản trích xuất, còn tệp gốc không bị sửa.
 
-[Chọn ví dụ "Trường hợp dễ nhầm", phát hiện.]
+## 3:00–4:20 — Các kỹ thuật NLP
 
-Câu này có "May" vừa là tên người vừa là tên tháng, và một mã tài khoản 10 chữ số trông giống số điện thoại. Model không nhận nhầm vùng nào. App vẫn nhắc rằng không phát hiện được gì không có nghĩa là văn bản đã an toàn.
+[Mở trang "Đánh giá", hoặc dùng slide sơ đồ trong README.]
 
-[Chọn "Emoji & xuống dòng", phát hiện.]
+Đây là bài toán nhận dạng thực thể ở mức span ký tự. Pipeline có bốn bước:
 
-Emoji là ca kiểm thử quan trọng: Python và JavaScript đếm vị trí ký tự khác nhau. Backend trả offset theo Unicode code point, frontend chuyển sang UTF-16 trước khi tô màu, nên vị trí luôn đúng.
+- Chuẩn hóa Unicode NFC trên một bản sao, giữ bảng ánh xạ offset, để tiếng Việt gõ dạng tổ hợp vẫn được che đúng chỗ.
+- Nhận diện ngôn ngữ theo từng đoạn: tiếng Việt, tiếng Anh hay trộn.
+- Lớp tiếng Anh là model NER chúng tôi tự train từ đầu: hash embedding và word vectors FastText tự train, encoder CNN 4 lớp, bộ giải mã transition-based.
+- Lớp tiếng Việt là quy tắc: họ phổ biến, nhãn trường, danh xưng; loại trừ tên đường, trường học, công ty mang tên người; số điện thoại theo đầu số Việt Nam.
 
-## 3:40–4:50 — Các kỹ thuật NLP
+Chúng tôi cũng thử train một model tiếng Việt từ dữ liệu tổng hợp. Trên dữ liệu tổng hợp nó đạt gần 100%, nhưng trên tập dev viết tay chỉ 86% so với 97% của quy tắc, nên chúng tôi không dùng nó.
 
-[Mở trang "Cách hoạt động & đánh giá", chỉ sơ đồ pipeline.]
+## 4:20–5:20 — Dữ liệu và cách đánh giá đáng tin
 
-Về NLP, đây là bài toán nhận dạng thực thể có tên ở mức span ký tự. Model được train hoàn toàn từ đầu, không dùng trọng số pretrained nào:
+Tiếng Anh dùng NVIDIA Nemotron-PII, chia theo UID, loại văn bản gần trùng bằng MinHash LSH. Tập holdout 3.000 văn bản được khóa trước thí nghiệm đầu tiên và chấm đúng một lần.
 
-- Văn bản được tách từ bằng tokenizer luật, nhãn mã hóa theo sơ đồ BILUO.
-- Mỗi từ được biểu diễn bằng hash embedding từ dạng chuẩn hóa, tiền tố, hậu tố và hình dạng chữ, ghép với word vectors FastText do nhóm tự train. Nhờ subword, model xử lý được cả những tên chưa gặp.
-- Một encoder CNN 4 lớp học ngữ cảnh xung quanh mỗi từ, rồi bộ giải mã transition-based dự đoán ranh giới và nhãn của thực thể.
+Với tiếng Việt chưa có bộ dữ liệu phù hợp, nên chúng tôi soạn và gán nhãn thủ công ba tập: một tập dev chỉ để phát triển quy tắc, một tập kiểm tra tiếng Việt và một tập trộn Việt–Anh. Manifest được khóa trước khi chấm.
 
-Sau model là lớp luật theo mức độ nhạy, rồi bước giải quyết chồng lấn ưu tiên email, rồi điện thoại, rồi tên.
+[Chỉ dòng trạng thái đầu trang Đánh giá.]
 
-## 4:50–5:50 — Dữ liệu và cách đánh giá đáng tin
+Trang này chỉ hiện số liệu khi báo cáo khớp với model, quy tắc và mã nguồn đang chạy. Nếu có gì thay đổi, nó báo không khớp thay vì hiện số cũ.
 
-[Chỉ phần Dataset & nguồn dữ liệu.]
+## 5:20–6:40 — Kết quả
 
-Dữ liệu là NVIDIA Nemotron-PII: văn bản tiếng Anh synthetic có gán nhãn vị trí. Trước khi train, nhóm chốt quy ước nhãn: số fax tính là điện thoại, danh xưng như "Dr." không thuộc tên. Cả hai quyết định đều dựa trên thống kê từ tập train.
+[Chuyển các tab Tiếng Anh, Tiếng Việt, Trộn.]
 
-Điểm nhóm chú trọng nhất là đánh giá trung thực. Tập holdout 3.000 document được khóa bằng manifest và commit **trước** thí nghiệm đầu tiên. Mọi lựa chọn chỉ dựa trên tập validation. Holdout được chấm đúng một lần, sau khi đóng băng hệ thống. Các tập được tách theo UID, và văn bản gần trùng được loại bằng MinHash LSH để không rò rỉ.
+Tiếng Anh: F1 98,6%, gần như không đổi so với 98,64% của v3 trên cùng holdout. So với phiên bản v2, v3 tăng 6,84 điểm F1 với khoảng tin cậy từ 6,14 đến 7,55.
 
-## 5:50–6:50 — Thí nghiệm và kết quả
+Tiếng Việt: F1 93,4%. CCCD, mã số thuế và hộ chiếu đúng hết trên tập này, tên người 93,5%.
 
-[Chỉ phần "Thí nghiệm v3" và learning curve.]
+Văn bản trộn là điểm yếu: F1 83%, chủ yếu vì tên tiếng Anh nằm trong đoạn tiếng Việt và tên không dấu bị bỏ sót. Chúng tôi giữ nguyên con số này thay vì chỉnh quy tắc theo chính tập kiểm tra.
 
-Nhóm chạy 15 run thí nghiệm, khoảng 11 giờ GPU, mỗi cấu hình 2 seed. Cải thiện lớn nhất đến từ dữ liệu: tăng từ 6.000 lên hơn 93.000 document đưa F1 validation từ 94,4% lên 98,1%. Word vectors tự train và lịch learning rate được giữ vì vượt ngưỡng khai báo trước. Nhãn phụ, pretrain và tăng cường dữ liệu bị bỏ vì không giúp.
+## 6:40–7:50 — Giới hạn và kết luận
 
-[Chỉ bảng holdout.]
+Tập tiếng Việt nhỏ, do cùng một tác giả viết, nên kết quả có thể lạc quan. Ứng dụng chưa nhận diện địa chỉ, ngày sinh hay mật khẩu, chưa có OCR, và chưa xuất lại tệp Word hay PDF đã che. Người dùng vẫn cần tự đọc lại bản đã che.
 
-Trên holdout, v3 đạt F1 **98,64%**, so với 91,79% của phiên bản trước. Mức chênh 6,84 điểm có khoảng tin cậy 95% từ 6,14 đến 7,55 điểm, tính bằng paired bootstrap trên cùng document. Email và điện thoại đều trên 99,5%; tên người 97,85%.
-
-Nhìn theo cách người dùng quan tâm: chỉ 77 trên 5.433 thông tin chưa được che hết, so với 590 ở phiên bản trước.
-
-## 6:50–7:50 — Giới hạn và kết luận
-
-[Chỉ phần "Những trường hợp model vẫn có thể sai".]
-
-Lỗi còn lại chủ yếu là tên người: bị bỏ sót hoàn toàn hoặc nhận nhầm. Dữ liệu là synthetic từ một nguồn, nên kết quả chưa chứng minh được trên văn bản thật. App chỉ hỗ trợ tiếng Anh và ba loại thông tin; địa chỉ, số tài khoản hay mật khẩu sẽ không được che. Vì vậy người dùng vẫn cần rà soát bản xem trước.
-
-Tóm lại, nhóm đã xây dựng một model NER tự train từ đầu, một quy trình đánh giá chống rò rỉ, và một ứng dụng chạy cục bộ trên CPU với thời gian phản hồi dưới 30 ms cho văn bản 3.000 ký tự. Cảm ơn thầy cô và các bạn đã lắng nghe.
+Tóm lại, chúng tôi đã xây dựng một model NER tự train, một lớp xử lý tiếng Việt có kiểm soát nhận nhầm, luồng xử lý tài liệu an toàn, và một quy trình đánh giá trung thực, tất cả chạy cục bộ trên CPU. Cảm ơn thầy cô và các bạn đã lắng nghe.

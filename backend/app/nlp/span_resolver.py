@@ -1,6 +1,7 @@
 from .entities import Candidate
 
-PRIORITY = {'EMAIL': 0, 'PHONE': 1, 'PERSON': 2}
+# Cue-backed identifiers win over a phone-shaped reading of the same digits.
+PRIORITY = {'EMAIL': 0, 'NATIONAL_ID': 1, 'TAX_ID': 1, 'PASSPORT': 1, 'BANK_ACCOUNT': 1, 'PHONE': 2, 'PERSON': 3}
 
 
 def resolve(text: str, candidates: list[Candidate]) -> tuple[list[Candidate], list[str]]:

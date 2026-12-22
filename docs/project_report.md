@@ -1,6 +1,6 @@
 # Privacy Slate — Báo cáo đồ án NLP
 
-Cập nhật: 20/12/2026. Model: `ner-745f3e7a2fae` (v3). Phạm vi: web app chạy cục bộ, giao diện tiếng Việt, xử lý văn bản tiếng Anh cho ba loại thông tin PERSON, EMAIL, PHONE.
+Cập nhật: 22/12/2026. Engine v4 (`privacy-slate-rules-v4`), model tiếng Anh `ner-745f3e7a2fae` (v3). Phạm vi: web app chạy cục bộ, giao diện tiếng Việt, xử lý văn bản và tài liệu (TXT, DOCX, PDF có chữ) tiếng Anh và tiếng Việt cho 7 loại thông tin. Các mục 1–9 mô tả lớp tiếng Anh (v3); mục 10 mô tả phần bổ sung của v4.
 
 ## 1. Bài toán và đầu ra
 
@@ -76,9 +76,9 @@ Văn bản gốc → NER → luật theo mức độ nhạy → giải quyết c
 
 | Mức độ nhạy | Thành phần |
 |---|---|
-| Ưu tiên che đủ | NER + regex EMAIL + luật PHONE + bắt tên theo nhãn trường + lan truyền tên |
+| Che đủ nhất | NER + regex EMAIL + luật PHONE + bắt tên theo nhãn trường + lan truyền tên |
 | Cân bằng (mặc định) | NER thuần, cấu hình chọn trên validation |
-| Ưu tiên chính xác | NER + denylist từ viết hoa không phải tên (rút từ tập train) |
+| Ít nhầm nhất | NER + denylist từ viết hoa không phải tên (rút từ tập train) |
 
 Resolver ưu tiên EMAIL > PHONE > PERSON, ưu tiên span dài hơn trong cùng nhãn. Offset dùng Unicode code point, nửa mở `[start, end)`; frontend chuyển sang UTF-16 trước khi cắt chuỗi. Không lowercase, không chuẩn hóa Unicode trước inference.
 
@@ -93,8 +93,8 @@ Backend render không lưu trạng thái: kiểm tra hash văn bản, ID, nhãn,
 | Hệ thống (holdout v3) | Precision | Recall | F1 | CI 95% F1 |
 |---|---:|---:|---:|---:|
 | **v3, Cân bằng** | 98,75% | 98,53% | **98,64%** | 98,31–98,94% |
-| v3, Ưu tiên chính xác | 98,85% | 98,45% | 98,65% | 98,33–98,96% |
-| v3, Ưu tiên che đủ | 96,61% | 99,04% | 97,81% | 97,34–98,21% |
+| v3, Ít nhầm nhất | 98,85% | 98,45% | 98,65% | 98,33–98,96% |
+| v3, Che đủ nhất | 96,61% | 99,04% | 97,81% | 97,34–98,21% |
 | E0 (công thức v2 train lại) | 97,56% | 89,09% | 93,13% | 92,35–93,82% |
 | v2 đã phát hành | 95,09% | 88,72% | 91,79% | 91,01–92,57% |
 | Chỉ regex | 99,70% | 37,27% | 54,26% | 52,65–55,62% |
@@ -117,11 +117,11 @@ Validation và holdout không so trực tiếp được với nhau: official tes
 
 ## 7. Giao diện, quyền riêng tư và kiểm thử
 
-Workspace cho phép dán văn bản, chọn ví dụ hoặc nhập TXT; chọn mức độ nhạy; xem highlight theo nhãn; chọn hoặc bỏ chọn theo nhóm hay từng lần xuất hiện; tự đánh dấu vùng bị bỏ sót; xóa vùng nhận nhầm; chọn kiểu che; sao chép hoặc tải TXT. App cảnh báo khi văn bản có vẻ không phải tiếng Anh. Trang Đánh giá hiển thị kết quả thí nghiệm, learning curve và kết quả holdout kèm CI. Giao diện hỗ trợ bàn phím (Ctrl+Enter để phát hiện), skip link và thông báo aria-live.
+Giao diện v4 theo hướng "bàn rà soát": văn bản gốc và danh sách vùng nằm cạnh nhau, đồng bộ hai chiều; tab *Đã che* hiện bản kết quả trong cùng khung. Người dùng dán văn bản hoặc tải tệp, kiểm tra bản trích xuất, chọn độ nhạy, rà từng vùng (phím J/K, Space, Delete, M), chọn cách che rồi sao chép hoặc tải `.txt`. Màu thực thể luôn đi kèm tên loại. Trang Đánh giá chỉ hiện số liệu khi báo cáo khớp engine đang chạy.
 
-Không có database, analytics, localStorage/sessionStorage hay gọi AI bên ngoài. Văn bản không được ghi vào log lỗi; response đặt no-store. Nội dung chỉ nằm trong bộ nhớ của trang; nút Xóa xóa trạng thái app. Clipboard và bộ nhớ hệ điều hành không được hứa xóa an toàn.
+Không có database, analytics, localStorage/sessionStorage hay gọi AI bên ngoài; font được đóng gói cục bộ. Văn bản và tệp chỉ nằm trong bộ nhớ; tệp tải lên được đọc trong RAM, không ghi tệp tạm. Lỗi không lặp lại nội dung; response đặt no-store. Nút *Xóa phiên* xóa trạng thái của trang; clipboard và bộ nhớ hệ điều hành không được hứa xóa an toàn.
 
-Kiểm thử gồm: backend (resolver, mapping, pseudonymizer, API, Unicode/CRLF, quy ước nhãn v3, tính tách biệt của holdout), unit test frontend và E2E trên trình duyệt thật. Bản kiểm chứng cuối ([final_verification.json](../reports/v3/final_verification.json)) đạt 12/12 mục, gồm holdout khóa trước thí nghiệm, model tự train, policy chọn trên validation, holdout chấm một lần, toàn bộ test và độ trễ. CI chạy test và quality gate trên Windows và Ubuntu cho mỗi push.
+Kiểm thử: 101 test backend (resolver, mapping, pseudonymizer, API, Unicode/NFD/CRLF, quy tắc tiếng Việt, trích xuất tài liệu, tính tách biệt của holdout, nguồn báo cáo), 10 unit test frontend và 5 kịch bản E2E với model thật (tiếng Việt, tiếng Anh, DOCX/PDF, trang Đánh giá). CI chạy test, kiểm tra manifest các tập đánh giá và quality gate trên Windows và Ubuntu.
 
 ## 8. Hiệu năng
 
@@ -132,7 +132,7 @@ Kiểm thử gồm: backend (resolver, mapping, pseudonymizer, API, Unicode/CRLF
 | 1.000 ký tự | 11,1–13,1 ms | 150 ms |
 | 3.000 ký tự | 27,2–29,6 ms | 300 ms |
 
-Văn bản đo là synthetic lặp lại, chưa đại diện cho tải đồng thời. Số liệu từng lần đo: [latency.json](../reports/v3/latency.json). Bản production dùng FastAPI phục vụ luôn bản build React, chạy trên CPU, không cần Internet sau khi cài dependency.
+Văn bản đo là synthetic lặp lại, chưa đại diện cho tải đồng thời. Với engine v4 (thêm chuẩn hóa NFC, định tuyến ngôn ngữ và quy tắc tiếng Việt), đo trên máy ảo 2 vCPU: p95 16 ms (tiếng Anh) và 21 ms (tiếng Việt) với 1.000 ký tự; 29 ms và 46 ms với 3.000 ký tự; 0,3–0,6 giây với 50.000 ký tự. Máy demo có thể khác. Số liệu từng lần đo: [latency.json](../reports/v3/latency.json). Bản production dùng FastAPI phục vụ luôn bản build React, chạy trên CPU, không cần Internet sau khi cài dependency.
 
 ## 9. Bàn giao và tái lập
 
@@ -140,12 +140,37 @@ Repo chứa source, checkpoint đang phục vụ, checkpoint v2 để so sánh, 
 
 Cách cài đặt và chạy: [README](README.md). Các bước huấn luyện lại: [quy trình huấn luyện v3](training_v3.md).
 
-## 10. Giới hạn và hướng phát triển
+## 10. Bổ sung v4: tiếng Việt, tài liệu tải lên, giao diện mới
 
-- Dữ liệu synthetic từ một nguồn: kết quả chưa chứng minh được khả năng tổng quát sang văn bản thật.
-- Chỉ tiếng Anh và ba nhãn. Địa chỉ, số tài khoản, mật khẩu và thông tin nhận dạng qua ngữ cảnh không được che.
-- Chỉ 2 seed, nên độ lệch chuẩn giữa các seed chỉ mang tính tham khảo.
-- PERSON vẫn là nguồn lỗi chính (bỏ sót và nhận nhầm tên), và F1 giảm ở văn bản dài.
-- Không có điểm tin cậy cho từng dự đoán.
+**Tiếng Việt.** Model tiếng Anh không nhận được tên người Việt nào trong thử nghiệm ban đầu, và đọc chữ viết hoa tiếng Việt ("Trụ sở", "Sinh viên") thành tên. v4 thêm:
 
-Hướng phát triển: đánh giá trên văn bản thật có gán nhãn, mở rộng nhãn (địa chỉ, số tài khoản), hỗ trợ tiếng Việt, xử lý nhiều văn bản cùng lúc, và hiệu chỉnh xác suất để có điểm tin cậy đáng tin. Mọi cải tiến tiếp theo cần một holdout mới, vì holdout v3 đã được dùng. Người dùng vẫn cần tự rà soát kết quả trước khi chia sẻ.
+- Chuẩn hóa NFC trên bản sao kèm ánh xạ offset, để văn bản gõ dạng tổ hợp (NFD) vẫn được nhận và che đúng chỗ.
+- Định tuyến ngôn ngữ theo đoạn (`vi`, `en`, `mixed`). Trong đoạn tiếng Việt bỏ span PERSON của model tiếng Anh; trong đoạn trộn chỉ giữ tên không có chữ cái tiếng Việt.
+- Quy tắc tiếng Việt (`backend/app/nlp/rules_vi.py`): tên theo họ phổ biến, nhãn trường, danh xưng, câu tự giới thiệu, tên viết hoa toàn bộ, tên không dấu với họ đặc trưng; loại trừ tên đường, trường, công ty, địa danh. Số điện thoại theo đầu số Việt Nam hợp lệ hoặc từ gợi ý. CCCD/CMND (kiểm tra mã tỉnh), mã số thuế, hộ chiếu, số tài khoản chỉ khi có nhãn trường; một dãy số đứng riêng không bị báo.
+- Sửa ranh giới khi tokenizer tiếng Anh gộp nhãn trường vào giá trị (`email:a@b.vn`).
+
+**Dữ liệu đánh giá tiếng Việt.** Chưa có bộ dữ liệu PII tiếng Việt công khai phù hợp với giấy phép và ràng buộc tự train, nên Claude soạn và gán nhãn thủ công ba tập (tên và số đều giả): dev 40 văn bản (chỉ dùng để phát triển quy tắc), test tiếng Việt 127 văn bản (165 thực thể) và test trộn 40 văn bản (71 thực thể). Manifest được khóa trước khi chấm. Hạn chế: tập nhỏ, cùng tác giả với quy tắc, nên kết quả có thể lạc quan.
+
+**Model tiếng Việt thử nghiệm.** Một model PERSON nhỏ (spaCy `xx`, CNN + transition-based, không vectors) được train từ đầu trên 21.600 văn bản tổng hợp từ danh sách họ, tên đệm, tên và mẫu câu. F1 trên tập tổng hợp đạt 99,95% nhưng trên tập dev viết tay chỉ 85,7% (so với 96,6% của quy tắc), do sai ranh giới ("Đức theo", "Hà (") và nhận nhầm. Theo quy tắc khai báo trước, model không được dùng ([kết quả](../reports/vi/model_experiment.json)). Nguyên nhân có thể là mẫu câu tổng hợp quá đều.
+
+**Kết quả v4 (Cân bằng):**
+
+| Tập | Precision | Recall | F1 | CI 95% F1 | Chưa che hết |
+|---|---:|---:|---:|---:|---:|
+| Tiếng Anh · holdout v3 (kiểm tra hồi quy) | 98,69% | 98,53% | 98,61% | 98,30–98,89% | 77/5.433 |
+| Tiếng Việt | 96,75% | 90,30% | 93,42% | 90,13–96,32% | 14/165 |
+| Trộn Việt – Anh | 98,08% | 71,83% | 82,93% | 74,22–90,23% | 20/71 |
+
+Trên tập tiếng Việt: tên người F1 93,5%, số điện thoại 88,5%, email 96,6%, CCCD/CMND, mã số thuế và hộ chiếu 100%, số tài khoản 92,3%. Trên tập trộn, recall tên người chỉ 59%: tên tiếng Anh trong đoạn tiếng Việt bị bỏ (do quyết định bỏ PERSON của model tiếng Anh ở đoạn tiếng Việt) và tên không dấu trong đoạn được nhận là tiếng Anh không đi qua quy tắc tiếng Việt. Lớp tiếng Anh giảm 0,03 điểm F1 so với v3 trên cùng holdout, trong khoảng tin cậy; trên validation hai phiên bản bằng nhau.
+
+**Tài liệu tải lên.** `/extract` nhận TXT (UTF-8/UTF-16), DOCX (python-docx: đoạn, bảng, header/footer theo thứ tự) và PDF có lớp chữ (pypdf, theo trang), tối đa 10 MB, 50 trang, 200.000 ký tự. Định dạng được nhận dạng bằng magic bytes. Tệp có mật khẩu, hỏng, `.doc` đời cũ, PDF không có chữ bị từ chối kèm lý do. Khi so ba thư viện trên PDF tiếng Việt, pypdf giữ hàng của bảng tốt nhất; cả ba đều tách rời dấu khi font của PDF thiếu ký tự dựng sẵn, nên ứng dụng phát hiện và cảnh báo trường hợp này. Phạm vi MVP là che trên văn bản trích xuất; xuất lại DOCX/PDF đã che và OCR là giai đoạn sau.
+
+## 11. Giới hạn và hướng phát triển
+
+- Dữ liệu tiếng Anh là synthetic từ một nguồn; tập tiếng Việt nhỏ và do một tác giả AI viết. Chưa đo trên văn bản thật.
+- Chưa nhận diện địa chỉ, ngày sinh, mật khẩu, mã OTP. Dãy số có đầu số di động hợp lệ (ví dụ mật khẩu wifi) có thể bị nhận nhầm là số điện thoại.
+- Tên tiếng Anh trong đoạn tiếng Việt, tên không dấu và tên viết thường dễ bị bỏ sót.
+- Chỉ che trên văn bản trích xuất; chưa có OCR, chưa xuất lại DOCX/PDF giữ bố cục.
+- Lớp tiếng Anh chỉ 2 seed; PERSON vẫn là nguồn lỗi chính.
+
+Hướng phát triển, theo thứ tự: xử lý tên tiếng Anh và tên không dấu trong đoạn trộn (cần một tập dev trộn mới, vì tập test trộn đã được xem); gán nhãn văn bản tiếng Việt thật để có tập đánh giá độc lập; model tiếng Việt với dữ liệu đa dạng hơn; nhận diện địa chỉ; OCR offline (Tesseract + gói tiếng Việt); xuất DOCX đã che. Mọi cải tiến cần tập đánh giá mới, vì các tập hiện tại đã được dùng. Người dùng vẫn cần tự rà soát kết quả trước khi chia sẻ.

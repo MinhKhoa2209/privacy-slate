@@ -1,6 +1,6 @@
 import hashlib
 import re
-from .entities import Candidate, document_hash, entity_id
+from .entities import LABELS, Candidate, document_hash, entity_id
 
 
 def identity_key(label: str, value: str) -> str:
@@ -17,7 +17,7 @@ def identity_key(label: str, value: str) -> str:
 def annotate(text: str, spans: list[Candidate]) -> list[dict]:
     digest = document_hash(text)
     reserved = {label: {int(n) for n in re.findall(r'\[' + label + r'_(\d+)\]', text)}
-                for label in ['PERSON', 'EMAIL', 'PHONE']}
+                for label in LABELS}
     mapping, result = {}, []
     for span in spans:
         value = text[span.start:span.end]
@@ -38,6 +38,9 @@ def annotate(text: str, spans: list[Candidate]) -> list[dict]:
     return result
 
 
+VI_FAKE_NAMES = ['Nguyễn Văn A', 'Trần Thị B', 'Lê Văn C', 'Phạm Thị D', 'Hoàng Văn E', 'Vũ Thị G', 'Đỗ Văn H',
+                 'Bùi Thị K', 'Đặng Văn L', 'Ngô Thị M']
+VI_HINT = set('ăâđêôơưàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ')
 FAKE_NAMES = ['Alex Morgan', 'Jordan Lee', 'Taylor Reed', 'Casey Quinn', 'Riley Brooks', 'Avery Hayes', 'Morgan Blake',
               'Jamie Cole', 'Drew Parker', 'Skyler Gray', 'Rowan Ellis', 'Harper Lane']
 
@@ -51,17 +54,33 @@ def partial(label: str, value: str) -> str:
         digits = [i for i, c in enumerate(value) if c.isdigit()]
         keep = set(digits[-4:])
         return ''.join(c if (not c.isdigit() or i in keep) else '*' for i, c in enumerate(value))
+    if label != 'PERSON':  # identifiers: keep the last 3 characters only
+        keep = {i for i, c in enumerate(value) if c.isalnum()}
+        last = set(sorted(keep)[-3:])
+        return ''.join(c if (not c.isalnum() or i in last) else '*' for i, c in enumerate(value))
     parts = [p for p in value.split() if p[:1].isalpha()]
     return ' '.join(p[0].upper() + '.' for p in parts) if parts else '***'
 
 
-def surrogate(label: str, number: int) -> str:
-    """Readable fake value, consistent per placeholder; reserved example domain and 555-01xx numbers."""
+def surrogate(label: str, number: int, value: str = '') -> str:
+    """Readable fake value, consistent per placeholder; reserved example domain, 555-01xx and the unused Vietnamese 010x prefix."""
     if label == 'EMAIL':
         return f'user{number}@example.com'
     if label == 'PHONE':
-        return f'555-01{number % 100:02d}'
-    name = FAKE_NAMES[(number - 1) % len(FAKE_NAMES)]
+        return f'0100 000 {number % 1000:03d}' if value.lstrip('(').startswith(('0', '+84', '84')) else f'555-01{number % 100:02d}'
+    if label == 'NATIONAL_ID':
+        return f'000000000{number % 1000:03d}'
+    if label == 'TAX_ID':
+        return f'0000000{number % 1000:03d}'
+    if label == 'PASSPORT':
+        return f'X0000{number % 1000:03d}'
+    if label == 'BANK_ACCOUNT':
+        return f'0000000{number % 1000:03d}'
+    vi = any(c in VI_HINT for c in value.lower()) or value.split()[:1] in (['Nguyen'], ['Tran'], ['Pham'], ['Hoang'])
+    names = VI_FAKE_NAMES if vi else FAKE_NAMES
+    name = names[(number - 1) % len(names)]
+    if vi:
+        return name if number <= len(names) else f'{name}{number}'
     return name if number <= len(FAKE_NAMES) else f'{name} {number}'
 
 
@@ -80,7 +99,7 @@ def render(text: str, spans: list[Candidate], selected_ids: list[str], style: st
         if style == 'partial':
             replacement = partial(entity['label'], value)
         elif style == 'surrogate':
-            replacement = surrogate(entity['label'], int(entity['placeholder'].rsplit('_', 1)[1].rstrip(']')))
+            replacement = surrogate(entity['label'], int(entity['placeholder'].rsplit('_', 1)[1].rstrip(']')), value)
         else:
             replacement = entity['placeholder']
         parts.extend([text[position:entity['start']], replacement])

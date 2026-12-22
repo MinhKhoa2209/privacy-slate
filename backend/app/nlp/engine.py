@@ -1,37 +1,41 @@
-"""Frozen serving policy, shared by HTTP and offline evaluation."""
+"""Serving engine v4, shared by HTTP and offline evaluation.
+
+Layers, all on an NFC copy of the text whose spans are mapped back to the original:
+  en  - the self-trained English NER with the validation-selected v3 policy (`prediction_candidates`)
+  vi  - Vietnamese rules (rules_vi) and, when present, the self-trained Vietnamese PERSON model
+  all - boundary repair for EMAIL/PHONE (e.g. "email:a@b.vn" -> "a@b.vn")
+Overlaps are resolved afterwards by span_resolver.
+"""
 import hashlib
 import json
 from pathlib import Path
+
 from .detectors import candidates_from_doc
-from .policies import EMAIL, combine, guarded_rules, valid_phone
-from . import postprocess
+from .entities import Candidate
+from .language import VI_LETTERS, segments as language_segments, summary as language_summary
+from .normalize import normalize
+from .policies import EMAIL, guarded_rules, valid_phone
+from . import postprocess, rules_vi
 
 ROOT = Path(__file__).resolve().parents[3]
 CONFIG = json.loads((ROOT/'configs/rules.json').read_text(encoding='utf-8'))
 VERSION = CONFIG['version']
-POLICY = CONFIG.get('selected_policy', 'legacy')
-PIPELINE = CONFIG.get('pipeline', 'v2')          # 'v3': guarded NER + regex EMAIL + selected post-processing
+PIPELINE = CONFIG.get('pipeline', 'v4')
+BASE = CONFIG.get('base', 'ner')
 STEPS = list(CONFIG.get('postprocess', []))
 SENSITIVITY = ('balanced', 'recall', 'precision')
 RECALL_EXTRA = ['phone_rules_v3', 'field_cues', 'propagate_names']
-
-
-BASE = CONFIG.get('base', 'email_guard')  # v3: 'ner' (raw NER) or 'email_guard' (guarded NER + regex EMAIL)
+CHUNK = 10_000  # the English model was trained and evaluated on documents up to this size
 
 
 def _base(text, ner):
+    from .policies import combine
     return list(ner) if BASE == 'ner' else combine(text, ner, 'email_guard')
 
 
-def _balanced(text, ner):
-    if PIPELINE == 'v3':
-        return postprocess.apply(text, _base(text, ner), STEPS)
-    return combine(text, ner, POLICY)
-
-
 def prediction_candidates(text, ner, mode='hybrid', sensitivity='balanced'):
-    """balanced = the validation-selected policy; recall adds every recall-oriented rule;
-    precision keeps validated NER spans (+ denylist) without any rule-only additions."""
+    """English layer (v3 policy, unchanged). balanced = validation-selected policy; recall adds the
+    recall-oriented rules; precision keeps validated NER spans (+ denylist)."""
     if mode == 'ner':
         return list(ner)
     if mode == 'regex':
@@ -39,24 +43,113 @@ def prediction_candidates(text, ner, mode='hybrid', sensitivity='balanced'):
     if sensitivity not in SENSITIVITY:
         raise ValueError('Unknown sensitivity.')
     if sensitivity == 'recall':
-        base = _balanced(text, ner)
-        if PIPELINE == 'v3' and BASE == 'ner':  # add regex EMAIL on top of raw NER
+        base = postprocess.apply(text, _base(text, ner), STEPS)
+        if BASE == 'ner':
             base = base + [c for c in guarded_rules(text) if c.label == 'EMAIL']
         extra = [step for step in RECALL_EXTRA if step not in STEPS]
         return postprocess.apply(text, base, extra)
-    if sensitivity == 'precision':  # validated NER spans only (no rule-only additions) + denylist
+    if sensitivity == 'precision':
         guarded = [c for c in ner if (c.label != 'EMAIL' or EMAIL.fullmatch(text[c.start:c.end]))
                    and (c.label != 'PHONE' or valid_phone(text[c.start:c.end]))]
         return postprocess.apply(text, guarded, ['denylist'])
-    return _balanced(text, ner)
+    return postprocess.apply(text, _base(text, ner), STEPS)
 
 
-def detect(text, nlp=None, mode='hybrid', sensitivity='balanced'):
-    raw = [] if nlp is None else candidates_from_doc(nlp(text))
-    return prediction_candidates(text, raw, mode, sensitivity)
+def repair_boundaries(text, spans):
+    """Cut a field label glued to a value by the English tokenizer ("email:a@b.vn", "SĐT:0912…")."""
+    out = []
+    for s in spans:
+        value = text[s.start:s.end]
+        if s.label == 'EMAIL' and ':' in value.split('@')[0]:
+            cut = value.rindex(':', 0, value.index('@')) + 1 if '@' in value else 0
+            s = Candidate(s.start + cut, s.end, s.label, s.detectors)
+        elif s.label == 'PHONE':
+            cut = next((i for i, c in enumerate(value) if c.isdigit() or c in '+('), None)
+            if cut is None:
+                continue
+            if cut:
+                s = Candidate(s.start + cut, s.end, s.label, s.detectors)
+        out.append(s)
+    return out
+
+
+def _chunks(text):
+    """Pieces of at most CHUNK code points, cut at line breaks where possible."""
+    start = 0
+    while start < len(text):
+        end = min(len(text), start + CHUNK)
+        if end < len(text):
+            cut = text.rfind('\n', start, end)
+            end = cut + 1 if cut > start else end
+        yield start, end
+        start = end
+
+
+def _ner(nlp, text, pieces, detector=None):
+    out = []
+    texts = [text[a:b] for a, b in pieces]
+    docs = nlp.pipe(texts) if hasattr(nlp, 'pipe') else map(nlp, texts)
+    for (a, _), doc in zip(pieces, docs):
+        for c in candidates_from_doc(doc):
+            out.append(Candidate(c.start + a, c.end + a, c.label, (detector,) if detector else c.detectors))
+    return out
+
+
+def vi_layer(text, sensitivity, vi_nlp=None, segments=None):
+    """Numbers and identifiers everywhere; Vietnamese name rules and model only in vi/mixed paragraphs."""
+    segments = segments if segments is not None else language_segments(text)
+    vi_parts = [(a, b) for a, b, lang in segments if lang in ('vi', 'mixed')]
+    found = rules_vi.identifiers(text)
+    for a, b, lang in segments:  # Vietnamese number shapes count as phones only in vi/mixed paragraphs
+        found += [Candidate(c.start + a, c.end + a, c.label, c.detectors)
+                  for c in rules_vi.phones(text[a:b], prefix_rule=lang != 'en')]
+    for a, b in vi_parts:
+        found += [Candidate(c.start + a, c.end + a, c.label, c.detectors)
+                  for c in rules_vi.names(text[a:b], recall=sensitivity == 'recall')]
+    if sensitivity == 'precision':
+        found = [c for c in found if c.detectors[0] != 'rule:phone-vn-cue'
+                 and not (c.detectors[0] == 'rule:name-vi' and text[c.start:c.end].isascii())]
+    if vi_nlp is not None and vi_parts:
+        found += [c for c in _ner(vi_nlp, text, vi_parts, 'ner:self-trained-vi') if c.label == 'PERSON']
+    return found
+
+
+def analyze(text, en_nlp=None, vi_nlp=None, sensitivity='balanced'):
+    """Candidates in original offsets, plus language info: (candidates, language, segments)."""
+    if sensitivity not in SENSITIVITY:
+        raise ValueError('Unknown sensitivity.')
+    norm = normalize(text)
+    t = norm.text
+    segs = language_segments(t)
+    raw = [] if en_nlp is None else _ner(en_nlp, t, list(_chunks(t)))
+    en = prediction_candidates(t, raw, 'hybrid', sensitivity)
+    # The English model reads Vietnamese capitalised words as names ("Trụ sở", "Sinh viên"): in Vietnamese
+    # paragraphs its PERSON spans are dropped; in mixed ones only names without Vietnamese letters stay.
+    lang_at = [(a, b, lang) for a, b, lang in segs]
+    def keep(c):
+        if c.label != 'PERSON':
+            return True
+        lang = next((lg for a, b, lg in lang_at if a <= c.start < b), 'en')
+        return lang == 'en' or (lang == 'mixed' and not any(ch in VI_LETTERS for ch in t[c.start:c.end].lower()))
+    found = [c for c in en if keep(c)] + vi_layer(t, sensitivity, vi_nlp, segs)
+    found = repair_boundaries(t, found)
+    mapped = []
+    for c in found:
+        a, b = norm.to_original(c.start, c.end)
+        mapped.append(Candidate(a, b, c.label, c.detectors))
+    segments = [(*norm.to_original(a, b), lang) for a, b, lang in segs]
+    return mapped, language_summary(t), segments
+
+
+def detect(text, nlp=None, mode='hybrid', sensitivity='balanced', vi_nlp=None):
+    if mode == 'regex':
+        return guarded_rules(text)
+    return analyze(text, nlp, vi_nlp, sensitivity)[0]
 
 
 def source_hashes():
-    return {str(path.relative_to(ROOT)).replace('\\', '/'): hashlib.sha256(path.read_bytes()).hexdigest()
-            for path in [ROOT/'configs/rules.json', *[Path(__file__).resolve().with_name(name) for name in ['detectors.py', 'policies.py', 'engine.py', 'span_resolver.py', 'postprocess.py']],
-                         *([ROOT/'configs/v3/person_denylist.json'] if PIPELINE == 'v3' else [])]}
+    here = Path(__file__).resolve()
+    files = [ROOT/'configs/rules.json', ROOT/'configs/v3/person_denylist.json',
+             *[here.with_name(n) for n in ['detectors.py', 'policies.py', 'engine.py', 'span_resolver.py', 'postprocess.py',
+                                           'rules_vi.py', 'normalize.py', 'language.py']]]
+    return {str(p.relative_to(ROOT)).replace('\\', '/'): hashlib.sha256(p.read_bytes()).hexdigest() for p in files}

@@ -1,28 +1,41 @@
-export type Label = 'PERSON' | 'EMAIL' | 'PHONE';
-export type Mode = 'regex' | 'ner' | 'hybrid';
+export type Label = 'PERSON' | 'EMAIL' | 'PHONE' | 'NATIONAL_ID' | 'TAX_ID' | 'PASSPORT' | 'BANK_ACCOUNT';
 export type Sensitivity = 'balanced' | 'recall' | 'precision';
 export type MaskStyle = 'placeholder' | 'partial' | 'surrogate';
+export type Language = 'vi' | 'en' | 'mixed';
 export interface Entity { id: string; start: number; end: number; label: Label; group_id: string; placeholder: string; detectors: string[]; confidence: number | null }
-export interface Analysis { document_hash: string; engine_version: string; mode: 'hybrid' | 'regex'; sensitivity?: Sensitivity; offset_unit: 'unicode_code_point'; spans: Entity[]; warnings: string[] }
+export interface Analysis { document_hash: string; engine_version: string; mode: 'hybrid' | 'regex'; sensitivity?: Sensitivity; language?: Language; segments?: { start: number; end: number; language: Language }[]; offset_unit: 'unicode_code_point'; spans: Entity[]; warnings: string[] }
 export interface Preview { document_hash: string; masked_text: string; replaced_occurrences: number; retained_occurrences: number; unique_replacements: number; warnings: string[] }
-export interface Health { ready: boolean; engine_version: string | null; reason: string | null; supported_types: Label[]; pipeline?: string; postprocess?: string[]; sensitivity_modes?: Sensitivity[] }
+export interface Health { ready: boolean; engine_version: string | null; model_version?: string | null; vi_model_version?: string | null; rules_version?: string; reason: string | null; supported_types: Label[]; limits?: { characters: number; spans: number; upload_bytes: number } }
 export interface Example { id: string; text: string; purpose: string }
-export interface Score { tp: number; fp: number; fn: number; gold: number; predicted: number; precision: number | null; recall: number | null; f1: number | null }
-export type Result = Record<Label | 'micro', Score> & { documents: number; masking: { gold_entities_not_fully_masked: number; gold_entities_not_fully_masked_rate: number; documents_with_remaining_gold: number; non_gold_characters_selected: number } };
-export interface ErrorExample { mode: Mode; category: string; label: Label; value: string; context: string; uid: string; start: number; end: number; related: { value: string; label: Label }[] }
-export interface Evaluation {
-  status: 'not_evaluated' | 'evaluated' | 'stale_checkpoint';
-  metrics: { model_version: string; rules_version: string; split: string; evaluated_at_utc: string; results: Record<Mode, Result>; legacy_hybrid_on_same_holdout?: Result; model_selection: string } | null;
-  training: { best_epoch?: number; train_documents?: number; validation_documents?: number; validation_best_f1?: number; elapsed_seconds?: number; seed: number; backend: string; spec?: { max_steps?: number }; history: { epoch: number; train_loss: number; validation: { micro: Score } }[] } | null;
+export interface Segment { start: number; end: number; kind: 'page' | 'paragraph' | 'table' | 'header' | 'footer'; label: string }
+export interface Extracted { kind: 'txt' | 'docx' | 'pdf'; text: string; characters: number; pages: number; segments: Segment[]; warnings: string[] }
+export interface Score { tp: number; fp: number; fn: number; gold: number; precision: number | null; recall: number | null; f1: number | null; ci95_f1?: [number, number] }
+export type ModeResult = Partial<Record<Label, Score>> & { micro: Score; documents: number; not_fully_masked: number; other_label_predictions: number };
+export interface DatasetReport { id: string; title: string; language: Language; documents: number; independent: boolean; note: string; labels: Label[]; modes: Record<Sensitivity, ModeResult>; ablation?: Record<string, ModeResult> }
+export interface EvaluationData {
+  status: 'current' | 'stale' | 'missing';
+  checks: Record<string, boolean>;
+  models: { en: string | null; vi: string | null; rules: string };
+  report: null | { evaluated_at_utc: string; datasets: DatasetReport[]; examples?: { dataset: string; kind: 'missed' | 'false_alarm'; label: Label; value: string; context: string }[] };
+  stale_report_date: string | null;
+  history: null | { dataset: string; rows: { name: string; precision: number; recall: number; f1: number; ci95_f1?: [number, number] }[]; paired_f1?: { delta: number; ci95: [number, number] }; note: string };
+  training: null | { model_version: string; seed: number; train_documents?: number; validation_documents?: number; validation_f1?: number; train_seconds?: number };
+  vi_training: null | { model_version: string; synthetic_dev_f1: number; train_seconds: number; data: { files: { train: { documents: number } } } };
+  experiments: { rows: { exp: string; variant: string; f1: number; f1_std: number; seeds: number }[]; decisions: { component: string; kept: boolean; f1_gain: number }[] };
   dataset_manifest: { repository: string; revision: string; license_from_dataset_card: string } | null;
-  dataset_audit: { observed_source_splits: Record<string, number>; splits: Record<string, { clean_records: number; invalid_records: number; duplicate_records: number }> } | null;
-  error_examples: { source: string; examples: ErrorExample[] } | null;
 }
-export interface V3Row { exp: string; variant: string; f1_mean: number; f1_std: number; recall_mean: number; precision_mean: number; seeds: number[]; documents?: number }
-export interface EvaluationV3 { status: 'not_available' | 'validation_only' | 'final'; experiments: V3Row[]; decisions: { component: string; kept: boolean; f1_gain: number; recall_change: number }[]; learning_curve: { documents: number; f1: number }[]; holdout: null | { model_version: string; documents: number; engines: Record<string, Score & { f2?: number; ci95?: { f1: [number, number] | null } }>; paired?: Record<string, { delta: number; ci95: [number, number]; significant: boolean }> }; policy: null | { selected_steps: string[] }; slices: Record<string, Score> | null }
-export const sensitivityNames: Record<Sensitivity, string> = { recall: 'Ưu tiên che đủ', balanced: 'Cân bằng', precision: 'Ưu tiên chính xác' };
-export const styleNames: Record<MaskStyle, string> = { placeholder: 'Placeholder [PERSON_1]', partial: 'Che một phần (j***@…)', surrogate: 'Giá trị giả nhất quán' };
-export const labels: Label[] = ['PERSON', 'EMAIL', 'PHONE'];
-export const labelNames: Record<Label, string> = { PERSON: 'Tên người', EMAIL: 'Email', PHONE: 'Điện thoại' };
-export const percent = (value: number | null | undefined) => value == null ? 'N/A' : new Intl.NumberFormat('vi-VN', { style: 'percent', minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value);
-export const number = (value?: number | null) => value == null ? 'N/A' : new Intl.NumberFormat('vi-VN').format(value);
+export const labels: Label[] = ['PERSON', 'EMAIL', 'PHONE', 'NATIONAL_ID', 'TAX_ID', 'PASSPORT', 'BANK_ACCOUNT'];
+export const labelNames: Record<Label, string> = { PERSON: 'Tên người', EMAIL: 'Email', PHONE: 'Số điện thoại', NATIONAL_ID: 'CCCD/CMND', TAX_ID: 'Mã số thuế', PASSPORT: 'Hộ chiếu', BANK_ACCOUNT: 'Số tài khoản' };
+export const sensitivityNames: Record<Sensitivity, string> = { recall: 'Che đủ nhất', balanced: 'Cân bằng', precision: 'Ít nhầm nhất' };
+export const sensitivityHints: Record<Sensitivity, string> = { recall: 'Bắt thêm tên và số dựa vào ngữ cảnh. Dễ đánh dấu nhầm hơn.', balanced: 'Mặc định, đã chọn trên tập validation.', precision: 'Chỉ giữ vùng có bằng chứng mạnh. Dễ bỏ sót hơn.' };
+export const styleNames: Record<MaskStyle, string> = { placeholder: 'Nhãn thay thế [PERSON_1]', partial: 'Che một phần', surrogate: 'Giá trị giả' };
+export const languageNames: Record<Language, string> = { vi: 'Tiếng Việt', en: 'Tiếng Anh', mixed: 'Việt – Anh' };
+export const percent = (value: number | null | undefined, digits = 2) => value == null ? '–' : new Intl.NumberFormat('vi-VN', { style: 'percent', minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value);
+export const number = (value?: number | null) => value == null ? '–' : new Intl.NumberFormat('vi-VN').format(value);
+export function detectorName(detector: string): string {
+  if (detector === 'manual') return 'Bạn đánh dấu';
+  if (detector === 'ner:self-trained-vi') return 'Model tiếng Việt';
+  if (detector.startsWith('ner:')) return 'Model tiếng Anh';
+  if (detector.includes('cue')) return 'Quy tắc + nhãn trường';
+  return 'Quy tắc';
+}
