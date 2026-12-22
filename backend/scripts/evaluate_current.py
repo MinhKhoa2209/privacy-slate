@@ -5,8 +5,11 @@
 Datasets (each checked against its locked manifest before scoring):
   en_holdout_v3  English Nemotron holdout v3 (3,000 docs). Scored once for v3 already, so this is a
                  regression check of v4, not an independent estimate. Only PERSON/EMAIL/PHONE are annotated.
-  vi_test_v1     Hand-written Vietnamese test set (all seven labels).
-  mixed_test_v1  Hand-written Vietnamese-English test set.
+  vi_test_v2     Hand-written Vietnamese test set (380 docs, eight labels incl. ADDRESS). Written and locked
+                 before the v4.1 tuning, which used only the dev sets; scored once.
+  mixed_test_v2  Hand-written Vietnamese-English test set (160 docs), same protocol.
+  vi_test_v1, mixed_test_v1  The v4 test sets. Their errors were read after v4, so they are no longer
+                 independent; kept as a seen regression check (seven labels, no ADDRESS).
 The evaluation page shows this report only while engine sources, rules, models and manifests still match.
 """
 from _bootstrap import ROOT
@@ -28,14 +31,25 @@ DATASETS = [
      'independent': False,
      'note': 'Văn bản tổng hợp NVIDIA Nemotron-PII. Holdout này đã được chấm một lần cho v3; lớp tiếng Anh của v4 giữ nguyên '
              'model và policy, các thay đổi khác chỉ phát triển trên validation, nên đây là kiểm tra hồi quy.'},
-    {'id': 'vi_test_v1', 'title': 'Tiếng Việt', 'language': 'vi', 'labels': LABELS,
-     'jsonl': 'data/eval/vi_test_v1.jsonl', 'manifest_path': 'data/eval/vi_test_v1_manifest.json', 'sha_key': 'jsonl_sha256',
+    {'id': 'vi_test_v2', 'title': 'Tiếng Việt · test v2', 'language': 'vi', 'labels': LABELS,
+     'jsonl': 'data/eval/vi_test_v2.jsonl', 'manifest_path': 'data/eval/vi_test_v2_manifest.json', 'sha_key': 'jsonl_sha256',
      'independent': True,
-     'note': 'Tập do Claude soạn và gán nhãn thủ công; tên và số đều giả. Quy tắc được chỉnh trên tập dev riêng (40 văn bản), '
-             'tập này chỉ chấm sau khi chốt. Cùng một tác giả viết quy tắc và dữ liệu, nên kết quả có thể lạc quan.'},
-    {'id': 'mixed_test_v1', 'title': 'Trộn Việt – Anh', 'language': 'mixed', 'labels': LABELS,
+     'note': 'Tập mới do Claude soạn và gán nhãn thủ công (tên, số, địa chỉ đều giả), viết và khóa bằng manifest trước khi chỉnh '
+             'v4.1; quy tắc chỉ được chỉnh trên các tập dev, tập này chấm một lần. Cùng một tác giả viết quy tắc và dữ liệu, '
+             'nên kết quả có thể lạc quan so với văn bản thật.'},
+    {'id': 'mixed_test_v2', 'title': 'Trộn Việt – Anh · test v2', 'language': 'mixed', 'labels': LABELS,
+     'jsonl': 'data/eval/mixed_test_v2.jsonl', 'manifest_path': 'data/eval/mixed_test_v2_manifest.json', 'sha_key': 'jsonl_sha256',
+     'independent': True,
+     'note': 'Tập mới do Claude soạn thủ công: email, chat, ghi chú họp, hồ sơ trộn tiếng Việt và tiếng Anh; cùng quy trình '
+             'khóa trước và chấm một lần như test v2 tiếng Việt.'},
+    {'id': 'vi_test_v1', 'title': 'Tiếng Việt · test v1 (đã xem)', 'language': 'vi', 'labels': LABELS[:7],
+     'jsonl': 'data/eval/vi_test_v1.jsonl', 'manifest_path': 'data/eval/vi_test_v1_manifest.json', 'sha_key': 'jsonl_sha256',
+     'independent': False,
+     'note': 'Tập test của v4. Lỗi trên tập này đã được đọc sau khi chấm v4, nên nay chỉ là kiểm tra hồi quy. Không gán nhãn địa chỉ.'},
+    {'id': 'mixed_test_v1', 'title': 'Trộn · test v1 (đã xem)', 'language': 'mixed', 'labels': LABELS[:7],
      'jsonl': 'data/eval/mixed_test_v1.jsonl', 'manifest_path': 'data/eval/mixed_test_v1_manifest.json', 'sha_key': 'jsonl_sha256',
-     'independent': True, 'note': 'Tập nhỏ do Claude soạn thủ công: email, ghi chú họp, hồ sơ trộn tiếng Việt và tiếng Anh.'},
+     'independent': False,
+     'note': 'Tập test trộn của v4, nay đã xem; giữ làm kiểm tra hồi quy. Không gán nhãn địa chỉ.'},
 ]
 
 

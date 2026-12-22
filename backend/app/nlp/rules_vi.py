@@ -25,9 +25,9 @@ SURNAMES = {
     'Quan', 'Văn', 'Mẫn', 'Bạch', 'Đàm', 'Hàn', 'Hầu', 'Kha', 'Lỗ', 'Mạnh', 'Nông', 'Ông', 'Sầm', 'Thạch', 'Tiêu',
 }
 # Without diacritics only distinctive surnames, so English words are not taken for names.
-FOLDED_SURNAMES = {'Nguyen', 'Tran', 'Pham', 'Hoang', 'Huynh', 'Phan', 'Dang', 'Bui', 'Dinh', 'Ngo', 'Duong', 'Trinh',
+FOLDED_SURNAMES = {'Ly', 'Nguyen', 'Tran', 'Pham', 'Hoang', 'Huynh', 'Phan', 'Dang', 'Bui', 'Dinh', 'Ngo', 'Duong', 'Trinh',
                    'Truong', 'Luong', 'Doan', 'Dao', 'Trieu', 'Quach', 'Phung', 'Vuong', 'Vo', 'Vu', 'Le', 'Ho', 'Do'}
-SHORT_FOLDED = {'Le', 'Ho', 'Do', 'Vo', 'Vu'}  # need three syllables
+SHORT_FOLDED = {'Le', 'Ho', 'Do', 'Vo', 'Vu', 'Ly'}  # need three syllables
 MIDDLE = {'Van', 'Thi', 'Minh', 'Duc', 'Quang', 'Ngoc', 'Thanh', 'Huu', 'Hoang', 'Thu', 'Kim', 'Anh', 'Xuan', 'Hong',
           'Gia', 'Bao', 'Tuan', 'Quoc', 'Tien', 'Hai', 'Phuong', 'Thuy', 'Mai', 'Lan', 'Dinh', 'Cong', 'Tan', 'Nhu'}
 # Words that turn a following name into a place, street, school, company or event.
@@ -45,6 +45,13 @@ TITLE_BEFORE = re.compile(r'(?<![\w])(?:anh|chị|chi|ông|bà|em|cô|chú|bác|
                           r'bs\.?|ths\.?|ts\.?)\s+$', re.I)
 TITLE_WORDS = {'Anh', 'Chị', 'Ông', 'Bà', 'Em', 'Cô', 'Chú', 'Bác', 'Thầy', 'Bạn', 'Cháu', 'Cụ', 'Dì', 'Gửi', 'Mời', 'Cảm', 'Chúc'}
 SELF_INTRO = re.compile(f'(?<![\\w])(?:tôi|toi|mình|minh|em|tớ|tui|anh|chị|chi)[ \\t]+(?:là|la|tên|ten|tên là|ten la)[ \\t]+(?-i:({SYL}(?:[ \\t]+{SYL}){{0,3}}))(?![{LOW}\\w])', re.I)
+GREETING = re.compile(
+    r'(?<![\w])(?:hi|hello|hey|dear|thanks|thank\s+you|cảm\s+ơn|cám\s+ơn|cam\s+on|gửi|gui|nhờ|nho|ask|ping|cc)[ \t]*,?[ \t]+'
+    r"(?-i:([A-Z' + UP + r'][\w'\-]+(?:[ \t]+[A-Z' + UP + r'][\w'\-]+){0,2}))|(?<![\w@])@(?-i:([A-Z' + UP + r'][\w'\-]+))", re.I)
+AND_NAME = re.compile(r"[ \t]+(?:và|va|and|&)[ \t]+(?-i:([A-Z' + UP + r'][\w'\-]+(?:[ \t]+[A-Z' + UP + r'][\w'\-]+){0,2}))", re.I)
+NOT_NAMES = {'Team', 'All', 'Everyone', 'Anh', 'Chị', 'Em', 'Mr', 'Ms', 'Mrs', 'Dr', 'Sir', 'Madam', 'Customer', 'Quý', 'Bạn', 'Các',
+             'Mọi', 'Ban', 'Phòng', 'Công', 'Thầy', 'Cô', 'Bác', 'Chú', 'Ông', 'Bà', 'Chú', 'Dì', 'Cháu', 'Con', 'Mẹ', 'Bố', 'Ba',
+             'Team', 'Guys', 'Ms.', 'Mr.', 'Professor', 'Prof', 'Doctor', 'Quý', 'Khách', 'Nhóm', 'Lớp', 'Hội', 'Văn', 'Trung', 'Sở'}
 CAPS_NAME = re.compile(f'(?<![\\w])([{UP}]{{1,7}}(?:[ \\t]+[{UP}]{{1,7}}){{1,4}})(?![\\w])')
 
 FIELD_NAME = re.compile(
@@ -55,6 +62,17 @@ FIELD_NAME = re.compile(
 
 MOBILE = re.compile(r'^0(?:3[2-9]|5[25689]|7[06-9]|8[1-9]|9\d)\d{7}$')
 LANDLINE = re.compile(r'^02\d{9}$')
+VN_SYLLABLE = re.compile(r'^(?:ngh|ng|nh|ch|gh|gi|kh|ph|qu|th|tr|[bcdghklmnprstvx])?[aeiouy]{1,3}(?:ch|ng|nh|[cmnpt])?$')
+
+
+def looks_foreign(value):
+    """True when a capitalised name cannot be Vietnamese: no Vietnamese letters and a word that is no Vietnamese syllable."""
+    words = [w for w in re.split(r"[\s'\-]+", value) if w]
+    if any(c in 'ăâđêôơưàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ' for c in value.lower()):
+        return False
+    return any(not VN_SYLLABLE.match(_fold(w).lower()) for w in words)
+
+
 PHONE_SHAPE = re.compile(r'(?<![\w+.])(?:\+84|\(\+84\)|84|0)(?:[ .\-]?\d){8,10}(?![\w])')
 PHONE_CUE = re.compile(r'(?<![\w])(?:sđt|sdt|đt|dt|điện\s+thoại|dien\s+thoai|di\s+động|di\s+dong|hotline|zalo|liên\s+hệ|'
                        r'lien\s+he|gọi|goi|nhắn\s+tin|tel\.?|phone|mobile|fax)[^\d\n]{0,20}$', re.I)
@@ -129,7 +147,7 @@ def _fold(word):
 
 def _is_name(words):
     first = words[0]
-    if first in SURNAMES:
+    if first in SURNAMES and not ' '.join(words).isascii():
         return len(words) >= 2
     folded = [_fold(w) for w in words]
     if folded != words:  # has diacritics but no known surname
@@ -147,7 +165,27 @@ def _blocked(text, start, value):
     return bool(NOT_A_PERSON_BEFORE.search(text[max(0, start - 24):start]))
 
 
-def names(text, recall=False):
+def greeting_names(text):
+    """Given names after a greeting or thanks ("Hi Rachel", "Cảm ơn Sophie", "@Long"), plus "X và Y"."""
+    found = []
+    for m in GREETING.finditer(text):
+        g = 1 if m.group(1) else 2
+        words = m.group(g).split()
+        while words and words[-1] in NOT_NAMES:
+            words.pop()
+        if not words or words[0] in NOT_NAMES or words[0].rstrip('.') in NOT_NAMES:
+            continue
+        a = m.start(g)
+        b = a + len(' '.join(words)) if text[a:a + len(' '.join(words))] == ' '.join(words) else m.end(g)
+        found.append(Candidate(a, b, 'PERSON', ('rule:name-greeting',)))
+        nxt = AND_NAME.match(text, b)
+        if nxt and nxt.group(1).split()[0] not in NOT_NAMES:
+            found.append(Candidate(nxt.start(1), nxt.end(1), 'PERSON', ('rule:name-greeting',)))
+    return found
+
+
+def names(text, recall=False, strict=False):
+    """strict (English paragraphs): only field labels, surname-led full names and names in capitals."""
     found = []
     for m in FIELD_NAME.finditer(text):
         found.append(Candidate(m.start(1), m.end(1), 'PERSON', ('rule:name-field-vi',)))
@@ -163,13 +201,19 @@ def names(text, recall=False):
             words.pop()
         value = ' '.join(words)
         if len(words) == 1:  # "Anh Thịnh": a title then a given name
-            if TITLE_BEFORE.search(text[max(0, start - 8):start]) and not _blocked(text, start, value):
+            if not strict and TITLE_BEFORE.search(text[max(0, start - 8):start]) and not _blocked(text, start, value):
                 found.append(Candidate(start, start + len(value), 'PERSON', ('rule:name-title-vi',)))
             continue
         if not _is_name(words) or _blocked(text, start, value):
             continue
         end = start + len(value) if text[start:start + len(value)] == value else m.end(1)
         found.append(Candidate(start, end, 'PERSON', ('rule:name-vi',)))
+    if strict:
+        for m in CAPS_NAME.finditer(text):
+            if _is_name([w.capitalize() for w in m.group(1).split()]):
+                found.append(Candidate(m.start(1), m.end(1), 'PERSON', ('rule:name-caps-vi',)))
+        return _dedupe(found)
+    found += greeting_names(text)
     # given name after a title: "anh Nam", "chị Ngọc Anh", "chi Mai"
     for m in re.finditer(f'(?<![\\w])({SYL}(?:[ \\t]+{SYL})?)(?![{LOW}\\w])', text):
         if TITLE_BEFORE.search(text[max(0, m.start() - 8):m.start()]) and not _blocked(text, m.start(), m.group(1)):

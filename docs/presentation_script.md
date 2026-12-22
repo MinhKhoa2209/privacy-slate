@@ -58,7 +58,7 @@ Chúng tôi cũng thử train một model tiếng Việt từ dữ liệu tổng
 
 Tiếng Anh dùng NVIDIA Nemotron-PII, chia theo UID, loại văn bản gần trùng bằng MinHash LSH. Tập holdout 3.000 văn bản được khóa trước thí nghiệm đầu tiên và chấm đúng một lần.
 
-Với tiếng Việt chưa có bộ dữ liệu phù hợp, nên chúng tôi soạn và gán nhãn thủ công ba tập: một tập dev chỉ để phát triển quy tắc, một tập kiểm tra tiếng Việt và một tập trộn Việt–Anh. Manifest được khóa trước khi chấm.
+Với tiếng Việt chưa có bộ dữ liệu phù hợp, nên chúng tôi soạn và gán nhãn thủ công: các tập dev chỉ để phát triển quy tắc, và hai tập kiểm tra mới gồm 380 văn bản tiếng Việt và 160 văn bản trộn Việt–Anh. Tập kiểm tra được viết và khóa manifest trước khi chỉnh quy tắc, rồi chỉ chấm một lần.
 
 [Chỉ dòng trạng thái đầu trang Đánh giá.]
 
@@ -66,16 +66,20 @@ Trang này chỉ hiện số liệu khi báo cáo khớp với model, quy tắc 
 
 ## 5:20–6:40 — Kết quả
 
-[Chuyển các tab Tiếng Anh, Tiếng Việt, Trộn.]
+[Chuyển các tab Tiếng Anh, Tiếng Việt · test v2, Trộn · test v2.]
 
 Tiếng Anh: F1 98,6%, gần như không đổi so với 98,64% của v3 trên cùng holdout. So với phiên bản v2, v3 tăng 6,84 điểm F1 với khoảng tin cậy từ 6,14 đến 7,55.
 
-Tiếng Việt: F1 93,4%. CCCD, mã số thuế và hộ chiếu đúng hết trên tập này, tên người 93,5%.
+Tiếng Việt: F1 91,3%, tính cả địa chỉ. CCCD, mã số thuế, hộ chiếu và email đúng hết; tên người 89%, địa chỉ 85%.
 
-Văn bản trộn là điểm yếu: F1 83%, chủ yếu vì tên tiếng Anh nằm trong đoạn tiếng Việt và tên không dấu bị bỏ sót. Chúng tôi giữ nguyên con số này thay vì chỉnh quy tắc theo chính tập kiểm tra.
+Văn bản trộn: F1 82,3%. Trên cùng tập kiểm tra, phiên bản trước chỉ đạt 59%, nên phần tên người trong tin nhắn trộn tăng từ 53% lên 82%. Trên tập dev chúng tôi đạt khoảng 98%; khoảng cách đó cho thấy quy tắc vẫn khớp tập dev hơn mức tổng quát, và chúng tôi báo cáo đúng con số trên tập kiểm tra.
 
 ## 6:40–7:50 — Giới hạn và kết luận
 
-Tập tiếng Việt nhỏ, do cùng một tác giả viết, nên kết quả có thể lạc quan. Ứng dụng chưa nhận diện địa chỉ, ngày sinh hay mật khẩu, chưa có OCR, và chưa xuất lại tệp Word hay PDF đã che. Người dùng vẫn cần tự đọc lại bản đã che.
+[Tải một tệp DOCX, bấm Tải .docx đã che, mở tệp vừa tải.]
+
+Với tệp Word, ứng dụng xuất lại đúng tệp đó với các giá trị đã được thay, giữ nguyên định dạng. Với PDF, mỗi trang được vẽ lại thành ảnh và tô đen, nên không còn chữ gốc nào trong tệp. PDF scan được đọc bằng OCR nếu máy có cài Tesseract.
+
+Giới hạn: các tập tiếng Việt do cùng một tác giả với quy tắc viết, nên kết quả có thể lạc quan. Tên trong tin nhắn trộn và địa chỉ không có số nhà vẫn hay bị bỏ sót. Người dùng vẫn cần tự đọc lại bản đã che.
 
 Tóm lại, chúng tôi đã xây dựng một model NER tự train, một lớp xử lý tiếng Việt có kiểm soát nhận nhầm, luồng xử lý tài liệu an toàn, và một quy trình đánh giá trung thực, tất cả chạy cục bộ trên CPU. Cảm ơn thầy cô và các bạn đã lắng nghe.

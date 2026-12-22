@@ -114,6 +114,23 @@
         }
       }
     },
+    "/api/v1/export": {
+      "post": {
+        "summary": "Export Document",
+        "description": "Masked copy of the original file. Body: 4-byte big-endian length, a render request as JSON,\nthen the original file bytes. The file is extracted again and must give the reviewed text.",
+        "operationId": "export_document_api_v1_export_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/annotate": {
       "post": {
         "summary": "Annotate Spans",
@@ -432,7 +449,8 @@
           "NATIONAL_ID",
           "TAX_ID",
           "PASSPORT",
-          "BANK_ACCOUNT"
+          "BANK_ACCOUNT",
+          "ADDRESS"
         ],
         "title": "EntityType"
       },

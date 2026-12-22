@@ -1,0 +1,62 @@
+# Tập dev trộn Việt–Anh v1 (chỉ để phát triển quy tắc), Claude soạn thủ công 22/12/2026. Mọi thông tin đều giả.
+# [A:…] là địa chỉ cụ thể (có số nhà hoặc tên đường kèm phường/quận); tên thành phố đứng riêng không phải ADDRESS.
+###
+Hi [P:Rachel], chị gửi lại file contract cho anh [P:Phong] review giúp nhé.
+###
+Thanks [P:Daniel] for joining. Biên bản họp sẽ gửi qua [E:pm.office@nova.vn].
+###
+Khách hàng [P:Peter Lang] đã thanh toán, invoice gửi tới [E:peter.lang@lang-co.de].
+###
+Hey [P:Trang], cho mình xin số của [P:Oliver] bên Sydney office với.
+###
+Account holder: [P:Pham Minh Duc], bank: VPBank, STK [B:182736455].
+###
+Please contact [P:Nguyen Thi Thu Ha] at [T:0904 551 223] for the visa documents.
+###
+@[P:Long] nhớ update ticket JIRA-312 trước standup nhé.
+###
+Booking cho [P:Hannah Schmidt], 2 đêm, phòng 1203. Ghi chú: khách ăn chay.
+###
+Contact person: [P:Le Van Hieu], mobile [T:+84 935 110 224].
+###
+Mình vừa nói chuyện với [P:Chris Evans] bên đối tác, họ muốn đẩy deadline sang tuần sau.
+###
+Delivery address: [A:24 Ly Tu Trong, Ben Nghe Ward, District 1, Ho Chi Minh City]. Receiver: [P:Vo Thi Kim Ngan].
+###
+Cảm ơn [P:Sophie] đã review slide, team sẽ sửa theo góp ý.
+###
+Dear Ms. [P:Tran Thanh Tam], thank you for your application.
+###
+Gửi [P:Michael] và [P:Thùy], mai mình họp lúc 10h ở phòng Lotus.
+###
+Driver: [P:Nguyen Van Binh], plate 51H-224.66, ETA 15 phút.
+###
+[P:Alex Kim] (team Data) sẽ thay [P:Hoang Bao Chau] trong tuần này.
+###
+FYI the new office is at [A:15 Nguyen Thi Minh Khai, Da Kao Ward, District 1].
+###
+Pls ask [P:Dung] gửi lại báo giá, bản cũ sai VAT.
+###
+Tutor của bé là cô [P:Emma Watson]... không phải diễn viên đâu nha, trùng tên thôi.
+###
+Our sales lead [P:Do Quang Vinh] will present the Q4 numbers.
+###
+Ping [P:Hieu] on Teams nếu cần quyền truy cập repo.
+###
+Hotline hỗ trợ khách quốc tế: [T:+84 28 3822 9900].
+###
+Team building năm nay ở Phú Quốc, ai chưa đăng ký thì báo [P:Ngân] trước thứ Sáu.
+###
+Shipment for Mrs. [P:Linh Dang], tracking VN123456789.
+###
+Interviewer: [P:Samuel Ortiz]; Candidate: [P:Truong Gia Han].
+###
+Lưu ý: password tạm là Abc12345, đổi ngay sau khi login.
+###
+Nhờ [P:Anna] chuyển lời tới anh [P:Kiên] là server staging đã sẵn sàng.
+###
+Hello everyone, welcome to the onboarding session!
+###
+Patient [P:Ly Gia Bao], 7 years old, accompanied by his mother [P:Ly Thi Thao].
+###
+Report này do [P:Ethan] chuẩn bị, số liệu lấy từ dashboard tháng 11.

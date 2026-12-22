@@ -1,6 +1,6 @@
 # Privacy Slate — Báo cáo đồ án NLP
 
-Cập nhật: 22/12/2026. Engine v4 (`privacy-slate-rules-v4`), model tiếng Anh `ner-745f3e7a2fae` (v3). Phạm vi: web app chạy cục bộ, giao diện tiếng Việt, xử lý văn bản và tài liệu (TXT, DOCX, PDF có chữ) tiếng Anh và tiếng Việt cho 7 loại thông tin. Các mục 1–9 mô tả lớp tiếng Anh (v3); mục 10 mô tả phần bổ sung của v4.
+Cập nhật: 22/12/2026. Engine v4.1 (`privacy-slate-rules-v4.1`), model tiếng Anh `ner-745f3e7a2fae` (v3). Phạm vi: web app chạy cục bộ, giao diện tiếng Việt, xử lý văn bản và tài liệu (TXT, DOCX, PDF, PDF scan qua OCR tùy chọn) tiếng Anh và tiếng Việt cho 8 loại thông tin, xuất lại DOCX/PDF đã che. Các mục 1–9 mô tả lớp tiếng Anh (v3); mục 10 mô tả v4, mục 11 mô tả v4.1.
 
 ## 1. Bài toán và đầu ra
 
@@ -163,14 +163,46 @@ Cách cài đặt và chạy: [README](README.md). Các bước huấn luyện l
 
 Trên tập tiếng Việt: tên người F1 93,5%, số điện thoại 88,5%, email 96,6%, CCCD/CMND, mã số thuế và hộ chiếu 100%, số tài khoản 92,3%. Trên tập trộn, recall tên người chỉ 59%: tên tiếng Anh trong đoạn tiếng Việt bị bỏ (do quyết định bỏ PERSON của model tiếng Anh ở đoạn tiếng Việt) và tên không dấu trong đoạn được nhận là tiếng Anh không đi qua quy tắc tiếng Việt. Lớp tiếng Anh giảm 0,03 điểm F1 so với v3 trên cùng holdout, trong khoảng tin cậy; trên validation hai phiên bản bằng nhau.
 
-**Tài liệu tải lên.** `/extract` nhận TXT (UTF-8/UTF-16), DOCX (python-docx: đoạn, bảng, header/footer theo thứ tự) và PDF có lớp chữ (pypdf, theo trang), tối đa 10 MB, 50 trang, 200.000 ký tự. Định dạng được nhận dạng bằng magic bytes. Tệp có mật khẩu, hỏng, `.doc` đời cũ, PDF không có chữ bị từ chối kèm lý do. Khi so ba thư viện trên PDF tiếng Việt, pypdf giữ hàng của bảng tốt nhất; cả ba đều tách rời dấu khi font của PDF thiếu ký tự dựng sẵn, nên ứng dụng phát hiện và cảnh báo trường hợp này. Phạm vi MVP là che trên văn bản trích xuất; xuất lại DOCX/PDF đã che và OCR là giai đoạn sau.
+**Tài liệu tải lên.** `/extract` nhận TXT (UTF-8/UTF-16), DOCX (python-docx: đoạn, bảng, header/footer theo thứ tự) và PDF có lớp chữ (pypdf, theo trang), tối đa 10 MB, 50 trang, 200.000 ký tự. Định dạng được nhận dạng bằng magic bytes. Tệp có mật khẩu, hỏng, `.doc` đời cũ, PDF không có chữ bị từ chối kèm lý do. Khi so ba thư viện trên PDF tiếng Việt, pypdf giữ hàng của bảng tốt nhất; cả ba đều tách rời dấu khi font của PDF thiếu ký tự dựng sẵn, nên ứng dụng phát hiện và cảnh báo trường hợp này. Ở v4, phạm vi là che trên văn bản trích xuất; xuất lại DOCX/PDF và OCR được thêm ở v4.1 (mục 11).
 
-## 11. Giới hạn và hướng phát triển
+## 11. Bổ sung v4.1: văn bản trộn, địa chỉ, xuất tệp gốc, OCR
 
-- Dữ liệu tiếng Anh là synthetic từ một nguồn; tập tiếng Việt nhỏ và do một tác giả AI viết. Chưa đo trên văn bản thật.
-- Chưa nhận diện địa chỉ, ngày sinh, mật khẩu, mã OTP. Dãy số có đầu số di động hợp lệ (ví dụ mật khẩu wifi) có thể bị nhận nhầm là số điện thoại.
-- Tên tiếng Anh trong đoạn tiếng Việt, tên không dấu và tên viết thường dễ bị bỏ sót.
-- Chỉ che trên văn bản trích xuất; chưa có OCR, chưa xuất lại DOCX/PDF giữ bố cục.
+**Quy trình.** Vì tập test v1 đã được xem sau khi chấm v4, v4.1 bắt đầu bằng việc viết dữ liệu mới **trước** khi sửa quy tắc: hai tập dev (`mixed_dev_v1` 30 văn bản, `vi_dev_v2` 20 văn bản có địa chỉ) và hai tập test lớn hơn (`vi_test_v2` 380 văn bản, 398 thực thể; `mixed_test_v2` 160 văn bản, 250 thực thể). Cả bốn được khóa bằng manifest (`build_eval_sets.py --check`). Quy tắc chỉ chỉnh trên ba tập dev; tập test v2 chấm một lần ở cuối. Tổng dữ liệu đánh giá viết tay: 507 văn bản tiếng Việt và 200 văn bản trộn.
+
+**Thay đổi trong engine.**
+
+- *Văn bản trộn:* quy tắc tên tiếng Việt chạy trên mọi đoạn (ở đoạn tiếng Anh chỉ mẫu chắc chắn: nhãn trường, họ phổ biến, tên viết hoa toàn bộ); thêm tên sau lời chào và tag (`Hi`, `Thanks`, `Gửi`, `Cảm ơn`, `@tên`); giữ tên nước ngoài của model tiếng Anh trong đoạn tiếng Việt nếu tên không có âm tiết tiếng Việt; email được bắt bằng regex trong đoạn không phải tiếng Anh.
+- *Địa chỉ (`ADDRESS`, nhãn thứ tám):* `addresses.py` bắt đầu từ từ gợi ý ("Địa chỉ:", "giao tới", "ở") hoặc từ đơn vị (số, tầng, phòng, ngõ, hẻm, chung cư, block…), nối các phần cách bởi dấu phẩy khi mỗi phần có dạng địa chỉ, cần từ hành chính hoặc tên đường, và loại ngày tháng ("15 Oct 2024", "3 tháng 2" chỉ hợp lệ khi là tên đường). Ưu tiên trong giải quyết chồng lấn: sau PHONE, trước PERSON. Kiểu che một phần giữ lại thành phần cuối (tỉnh/quận).
+- *Họ không dấu trùng từ thường* ("La", "Ly") chỉ được tính khi tên có dấu, để "La Romana" không bị nhận là tên.
+- Lớp tiếng Anh không đổi; trên validation, F1 Cân bằng 98,57% so với 98,58% của v3.
+
+**Kết quả trên tập test v2 (chấm một lần, Cân bằng, bootstrap 1.000 lần theo văn bản):**
+
+| Tập | v4 | v4.1 | CI 95% v4.1 | Tên người v4 → v4.1 | Chưa che hết (v4.1) |
+|---|---:|---:|---:|---:|---:|
+| Tiếng Việt · test v2 | 85,24% | **91,26%** | 88,40–93,49% | 87,20% → 89,22% | 47/398 |
+| Trộn Việt – Anh · test v2 | 58,98% | **82,30%** | 77,27–86,75% | 53,29% → 82,25% | 58/250 |
+| Tiếng Anh · holdout v3 (hồi quy) | 98,61% | 98,64% | 98,32–98,92% | – | 76/5.433 |
+
+Precision giữ cao (94,9% tiếng Việt, 92,1% trộn); lỗi chủ yếu là bỏ sót. Địa chỉ đạt F1 84,6% trên tiếng Việt nhưng chỉ 44,4% trên văn bản trộn, nơi địa chỉ thường không có số nhà hoặc từ gợi ý. Trên ba tập dev, F1 đạt 97,5–97,9%; khoảng cách 6–15 điểm so với test cho thấy quy tắc khớp với tập dev hơn mức tổng quát, và đó là lý do cần tập test viết trước. Số liệu so sánh: [`reports/vi/v4_1_test_v2.json`](../reports/vi/v4_1_test_v2.json).
+
+**Model tiếng Việt, lần thử thứ hai.** Bộ sinh dữ liệu thêm mẫu tên trước dấu câu và trợ từ, tên không danh xưng và từ viết hoa không phải tên; model train lại 30.000 văn bản, 4 epoch. F1 trên tập tổng hợp 99,9% nhưng trên dev vẫn thấp hơn quy tắc (tên người: 0,935 so với 0,966; 0,889 so với 0,941; 0,879 so với 0,969). Lỗi điển hình: giữ lời chào trong tên ("Hey Trang"), coi từ mở câu là tên ("Lưu ý"), coi tên đường là tên người. Model tiếp tục không được dùng ([kết quả](../reports/vi/model_experiment.json)).
+
+**Xuất tệp gốc đã che.** `/export` nhận văn bản đã rà soát kèm tệp gốc, trích xuất lại để chắc hai bên khớp, rồi:
+
+- DOCX: thay mọi lần xuất hiện của giá trị đã chọn ngay trong các run của đoạn văn, bảng, header, footer, chú thích và text box, giữ định dạng; xóa metadata; từ chối tệp còn track changes hoặc bình luận.
+- PDF: vẽ từng trang thành ảnh 150 DPI, tô đen vị trí tìm được qua lớp chữ PDFium, ghép thành PDF chỉ có ảnh. Cách này loại bỏ toàn bộ lớp chữ, metadata, liên kết và đính kèm, đổi lại tệp không tìm kiếm được. So sánh với redaction trên content stream (PyMuPDF, giấy phép AGPL) và ô đen vẽ đè (không an toàn) có trong [ghi chú nghiên cứu](research/pdf_redaction.md).
+- Sau khi tạo, server đọc lại kết quả; còn sót giá trị thì trả `EXPORT_INCOMPLETE` thay vì tệp.
+
+**OCR.** PDF không có lớp chữ được vẽ ở 300 DPI và đọc bằng Tesseract (`vie+eng`) nếu máy đã cài; OCR là tùy chọn, tối đa 20 trang, kèm cảnh báo rằng chữ có thể bị đọc sai. Bản scan chỉ xuất được `.txt`.
+
+**Giao diện.** Nhãn "Địa chỉ" có màu riêng; nút tải DOCX/PDF đã che; trên màn hình hẹp, danh sách vùng thành bảng trượt từ dưới lên với nút mở/thu gọn. Kiểm thử E2E chạy axe-core với chuẩn WCAG 2.1 A/AA trên trang trống, trang rà soát, bản đã che, màn hình điện thoại và trang Đánh giá; lỗi tương phản của nhãn tên người và số điện thoại đã được sửa (màu chữ đậm hơn, tỉ lệ ≥ 5:1).
+
+## 12. Giới hạn và hướng phát triển
+
+- Dữ liệu tiếng Anh là synthetic từ một nguồn; các tập tiếng Việt do một tác giả AI viết, cùng tác giả với quy tắc. Chưa đo trên văn bản thật.
+- Tên người trong tin nhắn trộn (recall 73%) và địa chỉ không có số nhà vẫn là lỗi chính. Chưa nhận diện ngày sinh, mật khẩu, mã OTP, địa chỉ nước ngoài.
+- PDF xuất dạng ảnh không che được chữ nằm sẵn trong ảnh; bản scan chỉ xuất được `.txt`.
 - Lớp tiếng Anh chỉ 2 seed; PERSON vẫn là nguồn lỗi chính.
 
-Hướng phát triển, theo thứ tự: xử lý tên tiếng Anh và tên không dấu trong đoạn trộn (cần một tập dev trộn mới, vì tập test trộn đã được xem); gán nhãn văn bản tiếng Việt thật để có tập đánh giá độc lập; model tiếng Việt với dữ liệu đa dạng hơn; nhận diện địa chỉ; OCR offline (Tesseract + gói tiếng Việt); xuất DOCX đã che. Mọi cải tiến cần tập đánh giá mới, vì các tập hiện tại đã được dùng. Người dùng vẫn cần tự rà soát kết quả trước khi chia sẻ.
+Hướng phát triển: gán nhãn văn bản tiếng Việt thật để có tập đánh giá độc lập với tác giả quy tắc; model tiếng Việt học từ dữ liệu thật thay vì mẫu tổng hợp; dùng vị trí chữ của OCR để xuất PDF scan đã che. Các tập test v2 nay cũng đã được xem, nên cải tiến tiếp theo cần tập test mới. Người dùng vẫn cần tự rà soát kết quả trước khi chia sẻ.

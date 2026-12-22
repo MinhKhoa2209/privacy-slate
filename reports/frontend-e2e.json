@@ -130,12 +130,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1804,
+                  "duration": 2012,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-22T07:54:45.493Z",
+                  "startTime": "2026-12-22T08:45:00.530Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -145,7 +145,7 @@
           ],
           "id": "b163ed09f68681248ada-c525dcf55786dfe9d8cf",
           "file": "workspace.spec.ts",
-          "line": 14,
+          "line": 15,
           "column": 1
         },
         {
@@ -164,12 +164,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1176,
+                  "duration": 1205,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-22T07:54:47.932Z",
+                  "startTime": "2026-12-22T08:45:03.244Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -179,7 +179,7 @@
           ],
           "id": "b163ed09f68681248ada-8c22015340a2121feaeb",
           "file": "workspace.spec.ts",
-          "line": 67,
+          "line": 68,
           "column": 1
         },
         {
@@ -198,12 +198,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1603,
+                  "duration": 1662,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-22T07:54:49.128Z",
+                  "startTime": "2026-12-22T08:45:04.468Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -213,7 +213,7 @@
           ],
           "id": "b163ed09f68681248ada-a490609dd13fbca98273",
           "file": "workspace.spec.ts",
-          "line": 74,
+          "line": 75,
           "column": 1
         },
         {
@@ -232,12 +232,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 664,
+                  "duration": 693,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-22T07:54:50.749Z",
+                  "startTime": "2026-12-22T08:45:06.145Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -247,7 +247,75 @@
           ],
           "id": "b163ed09f68681248ada-5e42df5cc03095a66e4a",
           "file": "workspace.spec.ts",
-          "line": 99,
+          "line": 110,
+          "column": 1
+        },
+        {
+          "title": "accessibility: no serious or critical axe violations on the main screens",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 40000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3917,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T08:45:06.849Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b163ed09f68681248ada-66cf469bd879e2e9b237",
+          "file": "workspace.spec.ts",
+          "line": 119,
+          "column": 1
+        },
+        {
+          "title": "mobile: the inspector is a bottom sheet that opens on demand",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 40000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 773,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T08:45:10.780Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b163ed09f68681248ada-dab75e649bbbfe7ae87b",
+          "file": "workspace.spec.ts",
+          "line": 139,
           "column": 1
         },
         {
@@ -266,12 +334,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1630,
+                  "duration": 1578,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-22T07:54:51.421Z",
+                  "startTime": "2026-12-22T08:45:11.562Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -281,7 +349,7 @@
           ],
           "id": "b163ed09f68681248ada-c02dbb5e4916c97bc432",
           "file": "workspace.spec.ts",
-          "line": 108,
+          "line": 150,
           "column": 1
         }
       ]
@@ -289,9 +357,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-22T07:54:41.617Z",
-    "duration": 11610.714,
-    "expected": 5,
+    "startTime": "2026-12-22T08:44:57.456Z",
+    "duration": 15811.337,
+    "expected": 7,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0

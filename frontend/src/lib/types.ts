@@ -1,4 +1,4 @@
-export type Label = 'PERSON' | 'EMAIL' | 'PHONE' | 'NATIONAL_ID' | 'TAX_ID' | 'PASSPORT' | 'BANK_ACCOUNT';
+export type Label = 'PERSON' | 'EMAIL' | 'PHONE' | 'ADDRESS' | 'NATIONAL_ID' | 'TAX_ID' | 'PASSPORT' | 'BANK_ACCOUNT';
 export type Sensitivity = 'balanced' | 'recall' | 'precision';
 export type MaskStyle = 'placeholder' | 'partial' | 'surrogate';
 export type Language = 'vi' | 'en' | 'mixed';
@@ -24,8 +24,8 @@ export interface EvaluationData {
   experiments: { rows: { exp: string; variant: string; f1: number; f1_std: number; seeds: number }[]; decisions: { component: string; kept: boolean; f1_gain: number }[] };
   dataset_manifest: { repository: string; revision: string; license_from_dataset_card: string } | null;
 }
-export const labels: Label[] = ['PERSON', 'EMAIL', 'PHONE', 'NATIONAL_ID', 'TAX_ID', 'PASSPORT', 'BANK_ACCOUNT'];
-export const labelNames: Record<Label, string> = { PERSON: 'Tên người', EMAIL: 'Email', PHONE: 'Số điện thoại', NATIONAL_ID: 'CCCD/CMND', TAX_ID: 'Mã số thuế', PASSPORT: 'Hộ chiếu', BANK_ACCOUNT: 'Số tài khoản' };
+export const labels: Label[] = ['PERSON', 'EMAIL', 'PHONE', 'ADDRESS', 'NATIONAL_ID', 'TAX_ID', 'PASSPORT', 'BANK_ACCOUNT'];
+export const labelNames: Record<Label, string> = { PERSON: 'Tên người', EMAIL: 'Email', PHONE: 'Số điện thoại', ADDRESS: 'Địa chỉ', NATIONAL_ID: 'CCCD/CMND', TAX_ID: 'Mã số thuế', PASSPORT: 'Hộ chiếu', BANK_ACCOUNT: 'Số tài khoản' };
 export const sensitivityNames: Record<Sensitivity, string> = { recall: 'Che đủ nhất', balanced: 'Cân bằng', precision: 'Ít nhầm nhất' };
 export const sensitivityHints: Record<Sensitivity, string> = { recall: 'Bắt thêm tên và số dựa vào ngữ cảnh. Dễ đánh dấu nhầm hơn.', balanced: 'Mặc định, đã chọn trên tập validation.', precision: 'Chỉ giữ vùng có bằng chứng mạnh. Dễ bỏ sót hơn.' };
 export const styleNames: Record<MaskStyle, string> = { placeholder: 'Nhãn thay thế [PERSON_1]', partial: 'Che một phần', surrogate: 'Giá trị giả' };

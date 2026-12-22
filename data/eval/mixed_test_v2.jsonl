@@ -1,0 +1,160 @@
+{"uid": "d6fad4619fdf203c", "text": "Hi Linh, please send me the final deck trước 5pm nhé. Thanks!", "entities": [{"start": 3, "end": 7, "label": "PERSON"}]}
+{"uid": "d4286146f82afac0", "text": "Meeting recap: anh Quang present phần budget, Jennifer Lopez bên client hỏi về timeline.", "entities": [{"start": 19, "end": 24, "label": "PERSON"}, {"start": 46, "end": 60, "label": "PERSON"}]}
+{"uid": "67b91ba5a42eb4b3", "text": "Contact: Tran Duc Anh | anh.tran@innova.vn | +84 912 778 341", "entities": [{"start": 9, "end": 21, "label": "PERSON"}, {"start": 24, "end": 42, "label": "EMAIL"}, {"start": 45, "end": 60, "label": "PHONE"}]}
+{"uid": "d2141b6b34040a3c", "text": "Gửi Mr. Harris, bên em đã nhận được PO.", "entities": [{"start": 8, "end": 14, "label": "PERSON"}]}
+{"uid": "d862a88029802466", "text": "Delivery to 45 Le Thanh Ton, Ben Nghe Ward, District 1, HCMC. Recipient: Hoang Minh Tri.", "entities": [{"start": 12, "end": 60, "label": "ADDRESS"}, {"start": 73, "end": 87, "label": "PERSON"}]}
+{"uid": "2b1919d7f54ca001", "text": "Hey Duc, cho mình xin link Figma với, Sarah cần gấp.", "entities": [{"start": 4, "end": 7, "label": "PERSON"}, {"start": 38, "end": 43, "label": "PERSON"}]}
+{"uid": "69d4aa727d4fd0e2", "text": "Interview schedule: Pham Bao Ngoc 9am, Lucas Martin 10am, Le Quynh Anh 2pm.", "entities": [{"start": 20, "end": 33, "label": "PERSON"}, {"start": 39, "end": 51, "label": "PERSON"}, {"start": 58, "end": 70, "label": "PERSON"}]}
+{"uid": "94c5f74479f51a17", "text": "Thanks Huyen for the warm welcome! Văn phòng đẹp quá.", "entities": [{"start": 7, "end": 12, "label": "PERSON"}]}
+{"uid": "459c288e4769bdf3", "text": "Please confirm your passport number C6677889 before booking.", "entities": [{"start": 36, "end": 44, "label": "PASSPORT"}]}
+{"uid": "13f017bcf4152066", "text": "@Tâm ơi, client Robert Fox muốn call lúc 8h tối nay.", "entities": [{"start": 1, "end": 4, "label": "PERSON"}, {"start": 16, "end": 26, "label": "PERSON"}]}
+{"uid": "410e355188bcb595", "text": "Bank details: account no. 0071003344556, Vietcombank, beneficiary Nguyen Hoang Nam.", "entities": [{"start": 26, "end": 39, "label": "BANK_ACCOUNT"}, {"start": 66, "end": 82, "label": "PERSON"}]}
+{"uid": "688d5ca8c3fc98bb", "text": "The workshop is at Dreamplex, 21 Nguyen Trung Ngan, District 1. Gửi xe ở tầng hầm.", "entities": [{"start": 19, "end": 62, "label": "ADDRESS"}]}
+{"uid": "14dd387eb6e5752f", "text": "Speaker: Dr. Le Thi Thu Huong, Đại học Quốc gia Hà Nội.", "entities": [{"start": 13, "end": 29, "label": "PERSON"}]}
+{"uid": "ac1ec585a3a9d14a", "text": "Cảm ơn Jack đã support bạn Mai trong sprint vừa rồi.", "entities": [{"start": 7, "end": 11, "label": "PERSON"}, {"start": 27, "end": 30, "label": "PERSON"}]}
+{"uid": "976312043b33f082", "text": "Our accountant Do Thi Hong Nhung will issue the VAT invoice, MST 0315544332.", "entities": [{"start": 15, "end": 32, "label": "PERSON"}, {"start": 65, "end": 75, "label": "TAX_ID"}]}
+{"uid": "26d870e24db90948", "text": "FYI: Kevin nghỉ phép tuần sau, mọi việc liên hệ Thanh.", "entities": [{"start": 5, "end": 10, "label": "PERSON"}, {"start": 48, "end": 53, "label": "PERSON"}]}
+{"uid": "1b8ddde4203155cc", "text": "Please reply to support@app-viet.io nếu có lỗi khi đăng nhập.", "entities": [{"start": 16, "end": 35, "label": "EMAIL"}]}
+{"uid": "0557822e70b1ce4c", "text": "Guest list: Anna Lee, Bui Van Thanh, Carlos Diaz, Duong My Linh.", "entities": [{"start": 12, "end": 20, "label": "PERSON"}, {"start": 22, "end": 35, "label": "PERSON"}, {"start": 37, "end": 48, "label": "PERSON"}, {"start": 50, "end": 63, "label": "PERSON"}]}
+{"uid": "5c8818680e0ed567", "text": "Weekend này team đi hiking ở Bà Đen, ai đi thì inbox Tuấn.", "entities": [{"start": 53, "end": 57, "label": "PERSON"}]}
+{"uid": "b061ffa768cf2cad", "text": "Patient Hoang Thi Kim was referred by Dr. Michael Chen from FV Hospital.", "entities": [{"start": 8, "end": 21, "label": "PERSON"}, {"start": 42, "end": 54, "label": "PERSON"}]}
+{"uid": "890fb754276bf6ba", "text": "Order #VN-88231 đã giao cho shipper Ha Van Tien, hotline 1900 6092.", "entities": [{"start": 36, "end": 47, "label": "PERSON"}, {"start": 57, "end": 66, "label": "PHONE"}]}
+{"uid": "23638cb3c4f0a619", "text": "Dear team, please welcome Natalie Brooks, our new HR Business Partner.", "entities": [{"start": 26, "end": 40, "label": "PERSON"}]}
+{"uid": "789675a749c80cd3", "text": "Mình gửi CV của bạn Nguyen Phuong Thao cho anh David review nhé.", "entities": [{"start": 20, "end": 38, "label": "PERSON"}, {"start": 47, "end": 52, "label": "PERSON"}]}
+{"uid": "ab04b5b916cbdec4", "text": "Venue: GEM Center, 8 Nguyen Binh Khiem, Da Kao, District 1. Dress code: smart casual.", "entities": [{"start": 7, "end": 58, "label": "ADDRESS"}]}
+{"uid": "a866cedae1ca6c7d", "text": "Ping Hai để lấy access vào server staging.", "entities": [{"start": 5, "end": 8, "label": "PERSON"}]}
+{"uid": "fb5111f824bf7cb2", "text": "Customer Vo Thanh Son complained about late delivery, SĐT 0938 221 007.", "entities": [{"start": 9, "end": 21, "label": "PERSON"}, {"start": 58, "end": 70, "label": "PHONE"}]}
+{"uid": "77346b56052204ef", "text": "Emily và Phúc sẽ co-lead dự án mobile app.", "entities": [{"start": 0, "end": 5, "label": "PERSON"}, {"start": 9, "end": 13, "label": "PERSON"}]}
+{"uid": "cba2dc34bf55eb6d", "text": "Ticket assigned to Le Minh Hoang. Priority: High.", "entities": [{"start": 19, "end": 32, "label": "PERSON"}]}
+{"uid": "941cec3c3b79f922", "text": "Shout-out to Chloe vì đã fix bug production lúc 2 giờ sáng!", "entities": [{"start": 13, "end": 18, "label": "PERSON"}]}
+{"uid": "8ba948bb8e15e9de", "text": "Nhờ Lisa book phòng họp lớn cho buổi demo với Mr. Tanaka bên Nhật.", "entities": [{"start": 4, "end": 8, "label": "PERSON"}, {"start": 50, "end": 56, "label": "PERSON"}]}
+{"uid": "27ad971b242e0c0a", "text": "Landlord: Nguyen Van Phuc, address: 12A Tran Quoc Thao, Ward 7, District 3.", "entities": [{"start": 10, "end": 25, "label": "PERSON"}, {"start": 36, "end": 74, "label": "ADDRESS"}]}
+{"uid": "3d9226e76a14447d", "text": "Q4 revenue tăng 18%, chi tiết xem dashboard.", "entities": []}
+{"uid": "e312cb6626724245", "text": "Hello Bảo Anh, your package has arrived at the front desk.", "entities": [{"start": 6, "end": 13, "label": "PERSON"}]}
+{"uid": "642b03d67932abcb", "text": "Driver Sang is waiting at gate 3, plate 51G-778.21.", "entities": [{"start": 7, "end": 11, "label": "PERSON"}]}
+{"uid": "0041fa42c0a45c21", "text": "Please call Mrs. Huong at 0903 667 214 to confirm.", "entities": [{"start": 17, "end": 22, "label": "PERSON"}, {"start": 26, "end": 38, "label": "PHONE"}]}
+{"uid": "ca43226466e881e9", "text": "Referral bonus cho Tran Gia Bao sẽ được trả vào kỳ lương tháng 1.", "entities": [{"start": 19, "end": 31, "label": "PERSON"}]}
+{"uid": "4d0c23af2f4597ed", "text": "Lunch & learn hôm nay: \"Intro to LLMs\" by Andrew Ng... đùa thôi, by Nguyen Khanh Duy.", "entities": [{"start": 42, "end": 51, "label": "PERSON"}, {"start": 68, "end": 84, "label": "PERSON"}]}
+{"uid": "6e896eefdb50eca6", "text": "Gửi Ms. Oanh bảng chấm công tháng 12.", "entities": [{"start": 8, "end": 12, "label": "PERSON"}]}
+{"uid": "126329d957a05933", "text": "Nhắc lại: daily standup lúc 9h15, không trễ nhé mọi người.", "entities": []}
+{"uid": "98389e38d1b66116", "text": "Applicant: Phan Thi Thuy Tien; National ID: 079199012345; Phone: 0899 334 112.", "entities": [{"start": 11, "end": 29, "label": "PERSON"}, {"start": 44, "end": 56, "label": "NATIONAL_ID"}, {"start": 65, "end": 77, "label": "PHONE"}]}
+{"uid": "5ead993721bc6cc4", "text": "Hi all, mình là Gia Huy, intern mới của team Data. Rất vui được làm việc với mọi người!", "entities": [{"start": 16, "end": 23, "label": "PERSON"}]}
+{"uid": "5ad058dddb2dcb90", "text": "Please invoice to Công ty TNHH Sao Mai, tax code 0312233445, 18 Phan Chu Trinh, Hoan Kiem, Hanoi.", "entities": [{"start": 49, "end": 59, "label": "TAX_ID"}, {"start": 61, "end": 96, "label": "ADDRESS"}]}
+{"uid": "c954c45027bead02", "text": "Thanks anh Khôi for the quick review.", "entities": [{"start": 11, "end": 15, "label": "PERSON"}]}
+{"uid": "99aca8c29065d6bc", "text": "Contact our consultant Lena Fischer hoặc chị Ngọc Diệp để biết thêm chi tiết.", "entities": [{"start": 23, "end": 35, "label": "PERSON"}, {"start": 45, "end": 54, "label": "PERSON"}]}
+{"uid": "d73f4d7eec15106a", "text": "The client's CFO, Tran Thi Minh Chau, approved the budget.", "entities": [{"start": 18, "end": 36, "label": "PERSON"}]}
+{"uid": "548f91cd88e6d246", "text": "Bạn Tom hỏi có cần mang laptop đến workshop không.", "entities": [{"start": 4, "end": 7, "label": "PERSON"}]}
+{"uid": "c851e5896ea8045b", "text": "Emergency contact: Le Van Hai (husband), +84 903 112 667.", "entities": [{"start": 19, "end": 29, "label": "PERSON"}, {"start": 41, "end": 56, "label": "PHONE"}]}
+{"uid": "dc5212099f51cc33", "text": "Please do not share the OTP 778201 with anyone.", "entities": []}
+{"uid": "e6febfe6b759f2ae", "text": "Meeting with Mr. Lim... meeting với Mr. Lim Wei Jie lúc 3pm.", "entities": [{"start": 17, "end": 20, "label": "PERSON"}, {"start": 40, "end": 51, "label": "PERSON"}]}
+{"uid": "a514714f21311f15", "text": "Nhóm mình gồm Phuong, Alex, Tùng và Hannah.", "entities": [{"start": 14, "end": 20, "label": "PERSON"}, {"start": 22, "end": 26, "label": "PERSON"}, {"start": 28, "end": 32, "label": "PERSON"}, {"start": 36, "end": 42, "label": "PERSON"}]}
+{"uid": "601e427281391051", "text": "Hotel booking under the name Nguyen Hoang Yen, check-in 24/12.", "entities": [{"start": 29, "end": 45, "label": "PERSON"}]}
+{"uid": "f1be1666d7629b47", "text": "Hey Mark, anh Phát nói server down từ 7h sáng.", "entities": [{"start": 4, "end": 8, "label": "PERSON"}, {"start": 14, "end": 18, "label": "PERSON"}]}
+{"uid": "8ab5c9dd61b29e62", "text": "Mentor: Vu Thanh Huong | Mentee: Daniel Kim", "entities": [{"start": 8, "end": 22, "label": "PERSON"}, {"start": 33, "end": 43, "label": "PERSON"}]}
+{"uid": "088515b0f39ef538", "text": "Our Hanoi office: Floor 9, Capital Tower, 109 Tran Hung Dao, Hoan Kiem. Văn phòng HCM sắp khai trương.", "entities": [{"start": 18, "end": 70, "label": "ADDRESS"}]}
+{"uid": "53927ae1b0d20777", "text": "Reminder: nộp timesheet trước Friday nhé team.", "entities": []}
+{"uid": "40ff270a9646a751", "text": "Shipping label: PHAM VAN DUNG, 0912 556 334, 77 Nguyen Hue, District 1, HCMC", "entities": [{"start": 16, "end": 29, "label": "PERSON"}, {"start": 31, "end": 43, "label": "PHONE"}, {"start": 45, "end": 76, "label": "ADDRESS"}]}
+{"uid": "105b79c554abc7d3", "text": "Cảm ơn Grace và Minh Khang đã tổ chức year-end party.", "entities": [{"start": 7, "end": 12, "label": "PERSON"}, {"start": 16, "end": 26, "label": "PERSON"}]}
+{"uid": "0bc807d9b9b797b1", "text": "Could you ask Hieu to resend the contract? Bản trước thiếu chữ ký.", "entities": [{"start": 14, "end": 18, "label": "PERSON"}]}
+{"uid": "36a19b23436b22cd", "text": "Steve từ team Singapore sẽ join call với chị Lan Anh chiều nay.", "entities": [{"start": 0, "end": 5, "label": "PERSON"}, {"start": 45, "end": 52, "label": "PERSON"}]}
+{"uid": "40f0cdb0113efb11", "text": "Reference letter from Professor Nguyen Van Tuan, Hanoi University of Science and Technology.", "entities": [{"start": 32, "end": 47, "label": "PERSON"}]}
+{"uid": "5d85f5eb48f96d8b", "text": "Pls transfer to STK 1903 6677 8899 00 Techcombank, tên Le Thi Kim Thoa.", "entities": [{"start": 20, "end": 37, "label": "BANK_ACCOUNT"}, {"start": 55, "end": 70, "label": "PERSON"}]}
+{"uid": "e62f627b10964fbf", "text": "Good morning Thuy, báo cáo hôm qua mình đã gửi qua thuy.nguyen@globalcorp.com.", "entities": [{"start": 13, "end": 17, "label": "PERSON"}, {"start": 51, "end": 77, "label": "EMAIL"}]}
+{"uid": "06783c3c16d4d5e1", "text": "Agenda: 1) Intro by Anna 2) Demo by Quoc Viet 3) Q&A.", "entities": [{"start": 20, "end": 24, "label": "PERSON"}, {"start": 36, "end": 45, "label": "PERSON"}]}
+{"uid": "f3347f62841a67c1", "text": "New hire: Bryan Tan, start date 06/01, mentor Nguyễn Thị Hà.", "entities": [{"start": 10, "end": 19, "label": "PERSON"}, {"start": 46, "end": 59, "label": "PERSON"}]}
+{"uid": "c4d3140f60b72f18", "text": "Visa application for Ho Thi My Duyen, passport C1234987.", "entities": [{"start": 21, "end": 36, "label": "PERSON"}, {"start": 47, "end": 55, "label": "PASSPORT"}]}
+{"uid": "6cc089e960a44c63", "text": "Chị Jessica Nguyen bên marketing cần số liệu traffic tháng 12.", "entities": [{"start": 4, "end": 18, "label": "PERSON"}]}
+{"uid": "2e8b65635fe038e0", "text": "Thanks for your order, Kim Ngan! Đơn hàng sẽ được giao trong 2–3 ngày.", "entities": [{"start": 23, "end": 31, "label": "PERSON"}]}
+{"uid": "d462d1a6df7c12bd", "text": "Tenant: Oliver Smith; Unit: Apartment 12B, The Vista, 628C Hanoi Highway, An Phu, Thu Duc City.", "entities": [{"start": 8, "end": 20, "label": "PERSON"}, {"start": 28, "end": 94, "label": "ADDRESS"}]}
+{"uid": "64f2ea0d116593d6", "text": "Họp với investor James Park vào thứ Năm, chuẩn bị deck nhé Long.", "entities": [{"start": 17, "end": 27, "label": "PERSON"}, {"start": 59, "end": 63, "label": "PERSON"}]}
+{"uid": "eee8c4fa99213671", "text": "Customer support: 1800 6262 (free) hoặc help@banhngon.vn.", "entities": [{"start": 18, "end": 27, "label": "PHONE"}, {"start": 40, "end": 56, "label": "EMAIL"}]}
+{"uid": "6104a6ff4ce92412", "text": "@Vy review giúp PR #210 nha, Ryan đã approve rồi.", "entities": [{"start": 1, "end": 3, "label": "PERSON"}, {"start": 29, "end": 33, "label": "PERSON"}]}
+{"uid": "d7982add542123b6", "text": "Doctor's note: patient Dao Van Hung needs rest for 3 days.", "entities": [{"start": 23, "end": 35, "label": "PERSON"}]}
+{"uid": "7d846d7fa9498f1a", "text": "Lịch on-call tuần này: Huy (Mon–Wed), Kelly (Thu–Sun).", "entities": [{"start": 23, "end": 26, "label": "PERSON"}, {"start": 38, "end": 43, "label": "PERSON"}]}
+{"uid": "ee60dfaf66891df4", "text": "Please welcome our new COO, Ms. Phan... welcome Ms. Phan Thanh Hà.", "entities": [{"start": 32, "end": 36, "label": "PERSON"}, {"start": 52, "end": 65, "label": "PERSON"}]}
+{"uid": "f3e65be3c77a5466", "text": "Training room: Room 302, 3rd floor, 25 Ngo Quyen, Hoan Kiem. Bring your laptop.", "entities": [{"start": 15, "end": 59, "label": "ADDRESS"}]}
+{"uid": "e45e5a63fce9d244", "text": "Ghi chú từ Peter: khách hàng Tran Van Long cần bản tiếng Việt của hợp đồng.", "entities": [{"start": 11, "end": 16, "label": "PERSON"}, {"start": 29, "end": 42, "label": "PERSON"}]}
+{"uid": "129cd797f2d4d7c1", "text": "Tôi xác nhận đã nhận đủ hàng. Signed: Doan Minh Quan.", "entities": [{"start": 38, "end": 52, "label": "PERSON"}]}
+{"uid": "a678bff7b86ba8ba", "text": "Hi Mai Linh, could you share the event photos?", "entities": [{"start": 3, "end": 11, "label": "PERSON"}]}
+{"uid": "feacf9a6bdfb8f38", "text": "Team lead Sam nói cuối tuần này deploy production.", "entities": [{"start": 10, "end": 13, "label": "PERSON"}]}
+{"uid": "eaa3c2f87da66d85", "text": "Account manager: Truong Thanh Hai – hai.truong@adsplus.vn – 0935 667 120", "entities": [{"start": 17, "end": 33, "label": "PERSON"}, {"start": 36, "end": 57, "label": "EMAIL"}, {"start": 60, "end": 72, "label": "PHONE"}]}
+{"uid": "54fe61203122209e", "text": "Cảm ơn Henry đã dịch tài liệu sang tiếng Anh.", "entities": [{"start": 7, "end": 12, "label": "PERSON"}]}
+{"uid": "e0501025de5eb47e", "text": "Location: Saigon Centre, District 1. Parking available.", "entities": []}
+{"uid": "ced22777c0dcf2b3", "text": "Please forward this to Ngoc Bich in Accounting.", "entities": [{"start": 23, "end": 32, "label": "PERSON"}]}
+{"uid": "55c9684a8546a105", "text": "Anh Hùng và Mr. Brown... và Mr. Brown sẽ ký biên bản bàn giao.", "entities": [{"start": 4, "end": 8, "label": "PERSON"}, {"start": 16, "end": 21, "label": "PERSON"}, {"start": 32, "end": 37, "label": "PERSON"}]}
+{"uid": "cde6dc455805bc08", "text": "Speaker lineup: Lan Phuong (Grab), David Tran (Shopee), Ho Quang Minh (Tiki).", "entities": [{"start": 16, "end": 26, "label": "PERSON"}, {"start": 35, "end": 45, "label": "PERSON"}, {"start": 56, "end": 69, "label": "PERSON"}]}
+{"uid": "16c17adfd8844781", "text": "Pickup point: Gate 2, Tan Son Nhat Airport, Truong Son, Tan Binh. Driver Phong sẽ cầm biển tên.", "entities": [{"start": 14, "end": 64, "label": "ADDRESS"}, {"start": 73, "end": 78, "label": "PERSON"}]}
+{"uid": "fb8816fab25928b3", "text": "Gửi Laura file excel đã update số liệu.", "entities": [{"start": 4, "end": 9, "label": "PERSON"}]}
+{"uid": "12635b93febbefbf", "text": "Insurance claim for Nguyen Thi Thanh Van, policy no. BV-2026-55123.", "entities": [{"start": 20, "end": 40, "label": "PERSON"}]}
+{"uid": "e318de239980255b", "text": "Kenji said thanks for the dinner, anh ấy rất thích phở.", "entities": [{"start": 0, "end": 5, "label": "PERSON"}]}
+{"uid": "16b75e9ad6629bb3", "text": "Contact HR at hr@cloudnine.vn or call Ms. Trinh... call Ms. Trinh at 0283 990 1122.", "entities": [{"start": 14, "end": 29, "label": "EMAIL"}, {"start": 42, "end": 47, "label": "PERSON"}, {"start": 60, "end": 65, "label": "PERSON"}, {"start": 69, "end": 82, "label": "PHONE"}]}
+{"uid": "2eea3a09425fb103", "text": "Họp với supplier Wang Lei từ Thâm Quyến vào 10h.", "entities": [{"start": 17, "end": 25, "label": "PERSON"}]}
+{"uid": "dc26c1b0ff791e37", "text": "Volunteer list: Thanh Truc, Bao Han, Joshua, Minh Thu.", "entities": [{"start": 16, "end": 26, "label": "PERSON"}, {"start": 28, "end": 35, "label": "PERSON"}, {"start": 37, "end": 43, "label": "PERSON"}, {"start": 45, "end": 53, "label": "PERSON"}]}
+{"uid": "5800bdae7429d9d5", "text": "Prepared by: Le Hoang Anh Thu, Business Analyst.", "entities": [{"start": 13, "end": 29, "label": "PERSON"}]}
+{"uid": "2393abff21f1b49f", "text": "Bạn Rose gửi mình hình CCCD 001302011223 để làm hợp đồng nhé.", "entities": [{"start": 4, "end": 8, "label": "PERSON"}, {"start": 28, "end": 40, "label": "NATIONAL_ID"}]}
+{"uid": "240af1a04e238df9", "text": "Lunch order: Duy phở bò, Ellie bún chả, Trang cơm gà.", "entities": [{"start": 13, "end": 16, "label": "PERSON"}, {"start": 25, "end": 30, "label": "PERSON"}, {"start": 40, "end": 45, "label": "PERSON"}]}
+{"uid": "118edead1c4fe19b", "text": "Please note the new address: 34 Ly Tu Trong, Ben Nghe, District 1.", "entities": [{"start": 29, "end": 65, "label": "ADDRESS"}]}
+{"uid": "61402524b5362af6", "text": "Daily report from Hoai Nam: 120 tickets closed.", "entities": [{"start": 18, "end": 26, "label": "PERSON"}]}
+{"uid": "4136eb9e5f1773e0", "text": "Dear Mr. Vu Quang Hai, please find attached the quotation.", "entities": [{"start": 9, "end": 21, "label": "PERSON"}]}
+{"uid": "effc3331b6b7a411", "text": "Ava ơi, mai em làm remote nhé, có gì nhắn Slack.", "entities": [{"start": 0, "end": 3, "label": "PERSON"}]}
+{"uid": "6289fc932226379d", "text": "Award for Best Employee 2026: Nguyen Thanh Phuong!", "entities": [{"start": 30, "end": 49, "label": "PERSON"}]}
+{"uid": "29e1bb9e154ec6c7", "text": "Cảm ơn mọi người, see you next year!", "entities": []}
+{"uid": "56b6ef084e55574e", "text": "Partner: Max Müller (Berlin) – liên hệ qua max.mueller@partner.de.", "entities": [{"start": 9, "end": 19, "label": "PERSON"}, {"start": 43, "end": 65, "label": "EMAIL"}]}
+{"uid": "4f878857e5f46f81", "text": "Taxi đến sân bay đặt cho Mrs. Wilson... đặt cho Mrs. Wilson lúc 5am.", "entities": [{"start": 30, "end": 36, "label": "PERSON"}, {"start": 53, "end": 59, "label": "PERSON"}]}
+{"uid": "d176a762c04caf7d", "text": "Group leader: Do Hai Yen, phone 0976 554 231.", "entities": [{"start": 14, "end": 24, "label": "PERSON"}, {"start": 32, "end": 44, "label": "PHONE"}]}
+{"uid": "d2547d04948bb901", "text": "Bà Elizabeth hàng xóm mới người Anh rất thân thiện.", "entities": [{"start": 3, "end": 12, "label": "PERSON"}]}
+{"uid": "846f96746496a793", "text": "Owner: Ly Gia Han; Pet: Milo (corgi); Vet: Dr. Pham Quoc Bao.", "entities": [{"start": 7, "end": 17, "label": "PERSON"}, {"start": 47, "end": 60, "label": "PERSON"}]}
+{"uid": "9ec25bb2a504850b", "text": "Nhờ Charlie check lại translation của menu.", "entities": [{"start": 4, "end": 11, "label": "PERSON"}]}
+{"uid": "081e063d66c51677", "text": "Student Tran Khanh Linh has been accepted to the exchange program.", "entities": [{"start": 8, "end": 23, "label": "PERSON"}]}
+{"uid": "89f273df8ebe979b", "text": "CEO Nguyen Thi Phuong Thao phát biểu tại sự kiện.", "entities": [{"start": 4, "end": 26, "label": "PERSON"}]}
+{"uid": "209b7a03cbccf631", "text": "Thanks Viet & Megan for organizing the hackathon.", "entities": [{"start": 7, "end": 11, "label": "PERSON"}, {"start": 14, "end": 19, "label": "PERSON"}]}
+{"uid": "4d6ebd44bed8388a", "text": "Hợp đồng lao động của Kim Ji-woo được gia hạn thêm 1 năm.", "entities": [{"start": 22, "end": 32, "label": "PERSON"}]}
+{"uid": "bb1d47e7247fc908", "text": "Reply to nam.phan@zeta.vn with the signed NDA.", "entities": [{"start": 9, "end": 25, "label": "EMAIL"}]}
+{"uid": "c75e58ac9769bab6", "text": "Mình đang ở cafe ở 62 Hai Ba Trung, Ben Nghe, District 1, Bảo qua nhé.", "entities": [{"start": 19, "end": 56, "label": "ADDRESS"}, {"start": 58, "end": 61, "label": "PERSON"}]}
+{"uid": "8eb3dd4d6fc869a6", "text": "Coach Peter Nguyen sẽ dẫn buổi tập chiều thứ Bảy.", "entities": [{"start": 6, "end": 18, "label": "PERSON"}]}
+{"uid": "285bd402cde8aff5", "text": "Đơn xin nghỉ phép của Le Van Toan đã được approve.", "entities": [{"start": 22, "end": 33, "label": "PERSON"}]}
+{"uid": "2e00b4c9ac82e045", "text": "Tour guide: Minh – English speaking – 0905 112 889.", "entities": [{"start": 12, "end": 16, "label": "PERSON"}, {"start": 38, "end": 50, "label": "PHONE"}]}
+{"uid": "66311000ca2e0044", "text": "Reviewer: Sophia Tran. Status: Changes requested.", "entities": [{"start": 10, "end": 21, "label": "PERSON"}]}
+{"uid": "1e9e986f955a0e76", "text": "Thank-you card gửi tới cô Hanh và thầy George.", "entities": [{"start": 26, "end": 30, "label": "PERSON"}, {"start": 39, "end": 45, "label": "PERSON"}]}
+{"uid": "5a74abbcb08985af", "text": "Customer ID KH-778812, contact person Phan Thi Hoa, email hoa.pt@viettravel.vn.", "entities": [{"start": 38, "end": 50, "label": "PERSON"}, {"start": 58, "end": 78, "label": "EMAIL"}]}
+{"uid": "cfb8e24d02048273", "text": "Project kickoff với Mr. Nakamura... với Mr. Nakamura Kenta ngày 8/1.", "entities": [{"start": 24, "end": 32, "label": "PERSON"}, {"start": 44, "end": 58, "label": "PERSON"}]}
+{"uid": "e1ded72e9c09eb8b", "text": "Bích Ngọc said the wifi password changed to Cafe2027.", "entities": [{"start": 0, "end": 9, "label": "PERSON"}]}
+{"uid": "33fed370abd7f0a4", "text": "Final interview: Ngo Thanh Danh with Olivia Brown (VP Engineering).", "entities": [{"start": 17, "end": 31, "label": "PERSON"}, {"start": 37, "end": 49, "label": "PERSON"}]}
+{"uid": "c987479b0a2e7db9", "text": "Hôm nay office đóng cửa sớm lúc 4pm.", "entities": []}
+{"uid": "2ee2e8137cb7b9ad", "text": "Please contact the receptionist, chị Yến, at ext. 101.", "entities": [{"start": 37, "end": 40, "label": "PERSON"}]}
+{"uid": "9e09e78f8258d039", "text": "Courier Hoang Van Duc delivered to 5th floor, 88 Ly Thuong Kiet, Hoan Kiem, Hanoi.", "entities": [{"start": 8, "end": 21, "label": "PERSON"}, {"start": 35, "end": 81, "label": "ADDRESS"}]}
+{"uid": "152ecdf06ae240cf", "text": "Love you mẹ, cảm ơn mẹ Hoa nhiều nha.", "entities": [{"start": 23, "end": 26, "label": "PERSON"}]}
+{"uid": "f6d8d413e5153b12", "text": "Danh sách speakers: Rachel Wong, Le Minh Chau, Arjun Patel.", "entities": [{"start": 20, "end": 31, "label": "PERSON"}, {"start": 33, "end": 45, "label": "PERSON"}, {"start": 47, "end": 58, "label": "PERSON"}]}
+{"uid": "d7bbb5090d64ef70", "text": "Seller: Do Van Thanh, CCCD 036088004321; Buyer: Jonathan Lee, passport K7788990.", "entities": [{"start": 8, "end": 20, "label": "PERSON"}, {"start": 27, "end": 39, "label": "NATIONAL_ID"}, {"start": 48, "end": 60, "label": "PERSON"}, {"start": 71, "end": 79, "label": "PASSPORT"}]}
+{"uid": "f839db1673deef23", "text": "Ask Tuyet for the key to the storage room.", "entities": [{"start": 4, "end": 9, "label": "PERSON"}]}
+{"uid": "2ba0a1728e9eb9f8", "text": "Mọi người nhớ check email từ Ms. Rachel... từ Ms. Rachel về policy mới.", "entities": [{"start": 33, "end": 39, "label": "PERSON"}, {"start": 50, "end": 56, "label": "PERSON"}]}
+{"uid": "d27b2a44239e33d8", "text": "Kudos to Hoang for closing the deal with Vinamilk!", "entities": [{"start": 9, "end": 14, "label": "PERSON"}]}
+{"uid": "e166aa325b00c1b5", "text": "Birthday party của Lily lúc 7pm thứ Bảy, nhà Khánh.", "entities": [{"start": 19, "end": 23, "label": "PERSON"}, {"start": 45, "end": 50, "label": "PERSON"}]}
+{"uid": "a493f194703ffca2", "text": "Hi Nghia, your Grab driver Tuan is arriving in 3 minutes.", "entities": [{"start": 3, "end": 8, "label": "PERSON"}, {"start": 27, "end": 31, "label": "PERSON"}]}
+{"uid": "efebd01b7f708942", "text": "Notes from Dr. Hoa... notes from Dr. Hoa: uống thuốc sau ăn.", "entities": [{"start": 15, "end": 18, "label": "PERSON"}, {"start": 37, "end": 40, "label": "PERSON"}]}
+{"uid": "9871a7b32ebee777", "text": "Visitor: Liam O'Connor, host: Pham Thanh Tam, badge no. 2231.", "entities": [{"start": 9, "end": 22, "label": "PERSON"}, {"start": 30, "end": 44, "label": "PERSON"}]}
+{"uid": "b6333df8c50e0629", "text": "Gửi lại Julia số tài khoản của công ty: 0021 0001 2345 6 VCB.", "entities": [{"start": 8, "end": 13, "label": "PERSON"}, {"start": 40, "end": 56, "label": "BANK_ACCOUNT"}]}
+{"uid": "08e371c0fb0cbbb6", "text": "Report by Trinh Minh Nhat – Internal use only.", "entities": [{"start": 10, "end": 25, "label": "PERSON"}]}
+{"uid": "1709653e3f182edc", "text": "See you at Toong Coworking, 126 Hoang Hoa Tham, Ba Dinh, Hanoi lúc 2pm.", "entities": [{"start": 11, "end": 62, "label": "ADDRESS"}]}
+{"uid": "a94d177a7d07a4fd", "text": "Thanks Châu and Ben for covering my shift.", "entities": [{"start": 7, "end": 11, "label": "PERSON"}, {"start": 16, "end": 19, "label": "PERSON"}]}
+{"uid": "4b969944bfbc78e2", "text": "Lớp IELTS của thầy Simon chuyển sang tối thứ Ba.", "entities": [{"start": 19, "end": 24, "label": "PERSON"}]}
+{"uid": "9ef20a2f2cbc5cb4", "text": "Owner's phone: 0918 223 554, vui lòng gọi trước khi đến xem nhà.", "entities": [{"start": 15, "end": 27, "label": "PHONE"}]}
+{"uid": "27d053d2868a3cbe", "text": "Client feedback từ Amanda: \"Great job, team!\"", "entities": [{"start": 19, "end": 25, "label": "PERSON"}]}
+{"uid": "1064e4a3418eb09b", "text": "Approved by: Vo Minh Triet, Head of Finance.", "entities": [{"start": 13, "end": 26, "label": "PERSON"}]}
+{"uid": "037eba65af4d2a01", "text": "Lucas và Quynh Nhu sẽ đại diện công ty tại triển lãm.", "entities": [{"start": 0, "end": 5, "label": "PERSON"}, {"start": 9, "end": 18, "label": "PERSON"}]}
+{"uid": "b585ea8e178059a6", "text": "Gửi chú Tư và cô Jane lời chúc Giáng sinh an lành.", "entities": [{"start": 8, "end": 10, "label": "PERSON"}, {"start": 17, "end": 21, "label": "PERSON"}]}
+{"uid": "09ffda4697eb2ef2", "text": "Pls ping Bao Tran khi nào build xong.", "entities": [{"start": 9, "end": 17, "label": "PERSON"}]}
+{"uid": "785e3014ab22ae88", "text": "Event photographer: Nguyen Duy Khanh, portfolio gửi qua khanh.photo@gmail.com.", "entities": [{"start": 20, "end": 36, "label": "PERSON"}, {"start": 56, "end": 77, "label": "EMAIL"}]}
+{"uid": "b37f5ab0d3dafe8e", "text": "Applicant Le Gia Bao requested an interview reschedule.", "entities": [{"start": 10, "end": 20, "label": "PERSON"}]}
+{"uid": "66d54f0f571d99d2", "text": "The quarterly meeting is in Room A, tầng 5.", "entities": []}
+{"uid": "be9be8e2f7e36e71", "text": "Ask Uyen if the printer on floor 4 works.", "entities": [{"start": 4, "end": 8, "label": "PERSON"}]}
+{"uid": "fbc8cd2d033b8138", "text": "Gửi Nathan và Thanh Mai link khảo sát cuối năm.", "entities": [{"start": 4, "end": 10, "label": "PERSON"}, {"start": 14, "end": 23, "label": "PERSON"}]}
+{"uid": "2c2636a58643aa18", "text": "Beneficiary: Pham Quynh Anh; Bank: ACB; Account: 2088 1122 3344.", "entities": [{"start": 13, "end": 27, "label": "PERSON"}, {"start": 49, "end": 63, "label": "BANK_ACCOUNT"}]}
+{"uid": "0e0d8eeb13da831d", "text": "Chị Megan Tran bên HR sẽ gọi bạn trong tuần này.", "entities": [{"start": 4, "end": 14, "label": "PERSON"}]}
+{"uid": "59a952512d007dda", "text": "Thanks Long Vu for the update, mình sẽ follow up với client.", "entities": [{"start": 7, "end": 14, "label": "PERSON"}]}
+{"uid": "7c48e5b578cbf984", "text": "Lịch học của Jason: thứ Hai, Tư, Sáu lúc 6pm.", "entities": [{"start": 13, "end": 18, "label": "PERSON"}]}
+{"uid": "ca0729b9d000ca59", "text": "Office manager: Nguyen Thuy Duong, 0287 300 4455.", "entities": [{"start": 16, "end": 33, "label": "PERSON"}, {"start": 35, "end": 48, "label": "PHONE"}]}
+{"uid": "69f5684c77a6906e", "text": "Cảm ơn Aiden đã chia sẻ tài liệu onboarding.", "entities": [{"start": 7, "end": 12, "label": "PERSON"}]}
+{"uid": "7b6a467d7f446c38", "text": "Signed by Tran Duc Minh on behalf of the company.", "entities": [{"start": 10, "end": 23, "label": "PERSON"}]}
+{"uid": "50d0ff54eb160563", "text": "Hi Khoa, Rebecca wants to move our call to Thursday.", "entities": [{"start": 3, "end": 7, "label": "PERSON"}, {"start": 9, "end": 16, "label": "PERSON"}]}
+{"uid": "e72e86740c210080", "text": "Our new warehouse: Lot C5, Long Hau Industrial Park, Can Giuoc, Long An.", "entities": [{"start": 19, "end": 71, "label": "ADDRESS"}]}

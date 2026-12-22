@@ -1,0 +1,42 @@
+# Tập dev tiếng Việt v2 (địa chỉ và tên khó), chỉ để phát triển quy tắc. Claude soạn thủ công 22/12/2026. Mọi thông tin đều giả.
+# ADDRESS gồm số nhà/tên đường cùng phường/xã, quận/huyện, tỉnh/thành nếu có; không gồm nhãn "Địa chỉ:".
+###
+Địa chỉ: [A:123 Lê Lợi, phường Bến Thành, quận 1, TP. Hồ Chí Minh]
+###
+Giao hàng tới [A:số 8 ngõ 45 phố Hào Nam, Đống Đa, Hà Nội], người nhận [P:Đặng Thu Thảo], SĐT [T:0915 226 314].
+###
+Thường trú: [A:thôn Đông, xã Yên Phong, huyện Yên Phong, tỉnh Bắc Ninh].
+###
+Văn phòng chúng tôi chuyển về [A:tầng 5, 72 Nguyễn Văn Linh, Hải Châu, Đà Nẵng] từ tháng 1.
+###
+Chị [P:Hồng] ở [A:hẻm 12/3 Trần Quang Khải, phường Tân Định, quận 1] nhờ giao buổi chiều.
+###
+Nơi ở hiện tại: [A:Chung cư Sunrise, block B, 23 Nguyễn Hữu Thọ, Tân Hưng, quận 7].
+###
+Khách hàng ở Cần Thơ muốn đổi lịch hẹn sang tuần sau.
+###
+Hội nghị tổ chức tại khách sạn Rex, 141 Nguyễn Huệ.
+###
+ĐC: [A:56/7 Phan Đăng Lưu, P.5, Q. Phú Nhuận]
+###
+Tạm trú tại [A:phòng 302, nhà B4, khu tập thể Kim Liên, Hà Nội].
+###
+Gửi bác [P:Tư] ở [A:ấp 3, xã Tân Thạnh, huyện Thới Lai, Cần Thơ].
+###
+Người nhận: [P:LÊ HOÀNG PHÚC] – [T:0868 990 112] – [A:89 Võ Thị Sáu, Quận 3]
+###
+Shop ở 45 Lý Tự Trọng mở cửa từ 9h.
+###
+Trường THCS Nguyễn Du, đường Nguyễn Du, quận 1 thông báo nghỉ học.
+###
+Anh [P:Vĩnh] chuyển nhà về [A:số 10 đường 3 tháng 2, phường 12, quận 10] rồi.
+###
+Em [P:Hà My] học lớp 2A, bố là anh [P:Quân].
+###
+Địa chỉ công ty: [A:Lô E2a-7, đường D1, Khu Công nghệ cao, TP. Thủ Đức].
+###
+Nhà bà [P:Năm] ở cuối xóm, cạnh chợ.
+###
+Đề nghị gửi hồ sơ về [A:18 Trần Hưng Đạo, Hoàn Kiếm, Hà Nội] trước ngày 31/12.
+###
+Đi thẳng đường Pasteur, rẽ phải vào Lý Tự Trọng là tới.

@@ -2,7 +2,7 @@
 :root {
   --paper: #fafaf7; --surface: #ffffff; --ink: #1c1c1a; --ink-2: #4a4a45; --muted: #6f6e68; --line: #e4e2dc; --line-2: #efede8;
   --accent: #1f5f5b; --accent-ink: #ffffff; --accent-soft: #e5efee; --warn: #8a5a00; --warn-soft: #fbf3e2; --error: #a1302b; --error-soft: #fbeceb;
-  --person: #f4e4c8; --person-line: #a86b14; --email: #dde8f4; --email-line: #2b5f9e; --phone: #e2eedc; --phone-line: #3c7a35; --id: #efe2f0; --id-line: #84468a;
+  --person: #f4e4c8; --person-line: #875410; --email: #dde8f4; --email-line: #2b5f9e; --phone: #e2eedc; --phone-line: #2f6629; --id: #efe2f0; --id-line: #84468a; --address: #f6e0dc; --address-line: #9c3b30;
   --radius: 6px; --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
   font-family: 'Be Vietnam Pro', system-ui, sans-serif; font-size: 15px; line-height: 1.5; color: var(--ink); background: var(--paper);
   font-synthesis: none; -webkit-font-smoothing: antialiased;
@@ -38,6 +38,8 @@ a { color: var(--accent); }
 main { padding: var(--s5); max-width: 1480px; margin: 0 auto; }
 
 /* Controls */
+.btn.wide { width: 100%; justify-content: center; margin-top: var(--s2); }
+.sheet-toggle { display: none; }
 .btn { display: inline-flex; align-items: center; gap: var(--s2); height: 36px; padding: 0 var(--s4); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); font-weight: 500; white-space: nowrap; }
 .btn:hover:not(:disabled) { border-color: #cfccc4; }
 .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
@@ -82,6 +84,7 @@ pre.document-text { font-family: inherit; font-size: 16px; }
 .mark[data-label=PERSON], mark[data-label=PERSON], .swatch[data-label=PERSON], .chip[data-label=PERSON] { --fill: var(--person); --line: var(--person-line); }
 .mark[data-label=EMAIL], mark[data-label=EMAIL], .swatch[data-label=EMAIL], .chip[data-label=EMAIL] { --fill: var(--email); --line: var(--email-line); }
 .mark[data-label=PHONE], mark[data-label=PHONE], .swatch[data-label=PHONE], .chip[data-label=PHONE] { --fill: var(--phone); --line: var(--phone-line); }
+[data-label=ADDRESS] { --fill: var(--address); --line: var(--address-line); }
 [data-label=NATIONAL_ID], [data-label=TAX_ID], [data-label=PASSPORT], [data-label=BANK_ACCOUNT] { --fill: var(--id); --line: var(--id-line); }
 .mark.on { background: var(--fill); box-shadow: inset 0 -2px 0 var(--line); }
 .mark.off { background: none; box-shadow: inset 0 -1px 0 #b9b6ad; text-decoration: line-through; text-decoration-color: #b9b6ad; }
@@ -167,7 +170,13 @@ details.sub { display: grid; gap: var(--s2); }
   .model { font-size: 12px; }
   .desk, .desk.with-inspector { grid-template-columns: minmax(0, 1fr); }
   .document-text { height: 55vh; min-height: 280px; padding: var(--s4); }
-  .inspector { position: static; max-height: none; }
+  /* Inspector becomes a bottom sheet: summary and export stay reachable, the list opens on demand */
+  .desk.with-inspector { padding-bottom: 210px; }
+  .inspector { position: fixed; left: 0; right: 0; bottom: 0; top: auto; z-index: 20; max-height: 78vh; border-radius: 12px 12px 0 0; border-bottom: 0; box-shadow: 0 -6px 24px #1a1a1a1f; }
+  .inspector:not(.expanded) .entity-list { display: none; }
+  .sheet-toggle { display: flex; align-items: center; justify-content: center; gap: var(--s2); width: 100%; min-height: 44px; border-bottom: 1px solid var(--line); font-size: 13px; font-weight: 500; color: var(--ink-2); }
+  .sheet-toggle::before { content: ''; position: absolute; top: 6px; left: 50%; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: var(--line); }
+  .inspector.expanded .sheet-toggle svg { transform: rotate(180deg); }
   .pane-hint { display: none; }
   .doc-actions { width: 100%; }
   .doc-actions .segmented { width: 100%; }

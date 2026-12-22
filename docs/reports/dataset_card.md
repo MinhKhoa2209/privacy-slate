@@ -48,13 +48,19 @@ Sau khi khóa checkpoint và đánh giá test, quan sát được một số ann
 
 Ngày 03/12/2026: reserve thêm 1.000 document cho policy v2, loại UID/group của mọi train/validation/test v1. Tập test trong bảng cũ là test v1, không bị thay đổi. UID và checksum mới: `artifacts/evaluation_manifest.json`; protocol tại `docs/review_2026-12-03.md`.
 
-## Tập đánh giá tiếng Việt (v4)
+## Tập đánh giá tiếng Việt (v4, v4.1)
 
 | Tập | Văn bản | Thực thể | Vai trò |
 |---|---:|---:|---|
-| `data/eval/vi_dev_v1` | 40 | 45 | Phát triển quy tắc tiếng Việt và quyết định có dùng model tiếng Việt hay không |
-| `data/eval/vi_test_v1` | 127 | 165 | Kiểm tra cuối, chấm sau khi chốt quy tắc |
-| `data/eval/mixed_test_v1` | 40 | 71 | Kiểm tra cuối cho văn bản trộn Việt – Anh |
+| `data/eval/vi_dev_v1` | 40 | 45 | Dev v4: phát triển quy tắc, quyết định có dùng model tiếng Việt |
+| `data/eval/vi_dev_v2` | 20 | 23 | Dev v4.1, có nhãn địa chỉ |
+| `data/eval/mixed_dev_v1` | 30 | 41 | Dev v4.1 cho văn bản trộn |
+| `data/eval/vi_test_v2` | 380 | 398 | Test v4.1, viết và khóa trước khi chỉnh, chấm một lần |
+| `data/eval/mixed_test_v2` | 160 | 250 | Test v4.1 cho văn bản trộn, cùng quy trình |
+| `data/eval/vi_test_v1` | 127 | 165 | Test v4; đã xem sau khi chấm, nay là kiểm tra hồi quy (không có nhãn địa chỉ) |
+| `data/eval/mixed_test_v1` | 40 | 71 | Test trộn v4; đã xem, nay là kiểm tra hồi quy |
+
+Tổng tập đánh giá tiếng Việt: 507 văn bản (127 + 380); văn bản trộn: 200 (40 + 160). Nhãn `ADDRESS` (đánh dấu `[A:…]` trong `.src.txt`) chỉ có ở các tập v2 và dev v4.1: địa chỉ cụ thể đến số nhà, đơn vị, đường hoặc phường/xã; tên tỉnh, thành phố đứng riêng không được gán nhãn.
 
 Nguồn: Claude soạn và gán nhãn thủ công ngày 22/12/2026; mọi tên, số và địa chỉ đều giả. Gồm biểu mẫu, tin nhắn, email, hợp đồng, thông báo, có cả văn bản không dấu, tên viết hoa toàn bộ, tên viết thường và các mồi nhử (tên đường, trường, công ty mang tên người; mã đơn hàng, mã OTP, mật khẩu dạng số). Quy ước nhãn: danh xưng không thuộc PERSON; mọi số điện thoại (cá nhân, cơ quan, hotline) là PHONE; mã, OTP, số đơn hàng không được gán nhãn. Nguồn đánh dấu nằm trong các tệp `.src.txt`; `backend/scripts/vi/build_eval_sets.py --check` kiểm tra JSONL khớp manifest đã khóa.
 

@@ -8,6 +8,7 @@ Overlaps are resolved afterwards by span_resolver.
 """
 import hashlib
 import json
+import re
 from pathlib import Path
 
 from .detectors import candidates_from_doc
@@ -15,7 +16,7 @@ from .entities import Candidate
 from .language import VI_LETTERS, segments as language_segments, summary as language_summary
 from .normalize import normalize
 from .policies import EMAIL, guarded_rules, valid_phone
-from . import postprocess, rules_vi
+from . import addresses, postprocess, rules_vi
 
 ROOT = Path(__file__).resolve().parents[3]
 CONFIG = json.loads((ROOT/'configs/rules.json').read_text(encoding='utf-8'))
@@ -67,8 +68,13 @@ def repair_boundaries(text, spans):
             cut = next((i for i, c in enumerate(value) if c.isdigit() or c in '+('), None)
             if cut is None:
                 continue
-            if cut:
-                s = Candidate(s.start + cut, s.end, s.label, s.detectors)
+            rest = value[cut:]
+            rest = re.split(r'\s[–—|]\s|\s{2,}|\n', rest)[0]
+            stop = next((i for i, c in enumerate(rest) if c.isalpha()), len(rest))  # "0868 990 112 – 89 Võ Thị Sáu"
+            rest = rest[:stop].rstrip(' -–—,;:/')
+            if not any(c.isdigit() for c in rest):
+                continue
+            s = Candidate(s.start + cut, s.start + cut + len(rest), s.label, s.detectors)
         out.append(s)
     return out
 
@@ -103,9 +109,13 @@ def vi_layer(text, sensitivity, vi_nlp=None, segments=None):
     for a, b, lang in segments:  # Vietnamese number shapes count as phones only in vi/mixed paragraphs
         found += [Candidate(c.start + a, c.end + a, c.label, c.detectors)
                   for c in rules_vi.phones(text[a:b], prefix_rule=lang != 'en')]
-    for a, b in vi_parts:
+    for a, b, lang in segments:  # Vietnamese names; in English paragraphs only the strict rules (full names, labels)
         found += [Candidate(c.start + a, c.end + a, c.label, c.detectors)
-                  for c in rules_vi.names(text[a:b], recall=sensitivity == 'recall')]
+                  for c in rules_vi.names(text[a:b], recall=sensitivity == 'recall', strict=lang == 'en')]
+        if lang != 'en':  # the English model misses e-mails inside Vietnamese sentences
+            found += [Candidate(c.start + a, c.end + a, c.label, c.detectors)
+                      for c in guarded_rules(text[a:b]) if c.label == 'EMAIL']
+    found += addresses.detect(text)
     if sensitivity == 'precision':
         found = [c for c in found if c.detectors[0] != 'rule:phone-vn-cue'
                  and not (c.detectors[0] == 'rule:name-vi' and text[c.start:c.end].isascii())]
@@ -130,7 +140,10 @@ def analyze(text, en_nlp=None, vi_nlp=None, sensitivity='balanced'):
         if c.label != 'PERSON':
             return True
         lang = next((lg for a, b, lg in lang_at if a <= c.start < b), 'en')
-        return lang == 'en' or (lang == 'mixed' and not any(ch in VI_LETTERS for ch in t[c.start:c.end].lower()))
+        value = t[c.start:c.end]
+        if lang == 'vi':  # keep foreign names ("Peter Lang") the English model finds inside Vietnamese text
+            return rules_vi.looks_foreign(value)
+        return lang == 'en' or not any(ch in VI_LETTERS for ch in value.lower())
     found = [c for c in en if keep(c)] + vi_layer(t, sensitivity, vi_nlp, segs)
     found = repair_boundaries(t, found)
     mapped = []
@@ -151,5 +164,5 @@ def source_hashes():
     here = Path(__file__).resolve()
     files = [ROOT/'configs/rules.json', ROOT/'configs/v3/person_denylist.json',
              *[here.with_name(n) for n in ['detectors.py', 'policies.py', 'engine.py', 'span_resolver.py', 'postprocess.py',
-                                           'rules_vi.py', 'normalize.py', 'language.py']]]
+                                           'rules_vi.py', 'normalize.py', 'language.py', 'addresses.py']]]
     return {str(p.relative_to(ROOT)).replace('\\', '/'): hashlib.sha256(p.read_bytes()).hexdigest() for p in files}

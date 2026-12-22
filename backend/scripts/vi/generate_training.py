@@ -5,6 +5,7 @@
 Names are built from lists of common surnames, middle and given names written for this project
 (common words, no external dataset). Templates mix forms, chats, emails, notices and contracts,
 with decoys: streets, schools, companies and places named after people, which are NOT labelled.
+Version 2 adds names followed by punctuation and given names without titles.
 Output: data/vi/train.jsonl, data/vi/dev.jsonl and data/vi/manifest.json (git-ignored, rebuilt by the script).
 """
 from _bootstrap import ROOT
@@ -53,6 +54,11 @@ PERSONAL = [  # {N} full name, {G} given name with title before, {F} foreign nam
     'Recruiter {F} sẽ liên hệ bạn {G2} trong tuần này.', 'Cảm ơn {F} đã chia sẻ tại hội thảo.',
     'Hi {F}, chị {G} gửi báo cáo rồi nhé.', 'Meeting với {F} và anh {N} vào thứ Ba.',
     'Ông bà {N} – {N} trân trọng báo tin vui.', 'Thầy {N} dạy Toán lớp 11.', 'Tác giả {N} ra mắt sách mới.',
+    # v2: names followed by punctuation and particles, given names without a title
+    'Gọi cho anh {G} theo số trong danh bạ.', 'Mình chuyển cho {G2} rồi nhé.', 'Liên hệ tổng đài viên {G2} để được hỗ trợ.',
+    'Phụ huynh là chị {G} (mẹ của bé).', 'Người nhận: {N} – kế toán.', 'Nhờ {G2} gửi lại file, cảm ơn.', 'Hỏi {G2} xem đã xong chưa.',
+    'Cảm ơn {G2}!', 'Hi {G2}, mai họp lúc 9h nhé.', 'Báo cáo do {G2} chuẩn bị.', '{G2} ơi, xuống sảnh nhận hàng.',
+    'Ca chiều có {G2} và {G2}.', 'Thanks {F} for the update.', 'Gặp {F} ở sảnh lúc 10h.',
 ]
 DECOYS = [
     'Văn phòng nằm trên đường {S}, {P}.', 'Trường THPT {S} tổ chức lễ khai giảng.', 'Xe buýt số 3 chạy qua {S}.',
@@ -62,6 +68,10 @@ DECOYS = [
     'Mã số thuế của {C} đã được cập nhật.', 'Giao hàng tới số 12 {S}, {P}.', 'Công viên {S} mở cửa từ 5 giờ sáng.',
     'Phường Bến Nghé, quận 1 sẽ cắt điện ngày mai.', 'Hôm nay trời đẹp, mọi người đi dã ngoại nhé.',
     'Mã đơn hàng KH-2026-0142 đã được giao.', 'Xin vui lòng giữ trật tự trong phòng họp.',
+    # v2: capitalised words that are not names
+    'Sinh viên năm cuối nộp đồ án trước 30/6.', 'Tên công ty: {C}.', 'Rẽ phải vào {S} là tới.', 'Đi thẳng đường {S} rồi quẹo trái.',
+    'Hội nghị Khách hàng thường niên tổ chức tại {P}.', 'Phòng Kế toán chuyển lên tầng 5.', 'Ban Giám đốc họp lúc 8h.',
+    'Trung tâm Thương mại {P} mở cửa đến 22h.', 'Kỳ thi Trung học phổ thông Quốc gia sắp diễn ra.',
 ]
 
 
