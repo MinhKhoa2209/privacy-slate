@@ -36,4 +36,6 @@ Chi tiết: [training_evaluation_v3.md](training_evaluation_v3.md).
 
 ## Sử dụng trong engine v4
 
-Model này là lớp tiếng Anh của engine v4 (`privacy-slate-rules-v4`), không thay đổi trọng số hay policy. Trong đoạn được nhận là tiếng Việt, span PERSON của model bị bỏ vì model đọc chữ viết hoa tiếng Việt thành tên; tên người Việt do quy tắc `rules_vi.py` đảm nhận. Kiểm tra hồi quy trên cùng holdout v3: F1 98,61% (Cân bằng), so với 98,64% của v3. Một model PERSON tiếng Việt tự train đã được thử và không được dùng ([kết quả](../../reports/vi/model_experiment.json)).
+Model này là lớp tiếng Anh của engine v4 (`privacy-slate-rules-v4`), không thay đổi trọng số hay policy. Trong đoạn được nhận là tiếng Việt, span PERSON của model bị bỏ vì model đọc chữ viết hoa tiếng Việt thành tên; tên người Việt do quy tắc `rules_vi.py` đảm nhận. Kiểm tra hồi quy trên cùng holdout v3: F1 98,61% (Cân bằng), so với 98,64% của v3. Một model PERSON tiếng Việt tự train đã được thử hai lần và không được dùng ([kết quả](../../reports/vi/model_experiment.json)).
+
+Từ v4.1 (`privacy-slate-rules-v4.1`), trong đoạn tiếng Việt span PERSON của model được giữ khi tên không có âm tiết tiếng Việt (tên nước ngoài trong tin nhắn trộn). Trọng số và policy tiếng Anh không đổi; holdout v3: F1 98,64%.

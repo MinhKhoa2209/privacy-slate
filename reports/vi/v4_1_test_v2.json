@@ -1,0 +1,64 @@
+{
+  "question": "How much did v4.1 change results on text it was never tuned on?",
+  "protocol": "vi_test_v2 (380 docs) and mixed_test_v2 (160 docs) were written and locked by manifest before v4.1 tuning; tuning used only vi_dev_v1, vi_dev_v2 and mixed_dev_v1. Both engines were scored once on the test sets, balanced mode, 1,000 bootstrap resamples by document.",
+  "v4": {
+    "vi_test_v2/all8": {
+      "f1": 0.8524137931034482,
+      "ci95": [
+        0.8210746208621177,
+        0.8813257907411967
+      ],
+      "person_f1": 0.8720173535791758
+    },
+    "vi_test_v2/no_address": {
+      "f1": 0.9021897810218978,
+      "ci95": [
+        0.8738569982085832,
+        0.9284697601668405
+      ],
+      "person_f1": 0.8720173535791758
+    },
+    "mixed_test_v2/all8": {
+      "f1": 0.5898123324396782,
+      "ci95": [
+        0.5235180995475114,
+        0.6506849872773536
+      ],
+      "person_f1": 0.532871972318339
+    },
+    "mixed_test_v2/no_address": {
+      "f1": 0.6145251396648045,
+      "ci95": [
+        0.5486445130193057,
+        0.6728141314815753
+      ],
+      "person_f1": 0.532871972318339
+    }
+  },
+  "v4_1": {
+    "vi_test_v2": {
+      "f1": 0.9126466753585397,
+      "ci95": [
+        0.884020618556701,
+        0.934932837229635
+      ],
+      "person_f1": 0.8922413793103449,
+      "address_f1": 0.8461538461538461
+    },
+    "mixed_test_v2": {
+      "f1": 0.8230088495575221,
+      "ci95": [
+        0.7727171266233767,
+        0.8675314465408805
+      ],
+      "person_f1": 0.8225352112676056,
+      "address_f1": 0.4444444444444444
+    }
+  },
+  "dev_v4_1_micro_f1": {
+    "vi_dev_v1": 0.977,
+    "vi_dev_v2": 0.979,
+    "mixed_dev_v1": 0.975
+  },
+  "reading": "Clear gain on mixed text (PERSON 0.53 -> 0.82) and on Vietnamese (0.85 -> 0.91 with addresses). The gap between dev (~0.98) and test (0.82-0.91) shows the rules fit the dev sets more than they generalise; missed names in mixed chat-style text and addresses without a number remain the main errors."
+}

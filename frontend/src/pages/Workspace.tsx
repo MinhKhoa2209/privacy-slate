@@ -10,7 +10,9 @@ const exampleNames: Record<string, string> = { vi_form: 'Biểu mẫu tiếng Vi
 const warningText = (w: string) => w.startsWith('EMPTY_PAGES:') ? `Trang ${w.split(':')[1].replaceAll(',', ', ')} không có chữ, có thể là ảnh scan. Nội dung các trang này không được kiểm tra.`
   : w === 'DIACRITICS_DETACHED' ? 'Dấu tiếng Việt bị tách rời khỏi chữ (font của PDF thiếu ký tự). Nhận diện tên sẽ kém chính xác; nên dùng bản DOCX nếu có.'
   : w === 'GARBLED_TEXT' ? 'Có nhiều ký tự không đọc được trong bản trích xuất.'
-  : w === 'TEXT_BOXES_SKIPPED' ? 'Tài liệu có text box; nội dung trong text box không được trích xuất.' : w;
+  : w === 'TEXT_BOXES_SKIPPED' ? 'Tài liệu có text box; nội dung trong text box không được kiểm tra (khi tải .docx đã che, các giá trị đã chọn vẫn được thay cả trong text box).'
+  : w === 'OCR_USED' ? 'PDF là bản scan nên chữ được nhận dạng bằng OCR (Tesseract). OCR có thể đọc sai; hãy so với tệp gốc trước khi tin kết quả.'
+  : w === 'OCR_NO_VIETNAMESE' ? 'Tesseract chưa có gói tiếng Việt (vie); dấu tiếng Việt có thể bị đọc sai.' : w;
 
 export function Workspace({ s, health, examples, healthError, refreshHealth }: { s: WorkspaceState; health: Health | null; examples: Example[]; healthError: string; refreshHealth: () => void }) {
   const fileInput = useRef<HTMLInputElement>(null);

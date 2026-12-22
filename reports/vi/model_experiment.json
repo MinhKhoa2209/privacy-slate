@@ -61,5 +61,34 @@
       "label": "PERSON",
       "note": "synthetic; disjoint by construction from the hand-written eval sets in data/eval"
     }
+  },
+  "retry_v4_1": {
+    "question": "Does more varied synthetic data (generator v2: names before punctuation/particles, untitled given names, capitalised non-names) fix the model?",
+    "decided_on": "dev sets only: vi_dev_v1, vi_dev_v2, mixed_dev_v1; test v2 sets untouched",
+    "model_version": "ner-vi-9afec4cfa411",
+    "seed": 1,
+    "epochs": 4,
+    "synthetic_documents": 30000,
+    "synthetic_dev_f1": 0.9992,
+    "dev_person_f1": {
+      "vi_dev_v1": {
+        "rules_only": 0.966,
+        "rules_plus_model": 0.935
+      },
+      "vi_dev_v2": {
+        "rules_only": 0.941,
+        "rules_plus_model": 0.889
+      },
+      "mixed_dev_v1": {
+        "rules_only": 0.969,
+        "rules_plus_model": 0.879
+      }
+    },
+    "typical_errors": [
+      "greeting word kept in the name (\"Hey Trang\", \"Gửi Michael\")",
+      "sentence openers as names (\"Lưu ý\", \"Gia đình\")",
+      "street names (\"Lý Tự Trọng\", \"77 Phan Xích Long\")"
+    ],
+    "decision": "not shipped again: worse than rules on every dev set. The rules stay the Vietnamese PERSON layer; the model remains an experiment script."
   }
 }

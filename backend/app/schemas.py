@@ -17,6 +17,7 @@ class EntityType(str, Enum):
     TAX_ID = 'TAX_ID'
     PASSPORT = 'PASSPORT'
     BANK_ACCOUNT = 'BANK_ACCOUNT'
+    ADDRESS = 'ADDRESS'
 
 
 class Schema(BaseModel):

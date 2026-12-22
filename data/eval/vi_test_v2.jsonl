@@ -1,0 +1,380 @@
+{"uid": "19e3408f2c1078fc", "text": "Kính gửi ông Phan Văn Trị, Ngân hàng xin thông báo khoản vay của ông đã được phê duyệt.", "entities": [{"start": 13, "end": 25, "label": "PERSON"}]}
+{"uid": "a4c179ee8f26c9a6", "text": "Họ tên người nộp: Nguyễn Thị Hằng. Số CCCD: 038192004567. Ngày cấp: 12/08/2021.", "entities": [{"start": 18, "end": 33, "label": "PERSON"}, {"start": 44, "end": 56, "label": "NATIONAL_ID"}]}
+{"uid": "db80afd5753d5d77", "text": "Anh Tuấn Anh ơi, chiều nay em gửi bản vẽ qua mail tuananh.kts@gmail.com nhé.", "entities": [{"start": 4, "end": 12, "label": "PERSON"}, {"start": 50, "end": 71, "label": "EMAIL"}]}
+{"uid": "751071beefc8d8e0", "text": "Lớp 9A1 thông báo: họp phụ huynh lúc 7h30 chủ nhật tại phòng 204.", "entities": []}
+{"uid": "a398b65d9fadffe3", "text": "Liên hệ chị Mai Phương – 0913 448 271 để đặt lịch khám.", "entities": [{"start": 12, "end": 22, "label": "PERSON"}, {"start": 25, "end": 37, "label": "PHONE"}]}
+{"uid": "2209cc4c66346e29", "text": "bạn hoàng ơi cho mình mượn sách toán nhé", "entities": [{"start": 4, "end": 9, "label": "PERSON"}]}
+{"uid": "b9e7486d92c8acdf", "text": "Người nhận: Trương Thị Ngọc Diễm\nSĐT: 0367 228 915\nĐịa chỉ: 27 Hoàng Hoa Thám, phường 6, quận Bình Thạnh, TP.HCM", "entities": [{"start": 12, "end": 32, "label": "PERSON"}, {"start": 38, "end": 50, "label": "PHONE"}, {"start": 60, "end": 112, "label": "ADDRESS"}]}
+{"uid": "5c652c8a30cc65b9", "text": "Mã giảm giá SALE50 áp dụng đến hết ngày 31/12.", "entities": []}
+{"uid": "425a315859235c21", "text": "Bác sĩ Lê Thanh Hải trực cấp cứu tối nay, số máy lẻ 2105.", "entities": [{"start": 7, "end": 19, "label": "PERSON"}]}
+{"uid": "d47a9d38b58c3680", "text": "Tài xế Đinh Văn Lực sẽ đón đoàn lúc 6h tại cổng trường.", "entities": [{"start": 7, "end": 19, "label": "PERSON"}]}
+{"uid": "f33897a701107bf1", "text": "Công ty TNHH Lê Gia tuyển kế toán, nộp hồ sơ tại phòng nhân sự.", "entities": []}
+{"uid": "5d103b0d27bec371", "text": "Em chào cô Hạnh, em là mẹ bé Su, cho em xin phép cho bé nghỉ hôm nay ạ.", "entities": [{"start": 11, "end": 15, "label": "PERSON"}, {"start": 29, "end": 31, "label": "PERSON"}]}
+{"uid": "4ff03ccd6f291f0a", "text": "Số tài khoản nhận học bổng: 0071001234567 (Vietcombank), chủ tài khoản Nguyễn Hữu Phước.", "entities": [{"start": 28, "end": 41, "label": "BANK_ACCOUNT"}, {"start": 71, "end": 87, "label": "PERSON"}]}
+{"uid": "1ffe8eefb83479a8", "text": "Đoàn kiểm tra sẽ làm việc tại UBND phường Tân Phong vào thứ Ba.", "entities": []}
+{"uid": "c0df7ae10745cac0", "text": "cảm ơn Thảo Vy nhiều nha, quà dễ thương lắm", "entities": [{"start": 7, "end": 14, "label": "PERSON"}]}
+{"uid": "1296e50797e93664", "text": "Hồ sơ của ông Quách Văn Toàn thiếu bản sao hộ chiếu số B7766554.", "entities": [{"start": 14, "end": 28, "label": "PERSON"}, {"start": 55, "end": 63, "label": "PASSPORT"}]}
+{"uid": "3cac972a52354e85", "text": "MST doanh nghiệp: 0402233445. Người đại diện: Dương Văn Khánh.", "entities": [{"start": 18, "end": 28, "label": "TAX_ID"}, {"start": 46, "end": 61, "label": "PERSON"}]}
+{"uid": "df60a913d59182aa", "text": "Ghi chú giao hàng: gọi trước 15 phút, số 0975 612 038.", "entities": [{"start": 41, "end": 53, "label": "PHONE"}]}
+{"uid": "1bd23d581d0ba322", "text": "Kết quả xổ số hôm nay: giải đặc biệt 482913.", "entities": []}
+{"uid": "332a598dd1e9ca9c", "text": "Chúc mừng sinh nhật Bảo Ngọc! Chúc em tuổi mới thật nhiều niềm vui.", "entities": [{"start": 20, "end": 28, "label": "PERSON"}]}
+{"uid": "4fe2b912289684fb", "text": "Phòng khám Nha khoa Kim, 212 Nguyễn Trãi, phường 3, quận 5, mở cửa đến 20h.", "entities": [{"start": 25, "end": 58, "label": "ADDRESS"}]}
+{"uid": "5fa4f0b091e5bca2", "text": "Sinh viên Lâm Hoàng Yến (MSSV 20110567) được miễn học phí học kỳ này.", "entities": [{"start": 10, "end": 23, "label": "PERSON"}]}
+{"uid": "0e7cd7bf967f33e0", "text": "Hôm nay đường Lê Duẩn kẹt xe từ sáng.", "entities": []}
+{"uid": "57fff1ce3be341c8", "text": "Xin lỗi anh Hùng, em gửi nhầm file. File đúng đây ạ.", "entities": [{"start": 12, "end": 16, "label": "PERSON"}]}
+{"uid": "90490b877b3eb735", "text": "Ông Vũ Đình Khôi đã nộp đơn khiếu nại về việc mất điện kéo dài.", "entities": [{"start": 4, "end": 16, "label": "PERSON"}]}
+{"uid": "75d0d7cb80a5d58c", "text": "Tổng đài đặt xe: 1900 2096. Email góp ý: gopy@taxinhanh.vn.", "entities": [{"start": 17, "end": 26, "label": "PHONE"}, {"start": 41, "end": 58, "label": "EMAIL"}]}
+{"uid": "bcfc9285b563f814", "text": "Phụ huynh em Nguyễn Minh Khôi vui lòng liên hệ thầy chủ nhiệm.", "entities": [{"start": 13, "end": 29, "label": "PERSON"}]}
+{"uid": "9957febc9a9a73e4", "text": "Thông tin chuyển khoản: STK 19033456789012 – Techcombank – LÊ THỊ THU HÀ", "entities": [{"start": 28, "end": 42, "label": "BANK_ACCOUNT"}, {"start": 59, "end": 72, "label": "PERSON"}]}
+{"uid": "88a1dbb5e94f20be", "text": "Mẹ dặn mua thêm rau và trứng trên đường về.", "entities": []}
+{"uid": "a8c1990d1e0c0d22", "text": "Người bảo hộ: ông Kiều Văn Tâm, quan hệ: bố, điện thoại 0948 223 667.", "entities": [{"start": 18, "end": 30, "label": "PERSON"}, {"start": 56, "end": 68, "label": "PHONE"}]}
+{"uid": "2110cf7f1a662b7f", "text": "Tô Hoài Nam và Tô Hoài Bắc là anh em sinh đôi.", "entities": [{"start": 0, "end": 11, "label": "PERSON"}, {"start": 15, "end": 26, "label": "PERSON"}]}
+{"uid": "2404807b430e5fdb", "text": "Hộ chiếu số C2345678 hết hạn ngày 05/03/2028.", "entities": [{"start": 12, "end": 20, "label": "PASSPORT"}]}
+{"uid": "b1785cc59fee0e17", "text": "chi Lan oi, em gui hoa don qua zalo roi nha", "entities": [{"start": 4, "end": 7, "label": "PERSON"}]}
+{"uid": "825672053c7f9b37", "text": "Thông báo: thang máy tòa A bảo trì từ 9h đến 11h.", "entities": []}
+{"uid": "22baed08b8f6b1a2", "text": "Tôi tên Hồ Thị Bích Liên, hiện đang sinh sống tại 45/12 Nguyễn Văn Cừ, phường An Hòa, quận Ninh Kiều, Cần Thơ.", "entities": [{"start": 8, "end": 24, "label": "PERSON"}, {"start": 50, "end": 109, "label": "ADDRESS"}]}
+{"uid": "eca2de477d63b880", "text": "Cảm ơn quý khách đã sử dụng dịch vụ của Viettel.", "entities": []}
+{"uid": "03a880c076f2153f", "text": "Lịch trực: thứ Hai – anh Quý; thứ Ba – chị Diệu; thứ Tư – anh Thành.", "entities": [{"start": 25, "end": 28, "label": "PERSON"}, {"start": 43, "end": 47, "label": "PERSON"}, {"start": 62, "end": 67, "label": "PERSON"}]}
+{"uid": "2d888bfa25b112be", "text": "CMND số 212345678 do Công an Quảng Ngãi cấp.", "entities": [{"start": 8, "end": 17, "label": "NATIONAL_ID"}]}
+{"uid": "f5eefd495615aeba", "text": "Trung tâm Tiếng Anh ABC, số 5 Thái Hà, Đống Đa, Hà Nội, khai giảng lớp mới 15/1.", "entities": [{"start": 25, "end": 54, "label": "ADDRESS"}]}
+{"uid": "92e5ee9c43a93fdf", "text": "Xe biển số 30A-123.45 đỗ sai quy định.", "entities": []}
+{"uid": "ac33bff30594af35", "text": "Ứng viên Phạm Gia Huy đã xác nhận lịch phỏng vấn qua email huy.phamgia@outlook.com.", "entities": [{"start": 9, "end": 21, "label": "PERSON"}, {"start": 59, "end": 82, "label": "EMAIL"}]}
+{"uid": "208c7fb2a25f5ebd", "text": "nhắn tú giúp mình là mai họp sớm 30 phút", "entities": [{"start": 5, "end": 7, "label": "PERSON"}]}
+{"uid": "c7da34bf565cbb70", "text": "Hôm qua Ngọc Hân có ghé văn phòng, gửi lại tài liệu cho anh Lực.", "entities": [{"start": 8, "end": 16, "label": "PERSON"}, {"start": 60, "end": 63, "label": "PERSON"}]}
+{"uid": "fb22b45990de2b2b", "text": "Sổ hộ khẩu đứng tên ông Trần Văn Bảy, thường trú ấp Mỹ Hòa, xã Mỹ An, huyện Tháp Mười, Đồng Tháp.", "entities": [{"start": 24, "end": 36, "label": "PERSON"}, {"start": 49, "end": 96, "label": "ADDRESS"}]}
+{"uid": "4fa11a79516609fd", "text": "Mã OTP của bạn là 552019. Không chia sẻ mã này cho bất kỳ ai.", "entities": []}
+{"uid": "5de551e92561e5a1", "text": "Khoa Nội thông báo bệnh nhân Lại Văn Sang được xuất viện ngày mai.", "entities": [{"start": 29, "end": 41, "label": "PERSON"}]}
+{"uid": "6263f687f239de40", "text": "Tòa nhà Bitexco nằm ở trung tâm quận 1.", "entities": []}
+{"uid": "b9fc6e58b277150d", "text": "Liên hệ đặt tiệc: 028 3911 2244 hoặc fanpage của nhà hàng.", "entities": [{"start": 18, "end": 31, "label": "PHONE"}]}
+{"uid": "0641b52fca2b44ed", "text": "Gửi chị Kim Oanh, em gửi hợp đồng thuê nhà tại 88 Lê Văn Sỹ, phường 11, quận Phú Nhuận để chị xem.", "entities": [{"start": 8, "end": 16, "label": "PERSON"}, {"start": 47, "end": 86, "label": "ADDRESS"}]}
+{"uid": "6097ca79fa477411", "text": "Ban quản trị chung cư nhắc cư dân đóng phí trước ngày 10.", "entities": []}
+{"uid": "ec1b1d2e97bc182f", "text": "Đề nghị thanh toán cho nhà cung cấp, MST 0313112233, tài khoản 0601000555666 tại BIDV.", "entities": [{"start": 41, "end": 51, "label": "TAX_ID"}, {"start": 63, "end": 76, "label": "BANK_ACCOUNT"}]}
+{"uid": "fdf9781a4f1bce62", "text": "Họ và tên học sinh: Vương Gia Bảo\nLớp: 3C\nPhụ huynh: Vương Thị Lan – 0981 337 029", "entities": [{"start": 20, "end": 33, "label": "PERSON"}, {"start": 53, "end": 66, "label": "PERSON"}, {"start": 69, "end": 81, "label": "PHONE"}]}
+{"uid": "1a9c58caba08c100", "text": "Mình là Nhung, bên phòng marketing, cho mình hỏi về ngân sách quý 1.", "entities": [{"start": 8, "end": 13, "label": "PERSON"}]}
+{"uid": "1c50600fcb4da555", "text": "Đường Phan Xích Long có nhiều quán ăn ngon.", "entities": []}
+{"uid": "e8a3caabd3827d83", "text": "Ông Lục Văn Thành được bầu làm trưởng thôn nhiệm kỳ 2026–2031.", "entities": [{"start": 4, "end": 17, "label": "PERSON"}]}
+{"uid": "443e60be5c53fe13", "text": "Khách hàng Đoàn Thị Mỹ Linh phản ánh đơn hàng giao chậm 3 ngày.", "entities": [{"start": 11, "end": 27, "label": "PERSON"}]}
+{"uid": "6b462f43db38455b", "text": "Hội Cựu chiến binh phường tổ chức gặp mặt cuối năm.", "entities": []}
+{"uid": "fef9d928353a0248", "text": "thầy Đức cho em hỏi bài tập về nhà ạ", "entities": [{"start": 5, "end": 8, "label": "PERSON"}]}
+{"uid": "9d1ef52ef1e4203a", "text": "Nộp hồ sơ online qua tuyensinh@thpt-nguyendu.edu.vn trước 17h ngày 20/6.", "entities": [{"start": 21, "end": 51, "label": "EMAIL"}]}
+{"uid": "e095097c17026a32", "text": "Ca mổ do bác sĩ Phan Thanh Bình thực hiện thành công.", "entities": [{"start": 16, "end": 31, "label": "PERSON"}]}
+{"uid": "39901906c2e399d6", "text": "Số CCCD mới của tôi: 001201009876. Nhờ chị cập nhật vào hồ sơ.", "entities": [{"start": 21, "end": 33, "label": "NATIONAL_ID"}]}
+{"uid": "a15b8911be4effca", "text": "Nhà sách Phương Nam giảm giá 20% toàn bộ sách thiếu nhi.", "entities": []}
+{"uid": "01fed5123dbda913", "text": "Hà Thị Thu – Trưởng phòng Kế toán – 0912 004 556 – thu.ht@hoaphat-group.vn", "entities": [{"start": 0, "end": 10, "label": "PERSON"}, {"start": 36, "end": 48, "label": "PHONE"}, {"start": 51, "end": 74, "label": "EMAIL"}]}
+{"uid": "2e5dc76665dd5991", "text": "Nhờ anh Sơn mở cửa kho lúc 7h giúp em.", "entities": [{"start": 8, "end": 11, "label": "PERSON"}]}
+{"uid": "7c91ccf000a27afa", "text": "Chủ xe: Trịnh Minh Tâm, địa chỉ 12 Lê Hồng Phong, phường Phước Hòa, Nha Trang.", "entities": [{"start": 8, "end": 22, "label": "PERSON"}, {"start": 32, "end": 77, "label": "ADDRESS"}]}
+{"uid": "a9feebb18490f52f", "text": "Giá vàng hôm nay tăng 200.000 đồng/lượng.", "entities": []}
+{"uid": "342f7d8965bbc099", "text": "Lời cảm ơn chân thành gửi tới bà Mạc Thị Lý đã ủng hộ quỹ khuyến học.", "entities": [{"start": 33, "end": 43, "label": "PERSON"}]}
+{"uid": "bcba210196718add", "text": "Bạn Khánh Linh lớp 11A2 đạt giải ba môn Hóa học.", "entities": [{"start": 4, "end": 14, "label": "PERSON"}]}
+{"uid": "856f8f23b34a35ad", "text": "Hẹn gặp ở quán cà phê đầu hẻm, gần chợ Bà Chiểu.", "entities": []}
+{"uid": "7acbd4bdcd7b2b10", "text": "Người thừa kế theo di chúc là ông Hứa Văn Mạnh và bà Hứa Thị Hoa.", "entities": [{"start": 34, "end": 46, "label": "PERSON"}, {"start": 53, "end": 64, "label": "PERSON"}]}
+{"uid": "79a4cd4ead859817", "text": "Số hotline phản ánh: 0243 942 1122.", "entities": [{"start": 21, "end": 34, "label": "PHONE"}]}
+{"uid": "9d6f1b998e9430ff", "text": "Em Thắng ơi, sếp gọi lên phòng họp kìa.", "entities": [{"start": 3, "end": 8, "label": "PERSON"}]}
+{"uid": "a3a4d2fc321e47e5", "text": "TP. Hồ Chí Minh dự báo có mưa lớn vào chiều tối.", "entities": []}
+{"uid": "9b8160df7b0da134", "text": "Hồ sơ vay vốn: Âu Thị Diễm, CCCD 094187006543, thu nhập 15 triệu/tháng.", "entities": [{"start": 15, "end": 26, "label": "PERSON"}, {"start": 33, "end": 45, "label": "NATIONAL_ID"}]}
+{"uid": "d00a8bda7580307f", "text": "Vui lòng phản hồi về cskh@giaohangnhanh.vn nếu có sai sót.", "entities": [{"start": 21, "end": 42, "label": "EMAIL"}]}
+{"uid": "ce0f179b86683ed2", "text": "Bà Tăng Thị Mỹ nhờ chuyển lời tới cháu Tăng Quốc Huy về quê ăn Tết.", "entities": [{"start": 3, "end": 14, "label": "PERSON"}, {"start": 39, "end": 52, "label": "PERSON"}]}
+{"uid": "e2fe884c539f2602", "text": "Khóa học lập trình Python khai giảng thứ Bảy này.", "entities": []}
+{"uid": "6aa5ad9426d11400", "text": "anh nam check lại giúp em số liệu tháng 10 với ạ", "entities": [{"start": 4, "end": 7, "label": "PERSON"}]}
+{"uid": "8ec15f91761b9357", "text": "Trụ sở chính: Tầng 12, tòa nhà Vincom, 72 Lê Thánh Tôn, Bến Nghé, quận 1.", "entities": [{"start": 14, "end": 72, "label": "ADDRESS"}]}
+{"uid": "6888e51f71df14c3", "text": "Bệnh viện Chợ Rẫy tiếp nhận 3 ca cấp cứu trong đêm.", "entities": []}
+{"uid": "ba6646229893c0d3", "text": "Cảm ơn bạn Yến Nhi đã đặt hàng. Đơn hàng sẽ được giao trong 2 ngày.", "entities": [{"start": 11, "end": 18, "label": "PERSON"}]}
+{"uid": "964f8f34356e87e9", "text": "Ông Thái Bá Tân là chủ nhiệm câu lạc bộ thơ của phường.", "entities": [{"start": 4, "end": 15, "label": "PERSON"}]}
+{"uid": "b20310b9c3004350", "text": "Gửi lại số tài khoản để hoàn tiền: 2105 6688 9900 Agribank, tên Phùng Văn Hậu.", "entities": [{"start": 35, "end": 49, "label": "BANK_ACCOUNT"}, {"start": 64, "end": 77, "label": "PERSON"}]}
+{"uid": "056e4284c499099c", "text": "Hôm nay team đi ăn trưa ở nhà hàng Ngon trên đường Pasteur.", "entities": []}
+{"uid": "951b73ebaa3a65c5", "text": "Kính mời chị Đỗ Thị Thanh Xuân tham dự lễ trao giải.", "entities": [{"start": 13, "end": 30, "label": "PERSON"}]}
+{"uid": "51f256e66a674a28", "text": "Mã nhân viên của bạn là NV00231.", "entities": []}
+{"uid": "cfa841d270e2b449", "text": "Số điện thoại mới của bố: 0337 112 908. Con lưu lại nhé.", "entities": [{"start": 26, "end": 38, "label": "PHONE"}]}
+{"uid": "9f7d3a67f2e95868", "text": "Quỹ lớp còn 1.250.000 đồng, thủ quỹ là Minh Châu.", "entities": [{"start": 39, "end": 48, "label": "PERSON"}]}
+{"uid": "1bb6c295132598bc", "text": "Huỳnh Kim Phụng nộp đơn xin nghỉ phép từ 26/12 đến 2/1.", "entities": [{"start": 0, "end": 15, "label": "PERSON"}]}
+{"uid": "88e6a393a469b8b2", "text": "Đại hội cổ đông thường niên diễn ra tại khách sạn Sheraton.", "entities": []}
+{"uid": "80e678d8fb135e48", "text": "Hộ chiếu: N1239876\nQuốc tịch: Việt Nam\nHọ tên: BÙI ANH TUẤN", "entities": [{"start": 10, "end": 18, "label": "PASSPORT"}, {"start": 47, "end": 59, "label": "PERSON"}]}
+{"uid": "c3f26d9f31aa87ec", "text": "Hẹn bạn Dũng 7 giờ tối ở sân bóng gần nhà văn hóa.", "entities": [{"start": 8, "end": 12, "label": "PERSON"}]}
+{"uid": "e32a59a131a96de6", "text": "Anh vui lòng cung cấp mã số thuế cá nhân: 8456712309 để hoàn tất thủ tục.", "entities": [{"start": 42, "end": 52, "label": "TAX_ID"}]}
+{"uid": "1a93de7beb25d5b5", "text": "Thông báo tạm ngưng cấp nước khu vực phường 12 từ 22h.", "entities": []}
+{"uid": "4f65a51fa2f6453e", "text": "Tran trong thong bao: ong Nguyen Van Thang da trung tuyen vi tri ky su phan mem.", "entities": [{"start": 26, "end": 42, "label": "PERSON"}]}
+{"uid": "15d1244086cc6e0b", "text": "Ho ten: Le Thi Ngoc Tram\nSo dien thoai: 0906 778 112\nDia chi: 31 Ton Duc Thang, phuong Ben Nghe, quan 1", "entities": [{"start": 8, "end": 24, "label": "PERSON"}, {"start": 40, "end": 52, "label": "PHONE"}, {"start": 62, "end": 103, "label": "ADDRESS"}]}
+{"uid": "13c020b696a1b6c6", "text": "chi Hoa oi, mai em gui hang qua dia chi 15 Hai Ba Trung, Hoan Kiem, Ha Noi nhe", "entities": [{"start": 4, "end": 7, "label": "PERSON"}, {"start": 40, "end": 74, "label": "ADDRESS"}]}
+{"uid": "94b801a22bbd6d21", "text": "Cam on anh Tuan da ho tro em hom qua.", "entities": [{"start": 11, "end": 15, "label": "PERSON"}]}
+{"uid": "6b21330a9f44edab", "text": "Lien he hotline 1800 588 822 de duoc tu van mien phi.", "entities": [{"start": 16, "end": 28, "label": "PHONE"}]}
+{"uid": "d8b28b16a7082753", "text": "Gui Pham Thanh Long, ban vui long kiem tra email long.pt@fpt.edu.vn de nhan ket qua.", "entities": [{"start": 4, "end": 19, "label": "PERSON"}, {"start": 49, "end": 67, "label": "EMAIL"}]}
+{"uid": "0200988c235a261d", "text": "Hom nay troi mua, cac ban nho mang ao mua nhe.", "entities": []}
+{"uid": "fb7d05978bbdb7a4", "text": "STK: 0451000999888 Vietcombank – chu TK TRAN MINH QUAN", "entities": [{"start": 5, "end": 18, "label": "BANK_ACCOUNT"}, {"start": 40, "end": 54, "label": "PERSON"}]}
+{"uid": "629f96590b7b6ae3", "text": "Em la Thu, em goi tu trung tam bao hanh.", "entities": [{"start": 6, "end": 9, "label": "PERSON"}]}
+{"uid": "805e2345e8fdc955", "text": "Benh nhan Vo Van Kiet... nham, benh nhan Vo Van Kien, 62 tuoi, tai kham dinh ky.", "entities": [{"start": 10, "end": 21, "label": "PERSON"}, {"start": 41, "end": 52, "label": "PERSON"}]}
+{"uid": "8e3d012ca0e1ceda", "text": "Kinh gui ba Dang Thi Lan, cong ty xin xac nhan don hang cua ba.", "entities": [{"start": 12, "end": 24, "label": "PERSON"}]}
+{"uid": "583a863a98fcf0e5", "text": "So CMND: 023789456, noi cap: Cong an TP.HCM.", "entities": [{"start": 9, "end": 18, "label": "NATIONAL_ID"}]}
+{"uid": "134fb80e77be9d69", "text": "Moi nguoi gui bao cao truoc 5h chieu thu Sau.", "entities": []}
+{"uid": "b03cef10b133cc7d", "text": "Nguoi gioi thieu: chi Huynh My, SDT 0917 223 445.", "entities": [{"start": 22, "end": 30, "label": "PERSON"}, {"start": 36, "end": 48, "label": "PHONE"}]}
+{"uid": "f653e376f4c80bb1", "text": "Truong Tieu hoc Le Van Tam thong bao lich nghi Tet.", "entities": []}
+{"uid": "63793a2c41855d56", "text": "Bui Quang Huy va Ngo Thanh Truc la dong tac gia bai bao.", "entities": [{"start": 0, "end": 13, "label": "PERSON"}, {"start": 17, "end": 31, "label": "PERSON"}]}
+{"uid": "34c3c6e48af4d749", "text": "Giao hang den so 9 ngo 112 Tran Duy Hung, Cau Giay, Ha Noi truoc 18h.", "entities": [{"start": 14, "end": 58, "label": "ADDRESS"}]}
+{"uid": "6a3689790db88329", "text": "Ma xac nhan dat cho: QX7H2P.", "entities": []}
+{"uid": "21978c22852197f8", "text": "Gặp nhau ở ga Hà Nội lúc 6h sáng nhé.", "entities": []}
+{"uid": "9c5bbf8a94cb4b73", "text": "Chủ hộ kinh doanh: Lương Văn Đạt, MST 8001234567, địa chỉ kinh doanh Ki-ốt 14, chợ Đồng Xuân, Hoàn Kiếm, Hà Nội.", "entities": [{"start": 19, "end": 32, "label": "PERSON"}, {"start": 38, "end": 48, "label": "TAX_ID"}, {"start": 69, "end": 111, "label": "ADDRESS"}]}
+{"uid": "d80528eab5779de1", "text": "Nhân viên tư vấn: Kha Ngọc Hân – Ext. 314.", "entities": [{"start": 18, "end": 30, "label": "PERSON"}]}
+{"uid": "9b2b80ae3d93bb0e", "text": "Vui lòng điền họ tên và số điện thoại vào phiếu đăng ký.", "entities": []}
+{"uid": "a3260ab2961ec60b", "text": "Cô giáo chủ nhiệm: cô Lê Thị Thanh Nga, điện thoại 0985 443 120.", "entities": [{"start": 22, "end": 38, "label": "PERSON"}, {"start": 51, "end": 63, "label": "PHONE"}]}
+{"uid": "faa2a2c74e2e0001", "text": "Sáng nay Ánh Tuyết gọi điện báo mất ví ở bến xe Miền Đông.", "entities": [{"start": 9, "end": 18, "label": "PERSON"}]}
+{"uid": "8310f450adfb40cc", "text": "Ủy ban nhân dân xã Phong Điền thông báo lịch tiêm phòng cho trẻ.", "entities": []}
+{"uid": "563f47740ba91ed0", "text": "Người khai: Doãn Minh Triết, quốc tịch Việt Nam, hộ chiếu số C9988776.", "entities": [{"start": 12, "end": 27, "label": "PERSON"}, {"start": 61, "end": 69, "label": "PASSPORT"}]}
+{"uid": "3120710afabb4a5c", "text": "Đơn vị thụ hưởng: Công ty CP Minh Long, STK 1170 2233 4455 VietinBank.", "entities": [{"start": 44, "end": 58, "label": "BANK_ACCOUNT"}]}
+{"uid": "6b77c59b160d6441", "text": "Cảm ơn chị Bích Trâm đã giới thiệu khách hàng mới.", "entities": [{"start": 11, "end": 20, "label": "PERSON"}]}
+{"uid": "97f9c04dc360dea6", "text": "Cửa hàng ở 102 Lý Thường Kiệt, phường 7, quận 10 tạm đóng cửa để sửa chữa.", "entities": [{"start": 11, "end": 48, "label": "ADDRESS"}]}
+{"uid": "bbf7b7d3a9349909", "text": "Đội bóng của trường giành chức vô địch giải học sinh.", "entities": []}
+{"uid": "e9cd01aa48f1acde", "text": "Gửi phòng Hành chính: đề nghị cấp thẻ ra vào cho nhân viên mới Lâm Chí Vĩnh.", "entities": [{"start": 63, "end": 75, "label": "PERSON"}]}
+{"uid": "d2fd6213322f698d", "text": "anh Đạt ơi số của chị Trinh là 0898 551 004 nhé", "entities": [{"start": 4, "end": 7, "label": "PERSON"}, {"start": 22, "end": 27, "label": "PERSON"}, {"start": 31, "end": 43, "label": "PHONE"}]}
+{"uid": "15057034c0cf940a", "text": "Họ tên chủ tài khoản phải trùng với tên trên CCCD.", "entities": []}
+{"uid": "03ed740f2220a5c9", "text": "Bà Châu Thị Kim Loan mất ngày 12/11, hưởng thọ 85 tuổi.", "entities": [{"start": 3, "end": 20, "label": "PERSON"}]}
+{"uid": "c6a05c5fa04c5aa0", "text": "Phòng khám mở cửa thứ Hai đến thứ Sáu, sáng 7h30–11h30.", "entities": []}
+{"uid": "2e608985097b3989", "text": "Tôi, Ninh Văn Hùng, CCCD 037085001122, đồng ý ủy quyền cho bà Ninh Thị Mai.", "entities": [{"start": 5, "end": 18, "label": "PERSON"}, {"start": 25, "end": 37, "label": "NATIONAL_ID"}, {"start": 62, "end": 74, "label": "PERSON"}]}
+{"uid": "b295d9d90c6c3091", "text": "Mọi đóng góp xin gửi về hoikhuyenhoc.xatanphu@gmail.com.", "entities": [{"start": 24, "end": 55, "label": "EMAIL"}]}
+{"uid": "5f508369a6474f45", "text": "Cảm ơn khách hàng Trần Ngọc Bảo Anh đã đánh giá 5 sao.", "entities": [{"start": 18, "end": 35, "label": "PERSON"}]}
+{"uid": "99f6691282130138", "text": "Tổng đài điện lực: 1900 1006. Số khẩn cấp phường: 0283 845 2211.", "entities": [{"start": 19, "end": 28, "label": "PHONE"}, {"start": 50, "end": 63, "label": "PHONE"}]}
+{"uid": "3ba4cb47f0059cc3", "text": "Hôm nay bé Na được cô khen vì ăn ngoan.", "entities": [{"start": 11, "end": 13, "label": "PERSON"}]}
+{"uid": "e29261459691a485", "text": "Nhà văn hóa khu phố 3 tổ chức chiếu phim miễn phí tối thứ Bảy.", "entities": []}
+{"uid": "700289b84af8bf45", "text": "Ứng viên: Đặng Quốc Khánh – Vị trí: Kế toán trưởng – Kinh nghiệm: 8 năm", "entities": [{"start": 10, "end": 25, "label": "PERSON"}]}
+{"uid": "d3a70e58887646f4", "text": "Hàng được giao tới Kho số 3, KCN Sóng Thần, Dĩ An, Bình Dương.", "entities": [{"start": 19, "end": 61, "label": "ADDRESS"}]}
+{"uid": "c1335b7a085dbbe8", "text": "Thầy Mai Văn Hòa nghỉ ốm, lớp tự học tiết 3.", "entities": [{"start": 5, "end": 16, "label": "PERSON"}]}
+{"uid": "b346de7c104e0f14", "text": "Mật khẩu wifi tầng 2: 0912888999.", "entities": []}
+{"uid": "0d674b0d26cfce7a", "text": "Chị Liên gửi giúp em mẫu đơn xin nghỉ phép với ạ.", "entities": [{"start": 4, "end": 8, "label": "PERSON"}]}
+{"uid": "aff991cf85f98562", "text": "Hội nghị khách hàng năm 2026 tổ chức tại Trung tâm Hội nghị White Palace, 194 Hoàng Văn Thụ, Phú Nhuận.", "entities": [{"start": 41, "end": 102, "label": "ADDRESS"}]}
+{"uid": "1b11a95f22eb9701", "text": "Ông Nghiêm Văn Phát đề nghị được cấp lại sổ đỏ.", "entities": [{"start": 4, "end": 19, "label": "PERSON"}]}
+{"uid": "829623945d52ce94", "text": "Thông báo tuyển dụng: liên hệ hr@vietsoft.com.vn hoặc 024 3555 6677.", "entities": [{"start": 30, "end": 48, "label": "EMAIL"}, {"start": 54, "end": 67, "label": "PHONE"}]}
+{"uid": "345c39678f7911c3", "text": "Con đường Nguyễn Văn Linh dài hơn 17 km.", "entities": []}
+{"uid": "5c4e650c6f458ee6", "text": "Học viên Từ Minh Đăng hoàn thành khóa học với điểm 9,2.", "entities": [{"start": 9, "end": 21, "label": "PERSON"}]}
+{"uid": "e477e55ec01ee07d", "text": "Gia đình Bạch Văn Hải chuyển về sống ở thôn 4, xã Hòa Ninh, huyện Hòa Vang, Đà Nẵng.", "entities": [{"start": 9, "end": 21, "label": "PERSON"}, {"start": 39, "end": 83, "label": "ADDRESS"}]}
+{"uid": "08946bd78c18eb82", "text": "Em gửi anh Khoa bảng báo giá, có gì anh phản hồi giúp em.", "entities": [{"start": 11, "end": 15, "label": "PERSON"}]}
+{"uid": "6006ea14e4aebc9a", "text": "Mã số BHXH: 7912003344. Đơn vị: Công ty TNHH An Phát.", "entities": []}
+{"uid": "c2a8e598523f450a", "text": "Kính chào quý khách, em là Thanh Tâm, tư vấn viên của ngân hàng.", "entities": [{"start": 27, "end": 36, "label": "PERSON"}]}
+{"uid": "e887235263c6b977", "text": "Chuyến bay VJ123 bị hoãn 2 tiếng do thời tiết.", "entities": []}
+{"uid": "99de4307f3dc002a", "text": "Người nhận hàng: NGUYỄN VĂN SƠN, 0352 119 887, 22 Hùng Vương, phường 1, TP. Vĩnh Long", "entities": [{"start": 17, "end": 31, "label": "PERSON"}, {"start": 33, "end": 45, "label": "PHONE"}, {"start": 47, "end": 85, "label": "ADDRESS"}]}
+{"uid": "6ed7bb282e5c74f8", "text": "Bác Ba bán tạp hóa đầu hẻm vừa mở thêm quầy thuốc.", "entities": [{"start": 4, "end": 6, "label": "PERSON"}]}
+{"uid": "e0af19d8400127b4", "text": "Giải chạy Marathon Đà Nẵng diễn ra vào ngày 10/8.", "entities": []}
+{"uid": "3a78dec285b1de4d", "text": "Cảm ơn Hữu Nghĩa đã chụp ảnh cho buổi lễ.", "entities": [{"start": 7, "end": 16, "label": "PERSON"}]}
+{"uid": "f892e7ff186a2c5f", "text": "Chị Tạ Thị Ngân (phòng Kinh doanh) phụ trách hợp đồng này, email ngan.tt@sales.minhanh.vn.", "entities": [{"start": 4, "end": 15, "label": "PERSON"}, {"start": 65, "end": 89, "label": "EMAIL"}]}
+{"uid": "16e5f61ca6206892", "text": "Số tài khoản tiết kiệm: 888812345678 – Sacombank.", "entities": [{"start": 24, "end": 36, "label": "BANK_ACCOUNT"}]}
+{"uid": "4d05902a95e035e5", "text": "Ga Sài Gòn đông khách vào dịp cuối năm.", "entities": []}
+{"uid": "1ac850dd184cf94e", "text": "Mời anh Lưu Đức Hòa lên phát biểu cảm nghĩ.", "entities": [{"start": 8, "end": 19, "label": "PERSON"}]}
+{"uid": "b61f38aabf8dc5ef", "text": "MST công ty mẹ: 0100109106-012.", "entities": [{"start": 16, "end": 30, "label": "TAX_ID"}]}
+{"uid": "ef105cc30a8b01e1", "text": "Ủy quyền cho anh Hầu Văn Lợi nhận thay giấy tờ.", "entities": [{"start": 17, "end": 28, "label": "PERSON"}]}
+{"uid": "dc6c264d7e99fc79", "text": "Em Gia Hân học múa ở nhà văn hóa thiếu nhi quận.", "entities": [{"start": 3, "end": 10, "label": "PERSON"}]}
+{"uid": "e436784792c9fb26", "text": "Hẹn khách ở sảnh tòa nhà, cạnh ATM.", "entities": []}
+{"uid": "7c32be4e6b1a473e", "text": "Nhà tài trợ chính: Ngân hàng TMCP Á Châu.", "entities": []}
+{"uid": "6d1db3b89e7176f4", "text": "Anh Trọng gửi em số của bên vận chuyển với: 0909 772 135.", "entities": [{"start": 4, "end": 9, "label": "PERSON"}, {"start": 44, "end": 56, "label": "PHONE"}]}
+{"uid": "b11b0b3cee426e2d", "text": "Địa chỉ nhận thư: Hộp thư 245, Bưu điện Trung tâm Sài Gòn, 2 Công xã Paris, quận 1.", "entities": [{"start": 18, "end": 82, "label": "ADDRESS"}]}
+{"uid": "ea27b98c8ccbaf67", "text": "Bé Bin nhà chị Thủy bị sốt, xin nghỉ học hôm nay.", "entities": [{"start": 3, "end": 6, "label": "PERSON"}, {"start": 15, "end": 19, "label": "PERSON"}]}
+{"uid": "0bd17759f41536b8", "text": "Thông tin chủ hợp đồng: Vi Văn Thông, CCCD 010089004321, SĐT 0388 445 290.", "entities": [{"start": 24, "end": 36, "label": "PERSON"}, {"start": 43, "end": 55, "label": "NATIONAL_ID"}, {"start": 61, "end": 73, "label": "PHONE"}]}
+{"uid": "bac025eac7f409b9", "text": "Khu vực trung tâm có nhiều bãi đỗ xe ngầm.", "entities": []}
+{"uid": "f8247f08fc84f105", "text": "gửi lời chúc mừng tới Phương Thảo và Minh Đức nhân ngày cưới", "entities": [{"start": 22, "end": 33, "label": "PERSON"}, {"start": 37, "end": 45, "label": "PERSON"}]}
+{"uid": "aa1fc57255a124ec", "text": "Biên nhận hồ sơ số 1245/BN cấp ngày 20/12.", "entities": []}
+{"uid": "0be42f48d19eaa7b", "text": "Văn phòng luật sư Phạm Hùng Cường, 45 Bà Triệu, Hai Bà Trưng, Hà Nội.", "entities": [{"start": 18, "end": 33, "label": "PERSON"}, {"start": 35, "end": 68, "label": "ADDRESS"}]}
+{"uid": "d695254e06febb33", "text": "Nhắn chị Quyên là em đã nhận được hàng rồi.", "entities": [{"start": 9, "end": 14, "label": "PERSON"}]}
+{"uid": "856407f2e1f8b873", "text": "Lịch thi học kỳ đã được đăng trên website trường.", "entities": []}
+{"uid": "9c9926b9eb3d17f9", "text": "Hướng dẫn viên: Sầm Văn Toản, 0961 338 742.", "entities": [{"start": 16, "end": 28, "label": "PERSON"}, {"start": 30, "end": 42, "label": "PHONE"}]}
+{"uid": "09aba6ad2f48dadf", "text": "Chúc mừng đội tuyển Việt Nam vào chung kết!", "entities": []}
+{"uid": "1eae984ac707040a", "text": "Tờ khai của ông Lã Văn Bình, mã số thuế 8123456780, kỳ tính thuế 2026.", "entities": [{"start": 16, "end": 27, "label": "PERSON"}, {"start": 40, "end": 50, "label": "TAX_ID"}]}
+{"uid": "10ef06fa85adeeab", "text": "Cháu Tiến ngoan lắm, ngày nào cũng giúp bà tưới cây.", "entities": [{"start": 5, "end": 9, "label": "PERSON"}]}
+{"uid": "43beb182566788fa", "text": "Hệ thống sẽ bảo trì từ 0h đến 4h sáng chủ nhật.", "entities": []}
+{"uid": "40e2d0755ad39a3b", "text": "Kính gửi: ông Vương Quốc Trung – Giám đốc Công ty Cổ phần Đại Việt", "entities": [{"start": 14, "end": 30, "label": "PERSON"}]}
+{"uid": "ac1648a75d8801a2", "text": "Email xác nhận đã gửi tới my.ntt98@gmail.com. Vui lòng kiểm tra hộp thư.", "entities": [{"start": 26, "end": 44, "label": "EMAIL"}]}
+{"uid": "4bed67ccec857cc9", "text": "Em đang ở số 3 đường Trần Phú, phường Lộc Thọ, Nha Trang, anh qua đón em nhé.", "entities": [{"start": 10, "end": 56, "label": "ADDRESS"}]}
+{"uid": "7239ec58fcd16be0", "text": "Kính gửi Quý khách Nguyễn Đình Phong, hợp đồng bảo hiểm số HD-2026-1188 sẽ đáo hạn vào tháng 3.", "entities": [{"start": 19, "end": 36, "label": "PERSON"}]}
+{"uid": "95ece2ca838ff2d4", "text": "Người lao động: Hoàng Thị Mơ; Số sổ BHXH: 0123456789; Lương cơ bản: 6.500.000 đồng.", "entities": [{"start": 16, "end": 28, "label": "PERSON"}]}
+{"uid": "c080024373534234", "text": "Em Vy gửi lời cảm ơn cả nhà đã đến dự sinh nhật em.", "entities": [{"start": 3, "end": 5, "label": "PERSON"}]}
+{"uid": "b9ebb295687ac1bd", "text": "Gọi ngay 0901 234 567 để nhận ưu đãi 30%.", "entities": [{"start": 9, "end": 21, "label": "PHONE"}]}
+{"uid": "81d82426e6a619ec", "text": "Họ tên: Trần Quốc Tuấn | CCCD: 079078012345 | Địa chỉ: 66 Bùi Thị Xuân, phường Phạm Ngũ Lão, quận 1", "entities": [{"start": 8, "end": 22, "label": "PERSON"}, {"start": 31, "end": 43, "label": "NATIONAL_ID"}, {"start": 55, "end": 99, "label": "ADDRESS"}]}
+{"uid": "311b2fcbbc4d8a5d", "text": "Tối nay đội mình đá với đội của Hải  ở sân Hoa Lư.", "entities": [{"start": 32, "end": 35, "label": "PERSON"}]}
+{"uid": "4e69d63202eec461", "text": "Gửi chị Ngọc Ánh bản dự thảo hợp đồng thuê văn phòng.", "entities": [{"start": 8, "end": 16, "label": "PERSON"}]}
+{"uid": "8c5f036479997f32", "text": "Phường Tân Định phát động phong trào trồng cây xanh.", "entities": []}
+{"uid": "195450e9ac5384e6", "text": "Số tài khoản: 3101 0000 7788 99 – BIDV – Chi nhánh Hà Thành – Phạm Thị Hiền", "entities": [{"start": 14, "end": 31, "label": "BANK_ACCOUNT"}, {"start": 62, "end": 75, "label": "PERSON"}]}
+{"uid": "5f39a4461ebcb5c9", "text": "Học sinh Tạ Minh Khôi được tuyên dương vì nhặt được của rơi trả lại người mất.", "entities": [{"start": 9, "end": 21, "label": "PERSON"}]}
+{"uid": "e724a16fc8367d18", "text": "Liên hệ: Bùi Thanh Tùng – tung.bt@tvs.edu.vn – 0936 110 285", "entities": [{"start": 9, "end": 23, "label": "PERSON"}, {"start": 26, "end": 44, "label": "EMAIL"}, {"start": 47, "end": 59, "label": "PHONE"}]}
+{"uid": "9ea10d8a8470f9e9", "text": "Thời gian làm việc: 8h–17h, từ thứ Hai đến thứ Sáu.", "entities": []}
+{"uid": "4b93d86fa5957f0f", "text": "Chị Hải Yến nhờ em hỏi lịch bảo dưỡng xe.", "entities": [{"start": 4, "end": 11, "label": "PERSON"}]}
+{"uid": "fa29715546b570ce", "text": "Ông Thạch Văn Sơn, người dân tộc Khmer, được bầu làm già làng.", "entities": [{"start": 4, "end": 17, "label": "PERSON"}]}
+{"uid": "d981d1a3bb551250", "text": "Nơi sinh: Bệnh viện Từ Dũ, TP. Hồ Chí Minh.", "entities": []}
+{"uid": "53efaaa85635fced", "text": "Thông tin xuất hóa đơn: Công ty TNHH Bảo An, MST 0316677889, 25 Nguyễn Thị Diệu, phường 6, quận 3.", "entities": [{"start": 49, "end": 59, "label": "TAX_ID"}, {"start": 61, "end": 97, "label": "ADDRESS"}]}
+{"uid": "5ae04d61161b4c0f", "text": "mình là Phúc, hôm trước có mua cái áo size L, giờ muốn đổi size M", "entities": [{"start": 8, "end": 12, "label": "PERSON"}]}
+{"uid": "a11ecdf81ef28d01", "text": "Bác sĩ Nguyễn Hoàng Minh khuyên bệnh nhân hạn chế ăn mặn.", "entities": [{"start": 7, "end": 24, "label": "PERSON"}]}
+{"uid": "7003641725864fcf", "text": "Hồ sơ du học: hộ chiếu C4455667, bảng điểm, thư giới thiệu của thầy Lê Văn An.", "entities": [{"start": 23, "end": 31, "label": "PASSPORT"}, {"start": 68, "end": 77, "label": "PERSON"}]}
+{"uid": "43dff9c9abc645a9", "text": "Cô Xuân dạy văn chuyển trường từ học kỳ sau.", "entities": [{"start": 3, "end": 7, "label": "PERSON"}]}
+{"uid": "b066be2c164067ba", "text": "Hãy gửi phản hồi qua biểu mẫu trên website.", "entities": []}
+{"uid": "55d5f40e606629bc", "text": "Tôi là Kim Văn Tiến, xin trình bày sự việc như sau.", "entities": [{"start": 7, "end": 19, "label": "PERSON"}]}
+{"uid": "37e019817af5b940", "text": "Đăng ký tham gia gửi về clbsach.hcmus@gmail.com, hạn chót 30/12.", "entities": [{"start": 24, "end": 47, "label": "EMAIL"}]}
+{"uid": "cf4b73e032c76a1f", "text": "Ông bà Phí Văn Long – Đặng Thị Thơm trân trọng kính mời.", "entities": [{"start": 7, "end": 19, "label": "PERSON"}, {"start": 22, "end": 35, "label": "PERSON"}]}
+{"uid": "645cdc1bc0bc222c", "text": "Shop ở 189 Cách Mạng Tháng Tám, phường 5, quận 3 còn hàng không ạ?", "entities": [{"start": 7, "end": 48, "label": "ADDRESS"}]}
+{"uid": "ddcecbf1cc079d9e", "text": "Lịch bay của anh Hưng đổi sang 14h ngày mai.", "entities": [{"start": 17, "end": 21, "label": "PERSON"}]}
+{"uid": "37288e75d65f7142", "text": "Thông báo: tạm dừng nhận hồ sơ trực tiếp từ 25/12.", "entities": []}
+{"uid": "eb2e9d44744ca51e", "text": "Người liên hệ khẩn cấp: Đỗ Thị Tuyết Mai (vợ), 0912 998 337.", "entities": [{"start": 24, "end": 40, "label": "PERSON"}, {"start": 47, "end": 59, "label": "PHONE"}]}
+{"uid": "3b58874843227189", "text": "Em gửi chị Duyên số tài khoản của em: 0110 9876 5432 MB Bank.", "entities": [{"start": 11, "end": 16, "label": "PERSON"}, {"start": 38, "end": 52, "label": "BANK_ACCOUNT"}]}
+{"uid": "15710cc7862eac88", "text": "Đội văn nghệ của khu phố đạt giải nhì hội diễn quận.", "entities": []}
+{"uid": "f63cbc6db7a9ecdc", "text": "Anh Lê Hoàng Long và chị Phan Thanh Mai vừa được thăng chức.", "entities": [{"start": 4, "end": 17, "label": "PERSON"}, {"start": 25, "end": 39, "label": "PERSON"}]}
+{"uid": "34c7026d1c0b119d", "text": "CCCD 052300112233 của bạn đã được xác thực thành công.", "entities": [{"start": 5, "end": 17, "label": "NATIONAL_ID"}]}
+{"uid": "a752ba6a993e31a7", "text": "Hôm qua mất điện cả khu, mọi người chịu khó nhé.", "entities": []}
+{"uid": "c219e9a6c1091e63", "text": "Ứng dụng sẽ gửi mã xác thực qua số điện thoại đã đăng ký.", "entities": []}
+{"uid": "ec81be30508cdd32", "text": "Kính gửi thầy Đinh Quang Vũ, em xin nộp bài tiểu luận muộn 1 ngày ạ.", "entities": [{"start": 14, "end": 27, "label": "PERSON"}]}
+{"uid": "824bf50a1ce63e71", "text": "Biển hiệu cửa hàng: Tiệm bánh Bà Sáu.", "entities": []}
+{"uid": "d4095e81f847e0e0", "text": "Liên hệ trực tiếp anh Quang ở phòng 1205, tòa nhà Keangnam, Phạm Hùng, Nam Từ Liêm, Hà Nội.", "entities": [{"start": 22, "end": 27, "label": "PERSON"}, {"start": 30, "end": 90, "label": "ADDRESS"}]}
+{"uid": "34fceaf25a41b719", "text": "Ngô Thị Bảo Trân, sinh năm 1999, quê quán Quảng Nam.", "entities": [{"start": 0, "end": 16, "label": "PERSON"}]}
+{"uid": "7cad913ced732568", "text": "Phòng y tế nhắc học sinh mang khẩu trang khi đến trường.", "entities": []}
+{"uid": "6e8cf46f7dee5016", "text": "chi Ngoc check giup em don hang so 22568 voi a", "entities": [{"start": 4, "end": 8, "label": "PERSON"}]}
+{"uid": "d38f95efeedf57b7", "text": "Hotline bảo hành: 1800 1060; email: baohanh@dienmayxanh.vn.", "entities": [{"start": 18, "end": 27, "label": "PHONE"}, {"start": 36, "end": 58, "label": "EMAIL"}]}
+{"uid": "8b98178acb6e04ea", "text": "Cảm ơn chị Thanh Hương đã nhiệt tình hỗ trợ đoàn.", "entities": [{"start": 11, "end": 22, "label": "PERSON"}]}
+{"uid": "c5b4d7ec762239f3", "text": "Mã số thuế cá nhân 8099887766 đã được kích hoạt.", "entities": [{"start": 19, "end": 29, "label": "TAX_ID"}]}
+{"uid": "906c6960a9a76078", "text": "Ông Lý Văn Sáu sống một mình ở ấp Bình Thạnh, xã Bình Hòa, huyện Châu Thành, An Giang.", "entities": [{"start": 4, "end": 14, "label": "PERSON"}, {"start": 31, "end": 85, "label": "ADDRESS"}]}
+{"uid": "3e2b1dc694f286d3", "text": "Hôm nay trường tổ chức lễ chào cờ đầu tuần.", "entities": []}
+{"uid": "4b0bebdc7294b681", "text": "Gửi lời hỏi thăm tới bác Thông nhé con.", "entities": [{"start": 25, "end": 30, "label": "PERSON"}]}
+{"uid": "c722c9221dc88a4b", "text": "Người nhận: Lê Phương Anh – SĐT: 0905 448 112", "entities": [{"start": 12, "end": 25, "label": "PERSON"}, {"start": 33, "end": 45, "label": "PHONE"}]}
+{"uid": "ae9fe523fdf57cce", "text": "Bảng giá dịch vụ áp dụng từ ngày 1/1/2027.", "entities": []}
+{"uid": "6335ab8629dd4262", "text": "Ông Tôn Thất Thiện là hậu duệ của dòng họ Tôn Thất ở Huế.", "entities": [{"start": 4, "end": 18, "label": "PERSON"}]}
+{"uid": "f4cdf1866f86f8aa", "text": "Trân trọng, Cao Minh Trí – Phó phòng Kỹ thuật", "entities": [{"start": 12, "end": 24, "label": "PERSON"}]}
+{"uid": "42a02fc3deda0606", "text": "Số hộ chiếu cũ: B1122334; số hộ chiếu mới: C5566112.", "entities": [{"start": 16, "end": 24, "label": "PASSPORT"}, {"start": 43, "end": 51, "label": "PASSPORT"}]}
+{"uid": "b765517f4e0b7d93", "text": "Lớp tiếng Nhật N3 học ở tầng 3, 79 Trương Định, phường 6, quận 3.", "entities": [{"start": 24, "end": 64, "label": "ADDRESS"}]}
+{"uid": "865ce87387db175f", "text": "Mọi người nhớ nộp tiền quỹ cho Hằng trước thứ Sáu nhé.", "entities": [{"start": 31, "end": 35, "label": "PERSON"}]}
+{"uid": "35118bb79a3f8a19", "text": "Thông báo tuyển sinh lớp 10 năm học 2027–2028.", "entities": []}
+{"uid": "dc0b9291b6343c20", "text": "Bạn Mỹ Duyên đã chia sẻ một bài viết.", "entities": [{"start": 4, "end": 12, "label": "PERSON"}]}
+{"uid": "87717c58f47ff1fb", "text": "Anh Châu Tinh... em gõ nhầm, anh Châu Tinh Trì ạ.", "entities": [{"start": 4, "end": 13, "label": "PERSON"}, {"start": 33, "end": 46, "label": "PERSON"}]}
+{"uid": "15f4614f24a800be", "text": "Số điện thoại bàn của trường: 0254 3851 234.", "entities": [{"start": 30, "end": 43, "label": "PHONE"}]}
+{"uid": "b0a5fde5f27201d7", "text": "Đơn đặt hàng của chị Lam sẽ được giao trong hôm nay.", "entities": [{"start": 21, "end": 24, "label": "PERSON"}]}
+{"uid": "eaa77a844ba44577", "text": "Kính mời đại biểu Hà Văn Thắng, Chủ tịch UBND xã, phát biểu.", "entities": [{"start": 18, "end": 30, "label": "PERSON"}]}
+{"uid": "fdcbf77798e08421", "text": "Hợp đồng ký giữa ông Dương Minh Nhật và Công ty TNHH Xây dựng Thành Đạt.", "entities": [{"start": 21, "end": 36, "label": "PERSON"}]}
+{"uid": "1b31d70383e5d934", "text": "Liên hệ thuê xe: anh Lộc 0934 556 788.", "entities": [{"start": 21, "end": 24, "label": "PERSON"}, {"start": 25, "end": 37, "label": "PHONE"}]}
+{"uid": "790c0dda93f083fb", "text": "Đoàn từ thiện đến thăm trẻ em ở Mai Châu, Hòa Bình.", "entities": []}
+{"uid": "623a864af27cfbe4", "text": "LƯU THỊ HUYỀN TRANG\nChuyên viên pháp chế\ntrang.lth@luatviet.vn", "entities": [{"start": 0, "end": 19, "label": "PERSON"}, {"start": 41, "end": 62, "label": "EMAIL"}]}
+{"uid": "252fdc3e86494cca", "text": "Hàng xóm mới chuyển đến số 7 ngách 15/22 phố Vọng, Hai Bà Trưng, Hà Nội.", "entities": [{"start": 24, "end": 71, "label": "ADDRESS"}]}
+{"uid": "2a1d1415f4ef1114", "text": "Tôi xin xác nhận số CMND 186543210 là của tôi.", "entities": [{"start": 25, "end": 34, "label": "NATIONAL_ID"}]}
+{"uid": "1ebcc08e399e84a5", "text": "Sinh viên nhận bằng tốt nghiệp tại phòng Đào tạo, tầng 2 nhà A.", "entities": []}
+{"uid": "e16b47a1424986c7", "text": "cám ơn Thắm nha, mai gặp", "entities": [{"start": 7, "end": 11, "label": "PERSON"}]}
+{"uid": "4059fe0f874e10e0", "text": "Gửi Quý phụ huynh: học phí học kỳ II đóng qua STK 0021 0003 3344 5 của trường.", "entities": [{"start": 50, "end": 66, "label": "BANK_ACCOUNT"}]}
+{"uid": "2404c98f88e1f2c9", "text": "Phát hiện thất lạc giấy tờ mang tên Phan Văn Tài, ai nhặt được xin liên hệ 0379 225 610.", "entities": [{"start": 36, "end": 48, "label": "PERSON"}, {"start": 75, "end": 87, "label": "PHONE"}]}
+{"uid": "1ef2bcd4949d21dd", "text": "Nhóm bạn đi Đà Lạt 3 ngày 2 đêm vào dịp nghỉ lễ.", "entities": []}
+{"uid": "646581fba0e182c8", "text": "Ông Âu Dương Phong là nhân vật trong truyện kiếm hiệp.", "entities": [{"start": 4, "end": 18, "label": "PERSON"}]}
+{"uid": "1015cae44e2f1668", "text": "Quản lý tòa nhà: anh Thịnh, văn phòng ở tầng trệt.", "entities": [{"start": 21, "end": 26, "label": "PERSON"}]}
+{"uid": "551191af79f10e32", "text": "Kết quả xét nghiệm của bé Đặng Minh Thư bình thường.", "entities": [{"start": 26, "end": 39, "label": "PERSON"}]}
+{"uid": "be1b115d0248ece1", "text": "Xin chào, tôi là Lê Hữu Tài từ Công ty Giao vận Sao Việt.", "entities": [{"start": 17, "end": 27, "label": "PERSON"}]}
+{"uid": "168d276dc75e30c5", "text": "Xin vui lòng gửi tài liệu về địa chỉ email của phòng.", "entities": []}
+{"uid": "ca4551ae25ea0435", "text": "Chị Mai Anh ở Block C2, chung cư Him Lam, đường số 1, phường Tân Hưng, quận 7 đặt 2 phần cơm.", "entities": [{"start": 4, "end": 11, "label": "PERSON"}, {"start": 14, "end": 77, "label": "ADDRESS"}]}
+{"uid": "88ec2958b79283fc", "text": "Lịch khám sức khỏe định kỳ: thứ Tư, 8h, tại phòng y tế.", "entities": []}
+{"uid": "ab3e2f2f8b6927b8", "text": "Ông Tiêu Văn Đức và bà Tiêu Thị Ngọc đến làm thủ tục sang tên.", "entities": [{"start": 4, "end": 16, "label": "PERSON"}, {"start": 23, "end": 36, "label": "PERSON"}]}
+{"uid": "60e17dea0b8d2513", "text": "Hội thảo có sự tham gia của PGS.TS Nguyễn Thị Kim Chi.", "entities": [{"start": 35, "end": 53, "label": "PERSON"}]}
+{"uid": "0836f14e1959ba47", "text": "Trường Đại học Bách khoa tuyển sinh thêm ngành Trí tuệ nhân tạo.", "entities": []}
+{"uid": "eabc9ad3832052c5", "text": "Anh Long ơi, mật khẩu máy in là 4455.", "entities": [{"start": 4, "end": 8, "label": "PERSON"}]}
+{"uid": "f83559012269d12d", "text": "Nhân viên giao hàng Ông Văn Cường đang trên đường tới.", "entities": [{"start": 20, "end": 33, "label": "PERSON"}]}
+{"uid": "ac4d555e7d5207fd", "text": "MST: 0109988776 – Công ty CP Công nghệ Ánh Dương", "entities": [{"start": 5, "end": 15, "label": "TAX_ID"}]}
+{"uid": "73c05d6a607fb4d8", "text": "Cảm ơn mọi người đã đến dự đám cưới của chúng mình.", "entities": []}
+{"uid": "c9c36f627314b081", "text": "Liên lạc với chị Hà qua số 0868 774 120 hoặc email ha.nguyen@abc.com.vn.", "entities": [{"start": 17, "end": 19, "label": "PERSON"}, {"start": 27, "end": 39, "label": "PHONE"}, {"start": 51, "end": 71, "label": "EMAIL"}]}
+{"uid": "71185ae1f3fe365b", "text": "Quầy thuốc Minh Châu mở cửa 24/7.", "entities": []}
+{"uid": "e3cfd8f0a8b9439f", "text": "Hợp đồng lao động của em Lê Thị Thanh Thủy hết hạn ngày 31/12.", "entities": [{"start": 25, "end": 42, "label": "PERSON"}]}
+{"uid": "91efbdae36d8d2fb", "text": "Đơn xin việc\nKính gửi: Ban Giám đốc Công ty TNHH Phát Đạt\nTôi tên là Phạm Văn Lợi, sinh ngày 05/06/1995, CCCD số 036095008811.", "entities": [{"start": 69, "end": 81, "label": "PERSON"}, {"start": 113, "end": 125, "label": "NATIONAL_ID"}]}
+{"uid": "94efd7bc6f9d1fc4", "text": "Nhờ chị Tâm mang giúp em hộp bánh lên tầng 4.", "entities": [{"start": 8, "end": 11, "label": "PERSON"}]}
+{"uid": "3dc5c2a0da528e8f", "text": "Bến xe Mỹ Đình có xe đi Sapa mỗi giờ.", "entities": []}
+{"uid": "bead72af01324940", "text": "Hóa đơn tiền điện tháng 11 của hộ Nguyễn Văn Hiếu, mã khách hàng PE12345678.", "entities": [{"start": 34, "end": 49, "label": "PERSON"}]}
+{"uid": "ee04a8d324ee611c", "text": "Ông Lê Văn Tám là nhân vật lịch sử được nhắc đến trong sách giáo khoa.", "entities": [{"start": 4, "end": 14, "label": "PERSON"}]}
+{"uid": "a8b1a725d79cac5a", "text": "cho em hỏi anh Vũ còn làm ở phòng IT không ạ", "entities": [{"start": 15, "end": 17, "label": "PERSON"}]}
+{"uid": "0113962cc2e78748", "text": "Gửi hàng về: Số 14, tổ 5, phường Quang Trung, TP. Thái Nguyên.", "entities": [{"start": 13, "end": 61, "label": "ADDRESS"}]}
+{"uid": "2d6b155bd341a001", "text": "Thư cảm ơn gửi tới nhà tài trợ Trần Bá Duy.", "entities": [{"start": 31, "end": 42, "label": "PERSON"}]}
+{"uid": "a8cc219ba06a5863", "text": "Học bổng Vallet năm nay trao cho 50 sinh viên xuất sắc.", "entities": []}
+{"uid": "2f061c32c02dcbf1", "text": "Tài khoản ngân hàng của tôi: số 4567 8901 2345 tại TPBank.", "entities": [{"start": 32, "end": 46, "label": "BANK_ACCOUNT"}]}
+{"uid": "e2de4a3e8127afbe", "text": "Em đã chuyển tiền cho chị Oanh rồi, chị kiểm tra giúp em.", "entities": [{"start": 26, "end": 30, "label": "PERSON"}]}
+{"uid": "96940ae800e2a861", "text": "Người đại diện pháp luật: ĐỖ VĂN HẢI; Chức vụ: Tổng Giám đốc.", "entities": [{"start": 26, "end": 36, "label": "PERSON"}]}
+{"uid": "13a89b2dac9b3ea2", "text": "Hôm nay Bảo Long đi học muộn vì xe hỏng.", "entities": [{"start": 8, "end": 16, "label": "PERSON"}]}
+{"uid": "dfc035ff22cc2908", "text": "Số điện thoại cố định nhà tôi là 0222 3812 456 (Bắc Ninh).", "entities": [{"start": 33, "end": 46, "label": "PHONE"}]}
+{"uid": "5325495fbbbca068", "text": "Kính gửi Quý Thầy Cô, chúng em là sinh viên lớp K65 xin tri ân.", "entities": []}
+{"uid": "eaf3e004d5a69fb2", "text": "Đề nghị chị Dương Thị Hoài bổ sung giấy khám sức khỏe.", "entities": [{"start": 12, "end": 26, "label": "PERSON"}]}
+{"uid": "956d6eb7ae83b966", "text": "Ủy quyền cho ông Đinh Trọng Nghĩa, hộ chiếu C7788990, ký hợp đồng.", "entities": [{"start": 17, "end": 33, "label": "PERSON"}, {"start": 44, "end": 52, "label": "PASSPORT"}]}
+{"uid": "d22edfe21fcd6c6a", "text": "Nhà mình ở cạnh trường Lê Hồng Phong, đi bộ 5 phút.", "entities": []}
+{"uid": "921152d798b319b1", "text": "Cảm ơn bác Hai đã cho mượn xe.", "entities": [{"start": 11, "end": 14, "label": "PERSON"}]}
+{"uid": "55191379c2d3a4b1", "text": "Phòng 405 nhà B: thầy Kiều Quang Minh, 0913 667 002.", "entities": [{"start": 22, "end": 37, "label": "PERSON"}, {"start": 39, "end": 51, "label": "PHONE"}]}
+{"uid": "d5e9a562d38da2f7", "text": "Gửi Như Quỳnh: kết quả phỏng vấn sẽ được thông báo qua email quynh.nn@gmail.com.", "entities": [{"start": 4, "end": 13, "label": "PERSON"}, {"start": 61, "end": 79, "label": "EMAIL"}]}
+{"uid": "f9ea91d23b2e4791", "text": "Tất cả nhân viên vui lòng cập nhật thông tin cá nhân trên hệ thống trước 31/12.", "entities": []}
+{"uid": "ad58f683acf89afe", "text": "Bà Mã Thị Liên bán hàng ở chợ Bến Thành đã hơn 30 năm.", "entities": [{"start": 3, "end": 14, "label": "PERSON"}]}
+{"uid": "1a113b7dee4effcb", "text": "nhắn tin cho ngân chưa, nó hỏi mãi", "entities": [{"start": 13, "end": 17, "label": "PERSON"}]}
+{"uid": "073822238b956f59", "text": "Địa chỉ liên hệ: P.1803, tòa Sky City, 88 Láng Hạ, Đống Đa, Hà Nội; điện thoại 024 3772 8899.", "entities": [{"start": 17, "end": 66, "label": "ADDRESS"}, {"start": 79, "end": 92, "label": "PHONE"}]}
+{"uid": "917954f92908e281", "text": "Chúc mừng năm mới 2027!", "entities": []}
+{"uid": "b1ec6ca7c9f1371c", "text": "Bệnh nhân nữ, 45 tuổi, họ tên Phan Thị Lụa, vào viện vì đau bụng.", "entities": [{"start": 30, "end": 42, "label": "PERSON"}]}
+{"uid": "348e79420c6d9138", "text": "Mời anh Toàn và chị Huyền sang nhà ăn cơm tối nay.", "entities": [{"start": 8, "end": 12, "label": "PERSON"}, {"start": 20, "end": 25, "label": "PERSON"}]}
+{"uid": "fb1fb72ebd77bd71", "text": "Chi nhánh mới khai trương tại 356 Nguyễn Văn Cừ, phường Gia Thụy, Long Biên, Hà Nội.", "entities": [{"start": 30, "end": 83, "label": "ADDRESS"}]}
+{"uid": "8284ec0c0a92c6f8", "text": "STK nhận cọc: 0041000112233 – Vietcombank – Võ Thị Như Ý", "entities": [{"start": 14, "end": 27, "label": "BANK_ACCOUNT"}, {"start": 44, "end": 56, "label": "PERSON"}]}
+{"uid": "3092324940332797", "text": "Bạn có thể đặt lịch qua ứng dụng hoặc gọi tổng đài 1900 6750.", "entities": [{"start": 51, "end": 60, "label": "PHONE"}]}
+{"uid": "d0107a26e76c6707", "text": "Mình tên Thùy Dung, đang tìm phòng trọ gần trường Kinh tế.", "entities": [{"start": 9, "end": 18, "label": "PERSON"}]}
+{"uid": "17f31c116b3dd4bf", "text": "Văn phòng công chứng số 5 làm việc cả thứ Bảy.", "entities": []}
+{"uid": "691848dbe9ac0970", "text": "Ông Lưu Văn Khang đề nghị hoàn trả số tiền 5 triệu đồng.", "entities": [{"start": 4, "end": 17, "label": "PERSON"}]}
+{"uid": "c33158b4552c1708", "text": "Họ tên vợ: Lê Thị Mỹ Hạnh, CCCD 080185007766.", "entities": [{"start": 11, "end": 25, "label": "PERSON"}, {"start": 32, "end": 44, "label": "NATIONAL_ID"}]}
+{"uid": "11d80acdb9f8ffc5", "text": "Họ tên chồng: Trần Văn Phong, CCCD 080182005544.", "entities": [{"start": 14, "end": 28, "label": "PERSON"}, {"start": 35, "end": 47, "label": "NATIONAL_ID"}]}
+{"uid": "70f4cb848dafb20b", "text": "Sáng mai lớp mình đi tham quan Bảo tàng Lịch sử.", "entities": []}
+{"uid": "c00f715f4e4c2a3b", "text": "Hồ Ngọc Hà biểu diễn trong đêm nhạc từ thiện.", "entities": [{"start": 0, "end": 10, "label": "PERSON"}]}
+{"uid": "e5236a2d6be5cb8b", "text": "Đặt bàn cho 6 người lúc 19h, tên Khải, số 0938 117 446.", "entities": [{"start": 33, "end": 37, "label": "PERSON"}, {"start": 42, "end": 54, "label": "PHONE"}]}
+{"uid": "a41df388a55df558", "text": "Nhà cung cấp: Công ty TNHH Nam Việt – MST 0305566778 – 12 Đường số 7, KCN Tân Tạo, Bình Tân.", "entities": [{"start": 42, "end": 52, "label": "TAX_ID"}, {"start": 55, "end": 91, "label": "ADDRESS"}]}
+{"uid": "179f3b6cefc5341a", "text": "Cháu Hải Đăng năm nay vào lớp 1.", "entities": [{"start": 5, "end": 13, "label": "PERSON"}]}
+{"uid": "4e232143fa67c4b6", "text": "Lịch cúp điện khu vực huyện Củ Chi ngày 28/12.", "entities": []}
+{"uid": "fe0b96f173a7ed06", "text": "Kính gửi chị Võ Hoàng Yến, chúng tôi rất tiếc vì sự cố trong đơn hàng của chị.", "entities": [{"start": 13, "end": 25, "label": "PERSON"}]}
+{"uid": "9ae9a56ad80dd625", "text": "Gặp anh Phước ở quầy lễ tân để nhận chìa khóa.", "entities": [{"start": 8, "end": 13, "label": "PERSON"}]}
+{"uid": "7b4be4c25a1202c8", "text": "Mã đơn 0976543210 đã giao thành công.", "entities": []}
+{"uid": "c6a643e0d0174253", "text": "Gửi Mỹ Tiên và cả nhóm: deadline đồ án là thứ Hai tuần sau.", "entities": [{"start": 4, "end": 11, "label": "PERSON"}]}
+{"uid": "45507ae91bf70e06", "text": "Lớp học thêm tại nhà cô Bích, 21 Lê Thánh Tông, phường Máy Chai, Ngô Quyền, Hải Phòng.", "entities": [{"start": 24, "end": 28, "label": "PERSON"}, {"start": 30, "end": 85, "label": "ADDRESS"}]}
+{"uid": "0cc1de4668a4c579", "text": "Nhân viên Ninh Thị Ánh được khen thưởng vì hoàn thành xuất sắc nhiệm vụ.", "entities": [{"start": 10, "end": 22, "label": "PERSON"}]}
+{"uid": "d45342a927ba0b72", "text": "Hôm nay giá xăng giảm 300 đồng/lít.", "entities": []}
+{"uid": "5950022156abca86", "text": "Người bán: Trịnh Văn Quang, CMND 025456789.", "entities": [{"start": 11, "end": 26, "label": "PERSON"}, {"start": 33, "end": 42, "label": "NATIONAL_ID"}]}
+{"uid": "6242c5615a8214bc", "text": "Người mua: Đặng Thị Yến, CCCD 001189012233.", "entities": [{"start": 11, "end": 23, "label": "PERSON"}, {"start": 30, "end": 42, "label": "NATIONAL_ID"}]}
+{"uid": "8b8b0f783bde0a6e", "text": "Cuộc họp chuyển sang phòng Sen, tầng 6.", "entities": []}
+{"uid": "6dbaf249c8456d4a", "text": "Chị Phượng ơi, cho em mượn cái máy chiếu chiều nay nhé.", "entities": [{"start": 4, "end": 10, "label": "PERSON"}]}
+{"uid": "10ec49cd88f90884", "text": "Bản tin thời tiết: miền Bắc đón đợt rét đậm từ ngày mai.", "entities": []}
+{"uid": "f2250e416cb5292c", "text": "Liên hệ đại lý: anh Kha Văn Mến – 0947 228 561 – Quốc lộ 1A, ấp 2, xã Tân Thạnh, huyện Thanh Hóa, Long An.", "entities": [{"start": 20, "end": 31, "label": "PERSON"}, {"start": 34, "end": 46, "label": "PHONE"}, {"start": 49, "end": 105, "label": "ADDRESS"}]}
+{"uid": "7633ccccd41b9fe7", "text": "Mình xin số tài khoản để chuyển tiền nhé – OK, STK 9704 2233 1122 nha.", "entities": [{"start": 51, "end": 65, "label": "BANK_ACCOUNT"}]}
+{"uid": "1c8c7941cc500235", "text": "Ban tổ chức xin cảm ơn các tình nguyện viên.", "entities": []}
+{"uid": "f6601a0c3dc02adf", "text": "gửi chú Bảy ít quà quê nhé con", "entities": [{"start": 8, "end": 11, "label": "PERSON"}]}
+{"uid": "9fbcf16156ae76b6", "text": "Hộ chiếu ngoại giao số DP1234567 được cấp cho ông Vũ Văn Toản.", "entities": [{"start": 23, "end": 32, "label": "PASSPORT"}, {"start": 50, "end": 61, "label": "PERSON"}]}
+{"uid": "0b8551da771d67a6", "text": "Tòa án nhân dân quận 3 mở phiên xét xử vào thứ Năm.", "entities": []}
+{"uid": "11c46402095a74d1", "text": "Em Khang đã nộp học phí đầy đủ.", "entities": [{"start": 3, "end": 8, "label": "PERSON"}]}
+{"uid": "bdf82667f3070b72", "text": "Nơi nhận: chị Mai – 22/5 đường số 9, phường Linh Trung, TP. Thủ Đức – 0909 120 556", "entities": [{"start": 14, "end": 17, "label": "PERSON"}, {"start": 20, "end": 67, "label": "ADDRESS"}, {"start": 70, "end": 82, "label": "PHONE"}]}
+{"uid": "befbacb6734d1d9f", "text": "Hội thảo khoa học do GS. Trần Văn Thọ chủ trì.", "entities": [{"start": 25, "end": 37, "label": "PERSON"}]}
+{"uid": "c04937de99bf02c0", "text": "Xe đưa đón học sinh xuất phát lúc 6h15 từ cổng chính.", "entities": []}
+{"uid": "543979a170457a56", "text": "Cảm ơn bạn Tường Vi đã ủng hộ shop!", "entities": [{"start": 11, "end": 19, "label": "PERSON"}]}
+{"uid": "07ba7402aea426e0", "text": "Gửi lại cho chị số điện thoại của bên sửa ống nước: 0389 667 225.", "entities": [{"start": 52, "end": 64, "label": "PHONE"}]}
+{"uid": "b6643c79c365a187", "text": "Mã số thuế đã đăng ký: 0316999888. Trạng thái: đang hoạt động.", "entities": [{"start": 23, "end": 33, "label": "TAX_ID"}]}
+{"uid": "8d2d686996bb5e8e", "text": "Đi chợ nhớ mua cho mẹ hai bó rau muống.", "entities": []}
+{"uid": "034a751aad3bd5e2", "text": "Anh Nguyễn Cao Kỳ Duyên... à không, chị Kỳ Duyên là MC chương trình.", "entities": [{"start": 4, "end": 23, "label": "PERSON"}, {"start": 40, "end": 48, "label": "PERSON"}]}
+{"uid": "b08db60817a0bc4b", "text": "Phòng đọc thư viện mở cửa đến 21h.", "entities": []}
+{"uid": "22f73e663f75fbbf", "text": "Ông Phan Bội Châu là nhà yêu nước nổi tiếng đầu thế kỷ 20.", "entities": [{"start": 4, "end": 17, "label": "PERSON"}]}
+{"uid": "925d5398e5637964", "text": "Đường dây nóng bảo vệ trẻ em: 111.", "entities": [{"start": 30, "end": 33, "label": "PHONE"}]}
+{"uid": "62d3b1ea9fe77619", "text": "Thông tin khách: Lý Thanh Thảo, phòng 708, check-out 25/12.", "entities": [{"start": 17, "end": 30, "label": "PERSON"}]}
+{"uid": "9dde20ebcb17b3d1", "text": "Chuyển phát nhanh tới số 2 Lê Duẩn, phường Bến Nghé, quận 1, TP.HCM.", "entities": [{"start": 22, "end": 67, "label": "ADDRESS"}]}
+{"uid": "ca963ac16574a47d", "text": "Tôi đã nhận đủ số tiền 3.000.000 đồng từ anh Vương Minh Quốc.", "entities": [{"start": 45, "end": 60, "label": "PERSON"}]}
+{"uid": "ecc0ecd8c1f3f79c", "text": "Em Trúc ơi, trả lời tin nhắn của chị đi.", "entities": [{"start": 3, "end": 7, "label": "PERSON"}]}
+{"uid": "6e612d64db51aac7", "text": "Đơn vị chủ quản: Sở Giáo dục và Đào tạo TP. Hà Nội.", "entities": []}
+{"uid": "db2977bf41a31525", "text": "Người nhận: Hoàng Kim Ngân; Ngân hàng: Vietinbank; STK: 1088 5566 7788", "entities": [{"start": 12, "end": 26, "label": "PERSON"}, {"start": 56, "end": 70, "label": "BANK_ACCOUNT"}]}
+{"uid": "7059929ede7e652e", "text": "Cửa hàng chuyển về số mới, gần ngã tư Hàng Xanh.", "entities": []}
+{"uid": "a03b805e99a2c9e4", "text": "Hôm qua Quốc Bảo ghé nhà mình chơi.", "entities": [{"start": 8, "end": 16, "label": "PERSON"}]}
+{"uid": "b167b9b674f029b6", "text": "Kính gửi Luật sư Đỗ Hải Yến, tôi muốn tư vấn về hợp đồng mua bán nhà.", "entities": [{"start": 17, "end": 27, "label": "PERSON"}]}
+{"uid": "31396b3f32947b80", "text": "Nhà tôi ở xóm 3, xã Nghi Phong, huyện Nghi Lộc, Nghệ An.", "entities": [{"start": 10, "end": 55, "label": "ADDRESS"}]}
+{"uid": "70c7f655569b252e", "text": "Danh sách lớp: 1. An Văn Tú; 2. Bế Thị Hoa; 3. Cầm Văn Lâm.", "entities": [{"start": 18, "end": 27, "label": "PERSON"}, {"start": 32, "end": 42, "label": "PERSON"}, {"start": 47, "end": 58, "label": "PERSON"}]}
+{"uid": "10438a3d16c29863", "text": "Ngày mai trường nghỉ học do bão.", "entities": []}
+{"uid": "aabdd7c09813ef1e", "text": "Liên hệ cô Thảo (thủ thư) để gia hạn sách.", "entities": [{"start": 11, "end": 15, "label": "PERSON"}]}
+{"uid": "df94b58aac6f65c6", "text": "SĐT của khách: 0816 553 247. Yêu cầu: giao ngoài giờ hành chính.", "entities": [{"start": 15, "end": 27, "label": "PHONE"}]}
+{"uid": "d93bdd379d4c4866", "text": "Tác phẩm \"Số đỏ\" của Vũ Trọng Phụng được dựng thành kịch.", "entities": []}
+{"uid": "59e508adc46023f4", "text": "Bạn Hữu Phước vui lòng mang CCCD khi đến nhận giải.", "entities": [{"start": 4, "end": 13, "label": "PERSON"}]}
+{"uid": "766643dff90660f0", "text": "MST: 0101234567 – Ngày cấp: 15/03/2010", "entities": [{"start": 5, "end": 15, "label": "TAX_ID"}]}
+{"uid": "9f6e58b9b4ba6392", "text": "Gửi anh Tùng... à, gửi anh Tùng Lâm, hồ sơ đã đầy đủ.", "entities": [{"start": 8, "end": 12, "label": "PERSON"}, {"start": 27, "end": 35, "label": "PERSON"}]}
+{"uid": "f15e907f47b9bb77", "text": "Dịch vụ sửa điều hòa tại nhà, liên hệ 0977 008 899.", "entities": [{"start": 38, "end": 50, "label": "PHONE"}]}
+{"uid": "83b129c1da764add", "text": "Cảm ơn Phạm Ngọc Thạch đã chia sẻ kinh nghiệm tại hội thảo.", "entities": [{"start": 7, "end": 22, "label": "PERSON"}]}
+{"uid": "54168e68b32fa123", "text": "Địa chỉ cũ: 15 Hàng Bài, Hoàn Kiếm, Hà Nội; địa chỉ mới: 208 Trần Duy Hưng, Cầu Giấy, Hà Nội.", "entities": [{"start": 12, "end": 42, "label": "ADDRESS"}, {"start": 57, "end": 92, "label": "ADDRESS"}]}
+{"uid": "999c7f61291a19c5", "text": "Thời gian nhận hồ sơ từ 8h đến 16h30.", "entities": []}
+{"uid": "e2232c2fa26604cf", "text": "Gửi lời xin lỗi tới khách hàng Đặng Văn Tú vì sự chậm trễ.", "entities": [{"start": 31, "end": 42, "label": "PERSON"}]}
+{"uid": "d7d4d89629060902", "text": "Người giám hộ: bà Khổng Thị Lan, SĐT 0359 117 884.", "entities": [{"start": 18, "end": 31, "label": "PERSON"}, {"start": 37, "end": 49, "label": "PHONE"}]}
+{"uid": "3583a87bc3a5e613", "text": "Em Như sinh năm 2008, học lớp 12 trường Chuyên Lê Quý Đôn.", "entities": [{"start": 3, "end": 6, "label": "PERSON"}]}
+{"uid": "58d54e3bd0a1c081", "text": "Quán phở Thìn ở phố Lò Đúc rất nổi tiếng.", "entities": []}
+{"uid": "e3404bbc1033f8ff", "text": "Ông Lâm Văn Hòa bán cà phê ở góc đường Đinh Tiên Hoàng.", "entities": [{"start": 4, "end": 15, "label": "PERSON"}]}
+{"uid": "cf60642b96447c66", "text": "Kế toán: chị Lò Thị Hiên, điện thoại nội bộ 118, di động 0973 440 229.", "entities": [{"start": 13, "end": 24, "label": "PERSON"}, {"start": 57, "end": 69, "label": "PHONE"}]}
+{"uid": "e8c14fe0ab92242d", "text": "Mời cả nhà xem ảnh cưới của Thanh Tùng và Ngọc Mai.", "entities": [{"start": 28, "end": 38, "label": "PERSON"}, {"start": 42, "end": 50, "label": "PERSON"}]}
+{"uid": "afce3fc201c5a777", "text": "Kho hàng chuyển về Lô B3, KCN Đại An, TP. Hải Dương.", "entities": [{"start": 19, "end": 51, "label": "ADDRESS"}]}
+{"uid": "df7d90eb3152779f", "text": "Đề nghị công dân Hà Văn Quyết đến trụ sở Công an phường để làm việc.", "entities": [{"start": 17, "end": 29, "label": "PERSON"}]}
+{"uid": "4f9c227cbc3e0b55", "text": "Đơn hàng giao cho chị Nga ở tầng 3.", "entities": [{"start": 22, "end": 25, "label": "PERSON"}]}
+{"uid": "20a8e8247ba8165f", "text": "Nhân viên thu ngân Mỹ Lệ kết ca lúc 22h.", "entities": [{"start": 19, "end": 24, "label": "PERSON"}]}
+{"uid": "41606ecaa36e5121", "text": "Số CCCD của ứng viên: 066097004455.", "entities": [{"start": 22, "end": 34, "label": "NATIONAL_ID"}]}
+{"uid": "0f2c7754a6cf51b5", "text": "Lớp tập yoga buổi sáng ở công viên Gia Định.", "entities": []}
+{"uid": "6ed7fbfd41d411b4", "text": "Cảm ơn bác sĩ Huỳnh Văn Bé đã tận tình chữa trị.", "entities": [{"start": 14, "end": 26, "label": "PERSON"}]}
+{"uid": "497b0836b1d2f656", "text": "Chủ tịch Hội đồng quản trị Nguyễn Đức Kiên phát biểu khai mạc.", "entities": [{"start": 27, "end": 42, "label": "PERSON"}]}
+{"uid": "bd1f5d12d1e934d0", "text": "Gửi tài liệu cho chị Linh Chi qua linhchi.tran@nhanhoa.vn.", "entities": [{"start": 21, "end": 29, "label": "PERSON"}, {"start": 34, "end": 57, "label": "EMAIL"}]}
+{"uid": "2c1e5f3e4c4c4388", "text": "Bà con chú ý: chợ phiên họp vào ngày 15 âm lịch.", "entities": []}
+{"uid": "49cd39a6e8165549", "text": "Số tài khoản công đoàn: 1234 5678 0011 – Agribank chi nhánh Đông Anh.", "entities": [{"start": 24, "end": 38, "label": "BANK_ACCOUNT"}]}

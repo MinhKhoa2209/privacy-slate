@@ -3,7 +3,7 @@
   python backend/scripts/vi/build_eval_sets.py [--check]
 
 Sources: data/eval/{vi,mixed}_test_v1.src.txt, one document per "###" block, entities marked inline
-as [P:…] PERSON, [E:…] EMAIL, [T:…] PHONE, [I:…] NATIONAL_ID, [X:…] TAX_ID, [H:…] PASSPORT, [B:…] BANK_ACCOUNT.
+as [P:…] PERSON, [E:…] EMAIL, [T:…] PHONE, [I:…] NATIONAL_ID, [X:…] TAX_ID, [H:…] PASSPORT, [B:…] BANK_ACCOUNT, [A:…] ADDRESS (v2 sets only).
 Output: data/eval/<name>.jsonl and data/eval/<name>_manifest.json (SHA-256 of both files).
 The sets were written before the Vietnamese model was trained and must not be used to tune it.
 """
@@ -14,9 +14,11 @@ import json
 import re
 import sys
 
-TAGS = {'P': 'PERSON', 'E': 'EMAIL', 'T': 'PHONE', 'I': 'NATIONAL_ID', 'X': 'TAX_ID', 'H': 'PASSPORT', 'B': 'BANK_ACCOUNT'}
-MARK = re.compile(r'\[([PETIXHB]):([^\[\]]+)\]')
-SETS = {'vi_test_v1': 'Tiếng Việt', 'mixed_test_v1': 'Trộn Việt–Anh', 'vi_dev_v1': 'Tiếng Việt (dev, chỉ để chọn cấu hình)'}
+TAGS = {'P': 'PERSON', 'E': 'EMAIL', 'T': 'PHONE', 'I': 'NATIONAL_ID', 'X': 'TAX_ID', 'H': 'PASSPORT', 'B': 'BANK_ACCOUNT', 'A': 'ADDRESS'}
+MARK = re.compile(r'\[([PETIXHBA]):([^\[\]]+)\]')
+SETS = {'vi_test_v1': 'Tiếng Việt', 'mixed_test_v1': 'Trộn Việt–Anh', 'vi_dev_v1': 'Tiếng Việt (dev, chỉ để chọn cấu hình)',
+        'vi_dev_v2': 'Tiếng Việt có địa chỉ (dev)', 'mixed_dev_v1': 'Trộn Việt–Anh (dev)',
+        'vi_test_v2': 'Tiếng Việt v2 (test, có địa chỉ)', 'mixed_test_v2': 'Trộn Việt–Anh v2 (test, có địa chỉ)'}
 
 
 def parse(source):

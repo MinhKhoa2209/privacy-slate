@@ -90,3 +90,35 @@ def test_vietnamese_surrogates_look_vietnamese_and_use_unassigned_prefix():
 def test_rules_vi_detect_is_pure():
     text = 'CCCD: 001099012345'
     assert rules_vi.detect(text) == rules_vi.detect(text)
+
+
+def test_addresses_with_units_streets_and_admin_areas():
+    text = ('Địa chỉ: số 12 ngõ 34 phố Kim Mã, Ba Đình, Hà Nội.\n'
+            'Giao tới tầng 3, 45 Lê Duẩn, phường Bến Nghé, quận 1 nhé.\n'
+            'Hẹn ngày 15 tháng 3, phòng họp số 2.')
+    assert [x for x in found(text) if x[0] == 'ADDRESS'] == [
+        ('ADDRESS', 'số 12 ngõ 34 phố Kim Mã, Ba Đình, Hà Nội'),
+        ('ADDRESS', 'tầng 3, 45 Lê Duẩn, phường Bến Nghé, quận 1')]
+
+
+def test_english_dates_and_legal_phrases_are_not_addresses():
+    text = 'Signed on 15 Oct 2024, by and between the parties, effective 09/15/2026 at noon.'
+    assert [x for x in found(text) if x[0] == 'ADDRESS'] == []
+
+
+def test_mixed_greetings_and_foreign_names_in_vietnamese_text():
+    text = 'Hi Quân, nhờ anh gửi file trước 5h. Cảm ơn Thảo nhé! @Khoa xem giúp.'
+    assert [v for label, v in found(text) if label == 'PERSON'] == ['Quân', 'Thảo', 'Khoa']  # rules only, no English model
+
+
+def test_ascii_surname_lookalikes_are_not_names():
+    text = 'She moved to La Romana last year and later to La Fayette.'
+    assert [x for x in found(text) if x[0] == 'PERSON'] == []
+
+
+def test_address_masking_styles():
+    text = 'Địa chỉ: 45 Lê Duẩn, phường Bến Nghé, quận 1'
+    spans = [Candidate(9, len(text), 'ADDRESS', ('rule:address-vi',))]
+    ids = [e['id'] for e in annotate(text, spans)]
+    assert render(text, spans, ids)['masked_text'] == 'Địa chỉ: [ADDRESS_1]'
+    assert render(text, spans, ids, 'partial')['masked_text'] == 'Địa chỉ: ***, quận 1'

@@ -6,7 +6,7 @@ import { codePointCount } from '../lib/offsets';
 export const MAX_CHARACTERS = 200_000;
 export const MAX_UPLOAD = 10 * 1024 * 1024;
 type DocumentAnalysis = Analysis & { input: string };
-export type Source = { kind: 'paste' } | { kind: 'file'; name: string; size: number; extracted: Extracted };
+export type Source = { kind: 'paste' } | { kind: 'file'; name: string; size: number; extracted: Extracted; file: File };
 export type Stage = 'empty' | 'editing' | 'extracting' | 'checking' | 'analyzing' | 'reviewing';
 const key = (e: { start: number; end: number; label: string }) => `${e.start}:${e.end}:${e.label}`;
 const overlaps = (a: { start: number; end: number }, b: { start: number; end: number }) => a.start < b.end && b.start < a.end;
@@ -64,7 +64,7 @@ export function useWorkspace() {
     try {
       const extracted = await api.extract(file, controller.signal);
       if (job !== generation.current) return;
-      setText(extracted.text); setSource({ kind: 'file', name: file.name, size: file.size, extracted }); setChecking(true);
+      setText(extracted.text); setSource({ kind: 'file', name: file.name, size: file.size, extracted, file }); setChecking(true);
     } catch (err) {
       if (job === generation.current && !controller.signal.aborted) setError(errorMessage(err));
     } finally { if (job === generation.current) setExtracting(false); }
@@ -195,9 +195,29 @@ export function useWorkspace() {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
+  const [exporting, setExporting] = useState(false);
+  const original = source.kind === 'file' ? source : null;
+  const exportKind = original && original.extracted.kind !== 'txt' && !original.extracted.warnings.includes('OCR_USED') && text === original.extracted.text ? original.extracted.kind : null;
+  const exportName = original ? `${original.name.replace(/\.[^.]+$/, '')}-da-che.${original.extracted.kind}` : '';
+  const exportOriginal = async () => {
+    if (!original || !exportKind || !analysis || rendering || exporting || !selected.size) return;
+    const job = generation.current;
+    setExporting(true); setCopyStatus('');
+    try {
+      const blob = await api.exportFile(original.file, text, analysis, selected, style);
+      if (job !== generation.current) return;
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a'); link.href = url; link.download = exportName; link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setCopyStatus(exportKind === 'pdf' ? 'Đã tải PDF đã che (dạng ảnh, không còn lớp chữ).' : 'Đã tải DOCX đã che. Hãy mở lại để kiểm tra trước khi chia sẻ.');
+    } catch (err) {
+      if (job === generation.current) setError(errorMessage(err));
+    } finally { if (job === generation.current) setExporting(false); }
+  };
+
   const stage: Stage = extracting ? 'extracting' : analyzing ? 'analyzing' : checking ? 'checking' : analysis ? 'reviewing' : text ? 'editing' : 'empty';
   return { text, source, stage, analysis, selected, preview, analyzing, rendering, editing, extracting, error, notice, copyStatus,
-    sensitivity, setSensitivity, style, setStyle, activeId, setActiveId, downloadName,
+    sensitivity, setSensitivity, style, setStyle, activeId, setActiveId, downloadName, exportKind, exportName, exporting, exportOriginal,
     changeText, loadFile, cancel, analyze, updateSelection, addSpan, removeSpans, copy, download };
 }
 export type WorkspaceState = ReturnType<typeof useWorkspace>;

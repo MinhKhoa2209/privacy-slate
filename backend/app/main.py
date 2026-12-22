@@ -3,7 +3,7 @@ import json
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from .schemas import MAX_CHARACTERS, MAX_SPANS, AnalyzeRequest, AnalyzeResponse, AnnotateRequest, AnnotateResponse, RenderRequest, RenderResponse
@@ -11,10 +11,11 @@ from .nlp.entities import Candidate, document_hash, entity_id
 from .nlp import engine
 from .nlp.engine import VERSION, SENSITIVITY
 from .nlp.entities import LABELS
-from .documents import MAX_BYTES as MAX_UPLOAD, ExtractionError, extract
+from .documents import MAX_BYTES as MAX_UPLOAD, ExtractionError, extract, sniff
 from .evaluation_report import evaluation_payload
 from .nlp.span_resolver import resolve
-from .nlp.pseudonymizer import annotate, render
+from .nlp.pseudonymizer import annotate, render, replacements
+from .export import mask_docx, redact_pdf
 from .services.model_registry import ModelRegistry, ROOT
 
 
@@ -26,7 +27,9 @@ class PrivateBodyLimit:
     async def __call__(self, scope, receive, send):
         if scope['type'] != 'http':
             return await self.app(scope, receive, send)
-        limit = self.upload_bytes if scope.get('path') == '/api/v1/extract' else self.max_bytes
+        path = scope.get('path')
+        limit = (self.upload_bytes if path == '/api/v1/extract' else
+                 self.upload_bytes + self.max_bytes if path == '/api/v1/export' else self.max_bytes)
 
         response_started = False
 
@@ -79,7 +82,8 @@ def create_app(registry=None):
 
     app = FastAPI(title='Privacy Slate API', version='0.1.0', lifespan=lifespan)
     app.add_middleware(CORSMiddleware, allow_origins=['http://localhost:5173', 'http://127.0.0.1:5173'],
-                       allow_methods=['GET', 'POST'], allow_headers=['Content-Type'])
+                       allow_methods=['GET', 'POST'], allow_headers=['Content-Type'],
+                       expose_headers=['X-Replaced-Occurrences'])
     app.add_middleware(PrivateBodyLimit)
 
     @app.exception_handler(RequestValidationError)
@@ -141,8 +145,7 @@ def create_app(registry=None):
         except ExtractionError as error:
             raise HTTPException(413 if error.code in ('FILE_TOO_LARGE', 'TOO_MANY_PAGES', 'TOO_MANY_CHARACTERS') else 422, error.code) from None
 
-    @app.post('/api/v1/render', response_model=RenderResponse)
-    def render_document(body: RenderRequest):
+    def checked_spans(body):
         digest = document_hash(body.text)
         if digest != body.document_hash:
             raise HTTPException(409, 'DOCUMENT_CHANGED')
@@ -154,10 +157,57 @@ def create_app(registry=None):
             if span.id != entity_id(digest, span.start, span.end, span.label.value):
                 raise HTTPException(422, 'ENTITY_ID_MISMATCH')
             previous_end = span.end
+        return [Candidate(s.start, s.end, s.label.value, ()) for s in items]
+
+    @app.post('/api/v1/render', response_model=RenderResponse)
+    def render_document(body: RenderRequest):
+        spans = checked_spans(body)
         try:
-            return render(body.text, [Candidate(s.start, s.end, s.label.value, ()) for s in items], body.selected_ids, body.style)
+            return render(body.text, spans, body.selected_ids, body.style)
         except ValueError:
             raise HTTPException(422, 'INVALID_SELECTION') from None
+
+    @app.post('/api/v1/export')
+    async def export_document(request: Request):
+        """Masked copy of the original file. Body: 4-byte big-endian length, a render request as JSON,
+        then the original file bytes. The file is extracted again and must give the reviewed text."""
+        data = await request.body()
+        if len(data) < 4:
+            raise HTTPException(422, 'INVALID_EXPORT_BODY')
+        size = int.from_bytes(data[:4], 'big')
+        if not 0 < size <= len(data) - 4:
+            raise HTTPException(422, 'INVALID_EXPORT_BODY')
+        try:
+            body = RenderRequest.model_validate_json(data[4:4 + size])
+        except ValueError:
+            raise HTTPException(422, 'INVALID_EXPORT_BODY') from None
+        original = data[4 + size:]
+        try:
+            kind = sniff(original) if original else 'txt'
+            if kind not in ('docx', 'pdf'):
+                raise HTTPException(422, 'EXPORT_NEEDS_DOCX_OR_PDF')
+            extracted = extract(original)
+            if 'OCR_USED' in extracted['warnings']:
+                raise HTTPException(422, 'EXPORT_NEEDS_TEXT_LAYER')
+            if extracted['text'] != body.text:
+                raise HTTPException(409, 'FILE_DOES_NOT_MATCH_TEXT')
+            spans = checked_spans(body)
+            try:
+                chosen, _ = replacements(body.text, spans, body.selected_ids, body.style)
+            except ValueError:
+                raise HTTPException(422, 'INVALID_SELECTION') from None
+            if not chosen:
+                raise HTTPException(422, 'NOTHING_SELECTED')
+            if kind == 'docx':
+                content, report = mask_docx(original, chosen)
+                media = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+            else:
+                content, report = redact_pdf(original, [c for c in chosen])
+                media = 'application/pdf'
+        except ExtractionError as error:
+            raise HTTPException(413 if error.code in ('FILE_TOO_LARGE', 'TOO_MANY_PAGES', 'TOO_MANY_CHARACTERS') else 422, error.code) from None
+        return Response(content, media_type=media, headers={'X-Replaced-Occurrences': str(report['replaced']),
+                                                            'Cache-Control': 'no-store'})
 
     @app.post('/api/v1/annotate', response_model=AnnotateResponse)
     def annotate_spans(body: AnnotateRequest):

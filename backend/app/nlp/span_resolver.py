@@ -1,7 +1,8 @@
 from .entities import Candidate
 
 # Cue-backed identifiers win over a phone-shaped reading of the same digits.
-PRIORITY = {'EMAIL': 0, 'NATIONAL_ID': 1, 'TAX_ID': 1, 'PASSPORT': 1, 'BANK_ACCOUNT': 1, 'PHONE': 2, 'PERSON': 3}
+PRIORITY = {'EMAIL': 0, 'NATIONAL_ID': 1, 'TAX_ID': 1, 'PASSPORT': 1, 'BANK_ACCOUNT': 1, 'PHONE': 2, 'ADDRESS': 3, 'PERSON': 4}
+# A street named after a person ("89 Võ Thị Sáu, Quận 3") is part of an address, not a name.
 
 
 def resolve(text: str, candidates: list[Candidate]) -> tuple[list[Candidate], list[str]]:

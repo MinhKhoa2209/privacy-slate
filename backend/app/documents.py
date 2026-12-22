@@ -1,4 +1,4 @@
-"""Text extraction for uploaded documents (TXT, DOCX, PDF with a text layer).
+"""Text extraction for uploaded documents (TXT, DOCX, PDF; scanned PDFs through optional OCR).
 
 Everything happens in memory: no temporary files, no logging of names or content. The
 result is plain text plus segments (page, paragraph, table) so a span can be located.
@@ -6,6 +6,8 @@ Masking applies to this extracted text; the original file is never modified.
 """
 import io
 import logging
+import os
+import shutil
 import re
 import unicodedata
 import zipfile
@@ -14,6 +16,9 @@ MAX_BYTES = 10 * 1024 * 1024
 MAX_PAGES = 50
 MAX_CHARACTERS = 200_000
 MAX_UNZIPPED = 100 * 1024 * 1024
+MAX_OCR_PAGES = 20
+OCR_DPI = 300
+WINDOWS_TESSERACT = r'C:\Program Files\Tesseract-OCR\tesseract.exe'
 logging.getLogger('pypdf').setLevel(logging.ERROR)  # its warnings would only add noise to server logs
 DETACHED = set('ảạằắẳẵặầấẩẫậẻẽẹềếểễệỉĩịỏọồốổỗộờớởỡợủũụừứửữựỳỷỹỵ')
 CONTROL = re.compile(r'[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]')
@@ -127,6 +132,57 @@ def extract_docx(data):
     return b, 0, warnings
 
 
+def tesseract():
+    """Path of a local Tesseract binary, or None. OCR is optional and never downloads anything."""
+    if os.environ.get('PRIVACY_SLATE_OCR', '1') == '0':
+        return None
+    try:
+        import pytesseract  # noqa: F401
+        import pypdfium2  # noqa: F401
+    except ImportError:
+        return None
+    for path in (os.environ.get('TESSERACT_CMD'), shutil.which('tesseract'), WINDOWS_TESSERACT):
+        if path and os.path.isfile(path):
+            return path
+    return None
+
+
+def ocr_pdf(data, count):
+    """Render each page in memory and read it with Tesseract (Vietnamese + English when installed)."""
+    binary = tesseract()
+    if binary is None or count > MAX_OCR_PAGES:
+        raise ExtractionError('NO_TEXT_LAYER')
+    import pypdfium2 as pdfium
+    import pytesseract
+    pytesseract.pytesseract.tesseract_cmd = binary
+    try:
+        installed = set(pytesseract.get_languages(config=''))
+    except Exception:
+        installed = set()
+    languages = '+'.join(code for code in ('vie', 'eng') if code in installed) or 'eng'
+    document = pdfium.PdfDocument(data)
+    b, empty, count = _Builder(), [], len(document)
+    try:
+        for i in range(count):
+            image = document[i].render(scale=OCR_DPI / 72).to_pil().convert('L')
+            text = pytesseract.image_to_string(image, lang=languages, config='--psm 3')
+            if len(text.strip()) < 10:
+                empty.append(i + 1)
+            b.add(text, 'page', f'Trang {i + 1}')
+    except ExtractionError:
+        raise
+    except Exception:
+        raise ExtractionError('NO_TEXT_LAYER') from None
+    finally:
+        document.close()
+    if not b.text().strip():
+        raise ExtractionError('NO_TEXT_LAYER')
+    warnings = ['OCR_USED'] + ([f'EMPTY_PAGES:{",".join(map(str, empty))}'] if empty else [])
+    if 'vie' not in installed:
+        warnings.append('OCR_NO_VIETNAMESE')
+    return b, count, warnings
+
+
 def extract_pdf(data):
     from pypdf import PdfReader
     from pypdf.errors import PdfReadError
@@ -148,7 +204,7 @@ def extract_pdf(data):
     except (PdfReadError, Exception):
         raise ExtractionError('CORRUPTED') from None
     if not b.text().strip() or len(empty) == len(pages):
-        raise ExtractionError('NO_TEXT_LAYER')
+        return ocr_pdf(data, len(pages))
     warnings = [f'EMPTY_PAGES:{",".join(map(str, empty))}'] if empty else []
     return b, len(pages), warnings
 

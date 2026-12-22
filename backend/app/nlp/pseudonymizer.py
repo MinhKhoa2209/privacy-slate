@@ -4,7 +4,7 @@ from .entities import LABELS, Candidate, document_hash, entity_id
 
 
 def identity_key(label: str, value: str) -> str:
-    if label == 'PERSON':
+    if label in ('PERSON', 'ADDRESS'):
         return ' '.join(value.casefold().split())
     if label == 'EMAIL':
         if '@' not in value:
@@ -54,6 +54,9 @@ def partial(label: str, value: str) -> str:
         digits = [i for i, c in enumerate(value) if c.isdigit()]
         keep = set(digits[-4:])
         return ''.join(c if (not c.isdigit() or i in keep) else '*' for i, c in enumerate(value))
+    if label == 'ADDRESS':  # keep the last component (city or province) only
+        parts = [p.strip() for p in value.split(',')]
+        return '***, ' + parts[-1] if len(parts) > 1 else '***'
     if label != 'PERSON':  # identifiers: keep the last 3 characters only
         keep = {i for i, c in enumerate(value) if c.isalnum()}
         last = set(sorted(keep)[-3:])
@@ -76,6 +79,8 @@ def surrogate(label: str, number: int, value: str = '') -> str:
         return f'X0000{number % 1000:03d}'
     if label == 'BANK_ACCOUNT':
         return f'0000000{number % 1000:03d}'
+    if label == 'ADDRESS':
+        return f'Số {number} đường Giả Định, phường Mẫu, quận Ví Dụ'
     vi = any(c in VI_HINT for c in value.lower()) or value.split()[:1] in (['Nguyen'], ['Tran'], ['Pham'], ['Hoang'])
     names = VI_FAKE_NAMES if vi else FAKE_NAMES
     name = names[(number - 1) % len(names)]
@@ -84,14 +89,15 @@ def surrogate(label: str, number: int, value: str = '') -> str:
     return name if number <= len(FAKE_NAMES) else f'{name} {number}'
 
 
-def render(text: str, spans: list[Candidate], selected_ids: list[str], style: str = 'placeholder') -> dict:
+def replacements(text: str, spans: list[Candidate], selected_ids: list[str], style: str = 'placeholder'):
+    """Selected spans with the text that replaces them, plus all annotated entities."""
     selected = set(selected_ids)
     if len(selected) != len(selected_ids):
         raise ValueError('Duplicate selected IDs.')
     entities = annotate(text, spans)
     if not selected.issubset({e['id'] for e in entities}):
         raise ValueError('Selected ID does not exist in the document.')
-    parts, position, replaced, groups = [], 0, 0, set()
+    chosen = []
     for entity in entities:
         if entity['id'] not in selected:
             continue
@@ -102,11 +108,18 @@ def render(text: str, spans: list[Candidate], selected_ids: list[str], style: st
             replacement = surrogate(entity['label'], int(entity['placeholder'].rsplit('_', 1)[1].rstrip(']')), value)
         else:
             replacement = entity['placeholder']
-        parts.extend([text[position:entity['start']], replacement])
+        chosen.append({**entity, 'value': value, 'replacement': replacement})
+    return chosen, entities
+
+
+def render(text: str, spans: list[Candidate], selected_ids: list[str], style: str = 'placeholder') -> dict:
+    chosen, entities = replacements(text, spans, selected_ids, style)
+    parts, position = [], 0
+    for entity in chosen:
+        parts.extend([text[position:entity['start']], entity['replacement']])
         position = entity['end']
-        replaced += 1
-        groups.add(entity['group_id'])
     parts.append(text[position:])
+    replaced = len(chosen)
     warnings = ['REVIEW_OUTPUT_BEFORE_SHARING']
     if style == 'partial':
         warnings.append('PARTIAL_MASK_KEEPS_FRAGMENTS')
@@ -116,4 +129,4 @@ def render(text: str, spans: list[Candidate], selected_ids: list[str], style: st
         warnings.append('DETECTED_ENTITIES_RETAINED_BY_SELECTION')
     return {'document_hash': document_hash(text), 'masked_text': ''.join(parts),
             'replaced_occurrences': replaced, 'retained_occurrences': len(entities)-replaced,
-            'unique_replacements': len(groups), 'warnings': warnings}
+            'unique_replacements': len({e['group_id'] for e in chosen}), 'warnings': warnings}

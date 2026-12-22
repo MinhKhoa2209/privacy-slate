@@ -60,7 +60,7 @@ We also trained a Vietnamese model on synthetic data. It scored almost 100% on s
 
 For English we used NVIDIA Nemotron-PII, split by document ID, with near-duplicates removed using MinHash LSH. The 3,000-document holdout set was locked before the first experiment and scored exactly once.
 
-There was no suitable Vietnamese dataset, so we wrote and labelled three sets by hand: a dev set used only to build the rules, a Vietnamese test set and a mixed Vietnamese–English test set. Their manifests were locked before scoring.
+There was no suitable Vietnamese dataset, so we wrote and labelled our own: dev sets used only to build the rules, and two new test sets with 380 Vietnamese and 160 mixed Vietnamese–English documents. The test sets were written and locked before we touched the rules, and scored once.
 
 [Point to the status line at the top of the Evaluation page.]
 
@@ -68,16 +68,20 @@ This page only shows numbers when the report matches the model, rules and code t
 
 ## 5:20–6:40 — Results
 
-[Switch between the English, Vietnamese and Mixed tabs.]
+[Switch between the English, Vietnamese test v2 and Mixed test v2 tabs.]
 
 English: an F1 of 98.6%, practically unchanged from 98.64% for v3 on the same holdout. Compared with v2, v3 gained 6.84 F1 points, with a 95% confidence interval of 6.14 to 7.55.
 
-Vietnamese: an F1 of 93.4%. National IDs, tax codes and passports were all correct on this set, and person names reached 93.5%.
+Vietnamese: an F1 of 91.3%, addresses included. National IDs, tax codes, passports and emails were all correct; person names reached 89% and addresses 85%.
 
-Mixed text is the weak spot: 83% F1, mostly because English names inside Vietnamese paragraphs and names without accents are missed. We kept this number as it is rather than tuning the rules on the test set itself.
+Mixed text: 82.3% F1. The previous version scored 59% on the same test set, so names in mixed messages went from 53% to 82%. On our dev sets we reach about 98%; that gap tells us the rules still fit the dev data better than new text, and we report the test number as it is.
 
 ## 6:40–7:50 — Limitations and conclusion
 
-The Vietnamese sets are small and written by the same author as the rules, so the results may be optimistic. The app does not yet detect addresses, birth dates or passwords, has no OCR, and does not export masked Word or PDF files. Users should still read the masked text before sharing it.
+[Upload a DOCX file, click the masked .docx download, open the result.]
+
+For Word files, the app exports the same file with the values replaced and the formatting kept. For PDFs, every page is redrawn as an image with black boxes, so no original text is left in the file. Scanned PDFs are read with OCR when Tesseract is installed.
+
+Limitations: the Vietnamese sets were written by the same author as the rules, so the results may be optimistic. Names in mixed chat messages and addresses without a house number are still often missed. Users should still read the masked text before sharing it.
 
 To sum up, we built an NER model trained from scratch, a Vietnamese layer that keeps false alarms in check, a safe document workflow and an honest evaluation process, all running locally on CPU. Thank you for listening.
