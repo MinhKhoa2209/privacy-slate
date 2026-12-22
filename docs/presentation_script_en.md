@@ -60,7 +60,7 @@ We also trained a Vietnamese model on synthetic data. It scored almost 100% on s
 
 For English we used NVIDIA Nemotron-PII, split by document ID, with near-duplicates removed using MinHash LSH. The 3,000-document holdout set was locked before the first experiment and scored exactly once.
 
-There was no suitable Vietnamese dataset, so we wrote and labelled our own: dev sets used only to build the rules, and two new test sets with 380 Vietnamese and 160 mixed Vietnamese–English documents. The test sets were written and locked before we touched the rules, and scored once.
+There was no suitable Vietnamese dataset, so we wrote and labelled our own: dev sets used only to build the rules, and the newest test sets with 248 Vietnamese and 191 mixed Vietnamese–English documents, in genres we never developed on: Zalo groups, shipping labels, invoices, Slack. Each test set was written and locked before we touched the rules, and scored once. Only after that did an old test set become development data.
 
 [Point to the status line at the top of the Evaluation page.]
 
@@ -68,13 +68,13 @@ This page only shows numbers when the report matches the model, rules and code t
 
 ## 5:20–6:40 — Results
 
-[Switch between the English, Vietnamese test v2 and Mixed test v2 tabs.]
+[Switch between the English, Vietnamese test v3 and Mixed test v3 tabs.]
 
 English: an F1 of 98.6%, practically unchanged from 98.64% for v3 on the same holdout. Compared with v2, v3 gained 6.84 F1 points, with a 95% confidence interval of 6.14 to 7.55.
 
-Vietnamese: an F1 of 91.3%, addresses included. National IDs, tax codes, passports and emails were all correct; person names reached 89% and addresses 85%.
+Vietnamese: an F1 of 91.5%, addresses included, up from 79% for the previous version on the same set. Person names went from 78% to 92%.
 
-Mixed text: 82.3% F1. The previous version scored 59% on the same test set, so names in mixed messages went from 53% to 82%. On our dev sets we reach about 98%; that gap tells us the rules still fit the dev data better than new text, and we report the test number as it is.
+Mixed text: 85.6% F1, up from 78%. Precision is above 93% on both sets; what is left is mostly missed names in mixed chat messages and addresses without a house number. On development data we reach about 98%; that gap tells us the rules still fit the data we have seen better than new text, and we report the test number as it is.
 
 ## 6:40–7:50 — Limitations and conclusion
 

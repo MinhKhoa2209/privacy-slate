@@ -68,7 +68,7 @@ OCR chạy trên máy, tối đa 20 trang, mỗi trang vẽ ở 300 DPI trong b�
 ## Giới hạn
 
 - Địa chỉ chỉ được nhận khi có số nhà, đơn vị (tầng, phòng, ngõ…) hoặc từ gợi ý; địa chỉ nước ngoài chưa được hỗ trợ. Chưa nhận diện ngày sinh, mật khẩu, mã OTP, biển số.
-- Tên người viết thường, tên trong tin nhắn trộn Việt – Anh và tên không dấu dễ bị bỏ sót.
+- Tên một âm tiết không có danh xưng, tên nước ngoài lạ trong tin nhắn trộn Việt – Anh và tên không dấu vẫn có thể bị bỏ sót.
 - PDF che dạng ảnh không che được chữ nằm sẵn trong ảnh (chữ ký, con dấu, logo).
 - Dãy số dài đúng đầu số di động (ví dụ mật khẩu wifi 0988…) có thể bị nhận nhầm là số điện thoại.
 - Vẫn cần tự đọc lại bản đã che trước khi chia sẻ.

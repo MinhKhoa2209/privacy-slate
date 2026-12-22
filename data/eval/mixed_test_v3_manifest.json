@@ -1,0 +1,23 @@
+{
+  "name": "mixed_test_v3",
+  "language": "Trộn Việt–Anh v3 (test, thể loại mới)",
+  "documents": 191,
+  "entities": {
+    "PERSON": 223,
+    "EMAIL": 12,
+    "PASSPORT": 4,
+    "ADDRESS": 21,
+    "PHONE": 18,
+    "BANK_ACCOUNT": 5,
+    "TAX_ID": 2,
+    "NATIONAL_ID": 2
+  },
+  "documents_without_entities": 18,
+  "source": "data/eval/mixed_test_v3.src.txt",
+  "source_sha256": "30553b5b33e751a47022443af9ed05cf73f2fa9d197cb52339c49294bf3716c0",
+  "jsonl": "data/eval/mixed_test_v3.jsonl",
+  "jsonl_sha256": "bfff4336abdd81e4e09b036e2a5c710b8b5ffa9df7354ee54c56d0c53a6b57ee",
+  "author": "hand-written by Claude (AI) for this project; all names and numbers are invented",
+  "locked_before": "training of the Vietnamese model (ner-vi) and any tuning on these sets",
+  "label_policy": "titles excluded from PERSON; street/school/company names are not PERSON; every phone number (personal, office, hotline) is PHONE; codes, OTPs, order ids are not labelled"
+}

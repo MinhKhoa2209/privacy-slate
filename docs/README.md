@@ -6,17 +6,17 @@
 - **Chạy offline trên CPU:** không cần GPU, Internet, database hay dịch vụ ngoài. Văn bản và tệp chỉ nằm trong bộ nhớ, không ghi đĩa, không lưu lịch sử.
 - **Đánh giá trung thực:** mọi lựa chọn làm trên validation hoặc tập dev; tập kiểm tra được viết và khóa manifest trước khi chỉnh, rồi chỉ chấm một lần sau khi chốt. Trang *Đánh giá* chỉ hiện số liệu khi báo cáo khớp với engine đang chạy.
 
-## Kết quả (engine v4.1, chế độ Cân bằng)
+## Kết quả (engine v4.2, chế độ Cân bằng)
 
 | Tập đánh giá | Văn bản | Thực thể | Precision | Recall | F1 | CI 95% F1 |
 |---|---:|---:|---:|---:|---:|---:|
-| Tiếng Anh · holdout v3 | 3.000 | 5.433 | 98,73% | 98,55% | **98,64%** | 98,32–98,92% |
-| Tiếng Việt · test v2 (viết tay) | 380 | 398 | 94,85% | 87,94% | **91,26%** | 88,40–93,49% |
-| Trộn Việt – Anh · test v2 (viết tay) | 160 | 250 | 92,08% | 74,40% | **82,30%** | 77,27–86,75% |
+| Tiếng Anh · holdout v3 | 3.000 | 5.433 | 98,75% | 98,53% | **98,64%** | 98,32–98,92% |
+| Tiếng Việt · test v3 (viết tay) | 248 | 318 | 93,73% | 89,31% | **91,47%** | 88,46–94,12% |
+| Trộn Việt – Anh · test v3 (viết tay) | 191 | 287 | 95,30% | 77,70% | **85,60%** | 81,57–89,26% |
 
 - **Tiếng Anh:** holdout v3 đã được chấm cho v3 (F1 98,64%); lớp tiếng Anh giữ nguyên model và policy, nên đây là kiểm tra hồi quy. So với v2 trên cùng holdout, v3 tăng **+6,84 điểm F1** (paired bootstrap, CI 95% +6,14 đến +7,55).
-- **Tập test v2** (540 văn bản, có thêm nhãn địa chỉ) được viết và khóa trước khi chỉnh v4.1; quy tắc chỉ chỉnh trên ba tập dev. Cùng tập này, engine v4 đạt F1 85,2% (tiếng Việt) và 59,0% (trộn), nên v4.1 tăng **+6,0** và **+23,3 điểm**. Tên người trong văn bản trộn tăng từ 53,3% lên 82,3%.
-- **Còn yếu:** tên người trong tin nhắn trộn (recall 73%) và địa chỉ không có số nhà (F1 tiếng Việt 84,6%, trộn 44,4%). Trên tập dev, F1 khoảng 97–98%; khoảng cách với test cho thấy quy tắc khớp tập dev hơn mức tổng quát.
+- **Tập test v3** (439 văn bản, thể loại mới: nhóm Zalo, phiếu giao hàng, hóa đơn, hợp đồng, SMS ngân hàng, Slack, chat hỗ trợ khách hàng) được viết và khóa trước khi chỉnh v4.2; quy tắc chỉ chỉnh trên các tập đã xem. Trên cùng tập này, engine v4.1 đạt 79,3% (tiếng Việt) và 78,3% (trộn), nên v4.2 tăng **+12,2** và **+7,3 điểm**.
+- **Còn yếu:** tên người trong tin nhắn trộn (recall 77%) và địa chỉ (F1 70% tiếng Việt, 56% trộn). Trên dữ liệu phát triển F1 khoảng 98%; khoảng cách 7–13 điểm với test cho thấy quy tắc khớp dữ liệu phát triển hơn mức tổng quát.
 - Các tập tiếng Việt do Claude soạn và gán nhãn thủ công, mọi tên, số và địa chỉ đều giả. Cùng một tác giả viết quy tắc và dữ liệu, nên kết quả có thể lạc quan so với văn bản thật.
 
 Chi tiết: [báo cáo đồ án](project_report.md), [báo cáo đánh giá v3](reports/training_evaluation_v3.md), [model card](reports/model_card.md), [dataset card](reports/dataset_card.md).
@@ -44,12 +44,14 @@ Chi tiết: [báo cáo đồ án](project_report.md), [báo cáo đánh giá v3]
 - **Word vectors FastText tự train** (CBOW, 128 chiều, subword 3–5 ký tự) ghép với **hash embedding** (NORM, PREFIX, SUFFIX, SHAPE).
 - Encoder **CNN Maxout** 4 lớp và bộ giải mã **transition-based**; Adam, **warmup + giảm tuyến tính**, dropout 0,2.
 
-**Lớp tiếng Việt** (quy tắc, phát triển trên ba tập dev: 40 + 20 văn bản tiếng Việt, 30 văn bản trộn)
+**Lớp tiếng Việt** (quy tắc, phát triển trên các tập đã xem: tập dev và test v1–v2, 797 văn bản)
 - Tên người: họ phổ biến + 1–4 âm tiết viết hoa, nhãn trường ("Họ và tên:", "Người liên hệ:"), danh xưng ("anh", "chị", "ông"…), câu tự giới thiệu ("mình là…"), tên viết hoa toàn bộ trên biểu mẫu, tên không dấu với họ đặc trưng. Loại trừ tên đường, trường, công ty, địa danh dựa vào từ đứng trước.
 - Số điện thoại: đầu số di động/cố định Việt Nam hợp lệ (kể cả +84), hoặc 8–11 chữ số sau từ gợi ý ("SĐT", "hotline", "Zalo"…); bỏ qua khi đứng sau "mã đơn", "hợp đồng", "STK"…
 - CCCD/CMND (kiểm tra mã tỉnh), mã số thuế, hộ chiếu, số tài khoản: chỉ khi có nhãn trường đi kèm.
 - Địa chỉ: bắt đầu từ từ gợi ý ("Địa chỉ:", "giao tới", "ở"…) hoặc từ chỉ đơn vị (số, tầng, phòng, ngõ, hẻm, chung cư…), nối các phần cách nhau bằng dấu phẩy khi mỗi phần có dạng địa chỉ; cần có từ hành chính (phường, quận, tỉnh…) hoặc tên đường, và loại ngày tháng.
 - Văn bản trộn: tên sau lời chào ("Hi", "Thanks", "Gửi", "Cảm ơn", `@tên`), giữ tên nước ngoài do model tiếng Anh tìm được trong đoạn tiếng Việt; họ không dấu trùng từ thường ("La", "Ly") phải có dấu mới được tính.
+- Tên không có họ (v4.2): sau danh xưng hoặc vai trò ("Chị Hải Yến", "shipper Hà Văn Tiến", "Driver Sang"), hai–ba âm tiết đều là tên phổ biến và không phải địa danh ("Bảo Long", "Ngoc Bich"), tên đứng cạnh một tên đã biết trong danh sách ("Phuong, Alex, Tùng và Hannah"), lặp lại tên đã thấy, tên viết thường khi gọi ("bạn hoàng ơi"). Các luật này chỉ chạy trong đoạn tiếng Việt và đoạn trộn.
+- Số tổng đài 1800/1900; số tài khoản sau "tài khoản", "TK", "account"; bỏ qua số sau "mật khẩu", "wifi".
 
 **Giải quyết chồng lấn:** EMAIL > nhóm định danh có nhãn > PHONE > ADDRESS > PERSON; cùng loại ưu tiên span dài hơn.
 

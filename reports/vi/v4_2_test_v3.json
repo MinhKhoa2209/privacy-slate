@@ -1,0 +1,53 @@
+{
+  "question": "How much did v4.2 change results on text it was never tuned on?",
+  "protocol": "vi_test_v3 (248 docs, 318 entities) and mixed_test_v3 (191 docs, 287 entities) were written and locked (commit 480f4fc) before the v4.2 tuning, which used the seen sets (dev sets, test v1 and v2) only. The engine was frozen (commit d6d1d04), then v4.1 and v4.2 were each scored once, balanced mode, 1,000 bootstrap resamples by document.",
+  "v4_1": {
+    "vi_test_v3": {
+      "f1": 0.7928571428571428,
+      "ci95": [
+        0.7464042207792208,
+        0.8330278454072009
+      ],
+      "person_f1": 0.7755102040816326,
+      "address_f1": 0.5882352941176471,
+      "precision": 0.9173553719008265,
+      "recall": 0.6981132075471698
+    },
+    "mixed_test_v3": {
+      "f1": 0.7827788649706457,
+      "ci95": [
+        0.7344906064123023,
+        0.8292834733326586
+      ],
+      "person_f1": 0.7777777777777778,
+      "address_f1": 0.5555555555555556,
+      "precision": 0.8928571428571429,
+      "recall": 0.6968641114982579
+    }
+  },
+  "v4_2": {
+    "vi_test_v3": {
+      "f1": 0.9146537842190016,
+      "ci95": [
+        0.8846044045676998,
+        0.9411764705882353
+      ],
+      "precision": 0.9372937293729373,
+      "recall": 0.8930817610062893,
+      "person_f1": 0.923469387755102,
+      "address_f1": 0.704225352112676
+    },
+    "mixed_test_v3": {
+      "f1": 0.8560460652591171,
+      "ci95": [
+        0.8156851790995728,
+        0.892606022052587
+      ],
+      "precision": 0.9529914529914529,
+      "recall": 0.7770034843205574,
+      "person_f1": 0.8635235732009926,
+      "address_f1": 0.5555555555555556
+    }
+  },
+  "dev_pool_v4_2_micro_f1": 0.9832
+}

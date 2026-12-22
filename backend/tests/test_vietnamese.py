@@ -122,3 +122,33 @@ def test_address_masking_styles():
     ids = [e['id'] for e in annotate(text, spans)]
     assert render(text, spans, ids)['masked_text'] == 'Địa chỉ: [ADDRESS_1]'
     assert render(text, spans, ids, 'partial')['masked_text'] == 'Địa chỉ: ***, quận 1'
+
+
+def test_names_after_titles_and_roles_without_surname():
+    text = 'Chị Ngọc Lan nhờ em gửi file. Shipper Trịnh Văn Hòa đã giao hàng. Tổng đài viên Mai Hương xin nghe.'
+    assert [v for label, v in found(text) if label == 'PERSON'] == ['Ngọc Lan', 'Trịnh Văn Hòa', 'Mai Hương']
+
+
+def test_given_names_in_a_row_but_not_places():
+    text = 'Hôm qua Thanh Tâm ghé văn phòng. Chi nhánh Bình Dương và Long An đều đạt chỉ tiêu.'
+    assert [v for label, v in found(text) if label == 'PERSON'] == ['Thanh Tâm']
+
+
+def test_list_neighbours_and_repeats_of_a_known_name():
+    text = 'Ca trực gồm Quyên, Dũng và Hiếu. Nhắc Quyên mang chìa khóa.'
+    assert [v for label, v in found(text) if label == 'PERSON'] == ['Quyên', 'Dũng', 'Hiếu', 'Quyên']
+
+
+def test_lower_case_vocative_and_hotline():
+    text = 'chị thắm ơi, tổng đài 1900 1234 báo lỗi rồi'
+    assert found(text) == [('PERSON', 'thắm'), ('PHONE', '1900 1234')]
+
+
+def test_wifi_password_is_not_a_phone_and_account_cue_is_a_bank_account():
+    text = 'Mật khẩu wifi: 0912000111. Chuyển vào tài khoản 0601000123456 tại BIDV.'
+    assert found(text) == [('BANK_ACCOUNT', '0601000123456')]
+
+
+def test_address_with_building_name_and_trailing_words_trimmed():
+    text = 'Hẹn ở Saigon Hub, 12 Pasteur, Bến Nghé, Quận 1 lúc 3h nhé.'
+    assert [x for x in found(text) if x[0] == 'ADDRESS'] == [('ADDRESS', 'Saigon Hub, 12 Pasteur, Bến Nghé, Quận 1')]

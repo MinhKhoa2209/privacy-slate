@@ -110,7 +110,7 @@ test('uploads: DOCX and PDF are checked before analysis; locked PDF explains the
 test('evaluation shows the current report per language and the v2/v3 history', async ({ page }) => {
   await page.goto('/evaluation');
   await expect(page.getByText(/Báo cáo khớp với hệ thống đang chạy/)).toBeVisible();
-  await page.getByRole('tab', { name: 'Tiếng Việt · test v2' }).click();
+  await page.getByRole('tab', { name: 'Tiếng Việt · test v3' }).click();
   await expect(page.getByRole('rowheader', { name: 'CCCD/CMND' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'So sánh v2 và v3' })).toBeVisible();
   await expect(page.locator('body')).not.toContainText(/undefined|NaN/);
