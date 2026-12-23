@@ -33,6 +33,17 @@ def make_primary_ner_scorer():
     return score
 
 
+V5_LABELS = ('PERSON', 'EMAIL', 'PHONE', 'ADDRESS', 'DATE_OF_BIRTH', 'GOV_ID', 'CREDIT_CARD', 'BANK_ACCOUNT', 'IP_ADDRESS')
+
+
+@registry.scorers('privacy_slate.v5_ner_scorer.v1')
+def make_v5_ner_scorer():
+    """ents_p/r/f over the nine served labels; contrast labels (DATE, OTHER_ID) are never rewarded."""
+    def score(examples, **kwargs):
+        return get_ner_prf(_restrict(examples, V5_LABELS), **kwargs)
+    return score
+
+
 @registry.readers('privacy_slate.ShuffledShards.v1')
 def create_shuffled_shards(path: str, seed: int = 0, limit: int = 0):
     """Stream DocBin shards in a new random order every epoch (use with max_epochs = -1).

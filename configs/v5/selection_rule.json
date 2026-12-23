@@ -1,0 +1,18 @@
+{
+  "version": "v5-selection-rule-1",
+  "declared_at": "2026-12-23",
+  "data": "validation v5 only; the experiment runner never reads holdout v5",
+  "metric": "NER-only exact micro F1 over the nine labels, mean over seeds",
+  "seeds": [42, 43],
+  "experiments": {
+    "N1": "nine labels, v3 recipe (self-trained vectors, CNN depth 4, warmup_linear, 10,000 steps)",
+    "N2": "N1 + contrast labels DATE and OTHER_ID",
+    "N3": "better of N1/N2 with 20,000 steps"
+  },
+  "keep_change_if_mean_f1_gain_at_least": 0.001,
+  "final_seed": "the seed with the higher validation F1 of the kept configuration",
+  "ship_label_if_validation_f1_at_least": 0.85,
+  "ship_model_if_old_labels_f1_drop_at_most": 0.005,
+  "old_labels": ["PERSON", "EMAIL", "PHONE"],
+  "old_labels_reference": "v3 model scored on the same validation v5 documents"
+}

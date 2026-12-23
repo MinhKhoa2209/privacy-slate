@@ -31,5 +31,12 @@ artifacts/v3/pretrain/
 artifacts/v3/smoke/
 artifacts/v3/vectors/spacy/
 data/pretrain/
+
+# v5 experiments
+artifacts/v5/runs/**/model-best/
+artifacts/v5/runs/**/model-last/
+artifacts/v5/runs/**/val_predictions.json
+artifacts/v5/smoke/
+artifacts/v5/vectors/spacy/
 run_local/
 data/vi/
