@@ -1,5 +1,6 @@
 import json
 from types import SimpleNamespace
+from backend.app.nlp.engine import SERVED
 from backend.app.services.model_registry import ModelRegistry
 from backend.artifacts import checkpoint_hash
 
@@ -9,7 +10,7 @@ def test_smoke_and_changed_checkpoints_cannot_be_loaded(tmp_path, monkeypatch):
     model = tmp_path/'model-best'
     model.mkdir()
     (model/'weights').write_bytes(b'checkpoint')
-    fake = SimpleNamespace(pipe_names=['ner'], get_pipe=lambda name: SimpleNamespace(labels=['PERSON', 'EMAIL', 'PHONE']))
+    fake = SimpleNamespace(pipe_names=['ner'], get_pipe=lambda name: SimpleNamespace(labels=SERVED))
     monkeypatch.setattr(spacy, 'load', lambda path: fake)
     monkeypatch.setattr(spacy, 'require_cpu', lambda: None)
     manifest = {'initialization': 'from_scratch', 'purpose': 'environment_smoke',

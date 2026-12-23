@@ -1,0 +1,30 @@
+{
+  "frozen_at_utc": "2026-12-23T21:30:45.417801+00:00",
+  "model_version": "ner-dc8a91bbf473",
+  "checkpoint_sha256": "dc8a91bbf4738574f4c77b39edbecff7cec2baa81496bb0234726bee0c4296a7",
+  "rules_version": "privacy-slate-rules-v5.1",
+  "served_labels": [
+    "PERSON",
+    "EMAIL",
+    "PHONE",
+    "ADDRESS",
+    "DATE_OF_BIRTH",
+    "GOV_ID",
+    "CREDIT_CARD",
+    "BANK_ACCOUNT",
+    "IP_ADDRESS"
+  ],
+  "engine_source_hashes": {
+    "configs/rules.json": "6f0b8cdf625325201044071d2c2a027c8456cd2ae4f0ba89b1661408ad9cbe41",
+    "backend/app/nlp/detectors.py": "e261484b0f88b36c69e7594c943265f70eca629b581d8c67fa1453e0a178766b",
+    "backend/app/nlp/entities.py": "b69ad4c10fb6462edf340e10357bd20db94610b3cf540d3f871426843dd568f8",
+    "backend/app/nlp/policies.py": "9a3bfde5798f8ffeba4f779c4bfde64f21b753f4ccc123770177a83f4bce0aef",
+    "backend/app/nlp/engine.py": "51bc7f5de9858b794b3a0fa025f89e576b73a35e2c6f92938249766c9b345467",
+    "backend/app/nlp/span_resolver.py": "3e33153eb6508a622570c8ca323737866a01cfe204b9acabdebd492344358e66",
+    "backend/app/nlp/postprocess.py": "083e60000c01367b54e841b446d045810da796233976477abf88135d6cebe6e9",
+    "backend/app/nlp/normalize.py": "9e8c81c52a58f8104c611dad7ab207442e4fd7aa4169f4d772ef96c3d2b0796c",
+    "backend/app/nlp/language.py": "108ed0e20dcf7cbc8f6c8aaec92b58235e82846cc6df31253efb3f90084f4d63"
+  },
+  "holdout_manifest_sha256": "5560743932e8a00d09a67486163b3ceb0965dd51b4d24fbf20b5cdc370fcef4b",
+  "selection_rule_sha256": "79ddcf5432e0cb61dc56b20b4d9e2a23846bb3e183e5cb0a07f144af5d235cec"
+}

@@ -16,10 +16,14 @@ from backend.app.services.model_registry import ModelRegistry
 from backend.v4_eval import evaluate
 
 DATASETS = [
+    {'id': 'en_holdout_v5', 'title': 'Holdout v5', 'labels': engine.SERVED,
+     'manifest_path': 'artifacts/v5/holdout_manifest.json', 'independent': True,
+     'note': 'Synthetic English documents from NVIDIA Nemotron-PII, kept out of training, word vectors and selection. '
+             'Locked before training and scored once after the system was frozen.'},
     {'id': 'en_holdout_v3', 'title': 'Holdout v3', 'labels': ('PERSON', 'EMAIL', 'PHONE'),
      'manifest_path': 'artifacts/v3/holdout_manifest.json', 'independent': False,
-     'note': 'Synthetic English documents from NVIDIA Nemotron-PII, kept out of training. This set was scored once for v3 '
-             'with the same model, so it is now a regression check.'},
+     'note': 'The v3 test set, annotated for names, e-mails and phone numbers only. It was scored for v3, so it is now a '
+             'regression check for these three types.'},
 ]
 
 

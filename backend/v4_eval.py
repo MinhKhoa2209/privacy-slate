@@ -1,7 +1,7 @@
-"""Scoring for v4: exact span P/R/F1 per label, document bootstrap CI and masking coverage.
+"""Scoring: exact span P/R/F1 per label, document bootstrap CI and masking coverage.
 
-Labels are scored only where the dataset annotates them: the English Nemotron sets annotate
-PERSON/EMAIL/PHONE, so predictions of other labels there are counted separately, not as errors.
+Only the labels a dataset annotates are scored. Predictions of other labels are counted separately, not as errors
+(holdout v3 has gold for PERSON, EMAIL and PHONE only).
 """
 from collections import Counter
 

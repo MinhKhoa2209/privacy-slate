@@ -1,16 +1,27 @@
 {
-  "version": "privacy-slate-rules-v5.0",
+  "version": "privacy-slate-rules-v5.1",
   "implementation": "backend/app/nlp/engine.py",
   "language": "en",
-  "supported_types": ["PERSON", "EMAIL", "PHONE"],
+  "supported_types": [
+    "PERSON",
+    "EMAIL",
+    "PHONE",
+    "ADDRESS",
+    "DATE_OF_BIRTH",
+    "GOV_ID",
+    "CREDIT_CARD",
+    "BANK_ACCOUNT",
+    "IP_ADDRESS"
+  ],
   "sensitivity": {
-    "balanced": "self-trained English NER with boundary repair",
-    "recall": "balanced + e-mail pattern, phone and name-field cues, repeated names"
+    "balanced": "self-trained English NER, dates right after a birth-date cue, boundary repair",
+    "recall": "balanced + e-mail pattern, card and SSN formats, cued account and phone numbers, repeated names"
   },
   "confidence": null,
   "limitations": [
     "English text only; other languages raise the NON_ENGLISH_TEXT warning",
     "The model gives no confidence score",
     "Names from under-represented origins are missed more often"
-  ]
+  ],
+  "selection_source": "reports/v5/rules_selection.json; validation v5 only"
 }

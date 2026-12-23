@@ -1,4 +1,5 @@
-"""Context rules for the recall mode ("Catch more"). Each step is pure: it takes and returns Candidate lists.
+"""Context rules around the model, chosen on validation v5 (reports/v5/rules_selection.json).
+`birth_dates` runs in both modes, the others only in "Catch more". Each step takes and returns Candidate lists.
 Overlaps are resolved later by span_resolver.
 """
 import re
@@ -6,11 +7,6 @@ import re
 from .entities import Candidate
 from .policies import valid_phone
 
-NAME_TOKEN = r"[A-Z][a-zA-Z'\-]+"
-FIELD_CUE = re.compile(
-    r'(?im)^[ \t>*_|-]*(?:\*\*)?(?:full |print |patient |member |employee |client |customer |account holder |'
-    r'contact |applicant |student |author |signed |recipient |sender |guest |user |owner )?name(?:\*\*)?'
-    r'[ \t]*(?:\*\*)?[:|][ \t]*(?:\*\*)?[ \t]*(' + NAME_TOKEN + r'(?:[ \t]+' + NAME_TOKEN + r'){0,3})')
 PHONE_V3 = re.compile(r'(?<![\w+])(?:\+\d{1,3}[ .-]?)?(?:\(\d{1,4}\)[ .-]?)?\d(?:[ .-]?\d){6,14}(?![\w])')
 PHONE_CUE_V3 = re.compile(
     r'\b(?:phone(?:\s+(?:number|no\.?))?|telephone|tel\.?|mobile|cell(?:\s+phone)?|fax(?:\s+(?:number|no\.?))?|'
@@ -21,16 +17,6 @@ STOP_COMPONENTS = {'Dr', 'Mr', 'Mrs', 'Ms', 'Miss', 'Prof', 'The', 'And', 'Jr', 
 
 def _overlaps(a, b):
     return a.start < b.end and b.start < a.end
-
-
-def field_cues(text, spans):
-    added = []
-    for m in FIELD_CUE.finditer(text):
-        a, b = m.span(1)
-        c = Candidate(a, b, 'PERSON', ('postprocess:field-cue',))
-        if not any(_overlaps(c, s) for s in spans + added):
-            added.append(c)
-    return spans + added
 
 
 def propagate_names(text, spans):
@@ -76,18 +62,27 @@ TYPED = {
 }
 
 
-def typed_numbers(text, spans):
+def overlaps_any(candidate, spans):
+    return any(_overlaps(candidate, s) for s in spans)
+
+
+def typed_numbers(text, spans, labels=tuple(TYPED)):
     """Card and SSN formats, and account numbers or dates that follow their field name. Never overrides the model."""
     added = []
-    for label, pattern in TYPED.items():
-        for m in pattern.finditer(text):
+    for label in labels:
+        for m in TYPED[label].finditer(text):
             c = Candidate(*m.span(1), label, ('postprocess:typed-number',))
-            if not any(_overlaps(c, s) for s in spans + added):
+            if not overlaps_any(c, spans + added):
                 added.append(c)
     return spans + added
 
 
-STEPS = {'typed_numbers': typed_numbers, 'field_cues': field_cues, 'phone_rules_v3': phone_rules_v3, 'propagate_names': propagate_names}
+def birth_dates(text, spans):
+    """Both modes: dates the model missed right after "date of birth", "DOB" or "born on"."""
+    return typed_numbers(text, spans, ('DATE_OF_BIRTH',))
+
+
+STEPS = {'typed_numbers': typed_numbers, 'phone_rules_v3': phone_rules_v3, 'propagate_names': propagate_names}
 
 
 def apply(text, spans, steps):

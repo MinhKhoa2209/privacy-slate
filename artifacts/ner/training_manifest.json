@@ -2,9 +2,9 @@
   "initialization": "from_scratch",
   "external_weights": false,
   "purpose": "project_training",
-  "model_version": "ner-745f3e7a2fae",
-  "checkpoint_sha256": "745f3e7a2faebcbbcb190ac3460c5178e100ea5e48566573903bc14c92f5bea2",
-  "source_run": "artifacts/v3/runs/E6/warmup_linear/seed43",
+  "model_version": "ner-dc8a91bbf473",
+  "checkpoint_sha256": "dc8a91bbf4738574f4c77b39edbecff7cec2baa81496bb0234726bee0c4296a7",
+  "source_run": "artifacts/v5/runs/N3/seed42",
   "spec": {
     "arch": "tok2vec",
     "width": 96,
@@ -17,46 +17,36 @@
     ],
     "hidden": 64,
     "vectors": true,
-    "pretrain": false,
     "schedule": "warmup_linear",
     "factory": "ner",
-    "mode": "primary",
-    "subset": "full",
-    "augment": false,
     "dropout": 0.2,
-    "max_steps": 10000,
+    "max_steps": 20000,
     "eval_frequency": 1000,
-    "patience": 3000
+    "patience": 3000,
+    "contrast": false
   },
   "device": "gpu",
   "backend": "cupy",
-  "seed": 43,
+  "seed": 42,
+  "served_labels": [
+    "PERSON",
+    "EMAIL",
+    "PHONE",
+    "ADDRESS",
+    "DATE_OF_BIRTH",
+    "GOV_ID",
+    "CREDIT_CARD",
+    "BANK_ACCOUNT",
+    "IP_ADDRESS"
+  ],
   "validation": {
-    "precision": 0.9856823266219239,
-    "recall": 0.9859028865518012,
-    "f1": 0.985792594249916,
-    "f2": 0.98585876666965
+    "precision": 0.9832512315270936,
+    "recall": 0.9822834645669292,
+    "f1": 0.982767109798129
   },
-  "split_manifest_path": "artifacts/v3/split_manifest.json",
-  "split_manifest_sha256": "8c609ae1a1fffb5616c8cf2e2ed32038eb189bc1e2934226f735bc4e35332774",
-  "promoted_at_utc": "2026-12-20T09:18:05.532797+00:00",
-  "vectors_manifest_sha256": "aa339b33084db6027d5eec7a9afbde0c031c3a838a4f20afe18586d8b0691a5e",
-  "sanitization": {
-    "sanitized_at_utc": "2026-12-20T10:49:36.175365+00:00",
-    "from_checkpoint_sha256": "17110590aaa29d7f38c57d666e1a6b2980369bdb0d1fe99a6fdc09d12390ce24",
-    "from_model_version": "ner-17110590aaa2",
-    "removed_strings": 2,
-    "removed_kind": "secret-like strings (sample API keys) in vocab/strings.json, from synthetic training text",
-    "prediction_equality": {
-      "validation_v3": {
-        "documents": 3000,
-        "identical_predictions": true
-      },
-      "holdout_v3": {
-        "documents": 3000,
-        "identical_predictions": true
-      }
-    },
-    "note": "string store only; weights, vectors and predictions unchanged, so holdout metrics are unchanged"
-  }
+  "split_manifest_path": "artifacts/v5/split_manifest.json",
+  "split_manifest_sha256": "aef323d8e71f8720a94c64ed432c8030a994280a3d9f21910d21be08c5019d8f",
+  "vectors_manifest_sha256": "0156cef69cd71d0c53ed4512bd829a0b84f6889b7c7ddae7ecca7f7d1579b6a1",
+  "secret_like_strings_removed": 2,
+  "promoted_at_utc": "2026-12-23T21:27:12.532967+00:00"
 }

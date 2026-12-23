@@ -1,0 +1,47 @@
+{
+ "data": "validation v5, 2,996 documents, 7,112 items",
+ "model_version": "ner-dc8a91bbf473",
+ "rows": [
+  {
+   "rules": "model output only",
+   "precision": 0.9833,
+   "recall": 0.9823,
+   "f1": 0.9828,
+   "not_fully_masked": 107
+  },
+  {
+   "rules": "Balanced: + birth-date cue",
+   "precision": 0.9831,
+   "recall": 0.9827,
+   "f1": 0.9829,
+   "not_fully_masked": 104
+  },
+  {
+   "rules": "Catch more: + e-mail, typed numbers, cued phones, repeated names",
+   "precision": 0.9797,
+   "recall": 0.9847,
+   "f1": 0.9822,
+   "not_fully_masked": 89
+  },
+  {
+   "rules": "Catch more without repeated names",
+   "precision": 0.9819,
+   "recall": 0.983,
+   "f1": 0.9824,
+   "not_fully_masked": 102
+  },
+  {
+   "rules": "Catch more with name-field cues",
+   "precision": 0.9697,
+   "recall": 0.9848,
+   "f1": 0.9772,
+   "not_fully_masked": 88
+  }
+ ],
+ "decisions": {
+  "birth-date cue": "kept in both modes: 3 more birth dates, F1 unchanged",
+  "name-field cues": "removed: one more item covered for about 70 false names",
+  "e-mail pattern": "only where the model found nothing, so it can no longer replace a better model span",
+  "card and SSN formats, cued account numbers": "kept in Catch more as a safety net; no measurable gain on validation"
+ }
+}
