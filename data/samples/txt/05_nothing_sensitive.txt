@@ -1,0 +1,9 @@
+Release notes, version 4.2.10
+
+Published on 2026-12-01. Build 20261201.4 replaces build 20261115.2.
+
+- Search now returns results in under 300 ms for 95% of requests.
+- The Paris and Amsterdam offices will test the new export in January.
+- Ticket numbers 10482 to 10517 were closed.
+
+Orders over $1,250.00 ship free until 31 December.

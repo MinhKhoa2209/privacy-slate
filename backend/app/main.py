@@ -9,8 +9,7 @@ from fastapi.staticfiles import StaticFiles
 from .schemas import MAX_CHARACTERS, MAX_SPANS, AnalyzeRequest, AnalyzeResponse, AnnotateRequest, AnnotateResponse, RenderRequest, RenderResponse
 from .nlp.entities import Candidate, document_hash, entity_id
 from .nlp import engine
-from .nlp.engine import VERSION, SENSITIVITY
-from .nlp.entities import LABELS
+from .nlp.engine import SENSITIVITY, SERVED, VERSION
 from .documents import MAX_BYTES as MAX_UPLOAD, ExtractionError, extract, sniff
 from .evaluation_report import evaluation_payload
 from .nlp.span_resolver import resolve
@@ -80,7 +79,7 @@ def create_app(registry=None):
         app.state.registry = registry
         yield
 
-    app = FastAPI(title='Privacy Slate API', version='0.1.0', lifespan=lifespan)
+    app = FastAPI(title='Privacy Slate API', version='5.0.0', lifespan=lifespan)
     app.add_middleware(CORSMiddleware, allow_origins=['http://localhost:5173', 'http://127.0.0.1:5173'],
                        allow_methods=['GET', 'POST'], allow_headers=['Content-Type'],
                        expose_headers=['X-Replaced-Occurrences'])
@@ -105,8 +104,7 @@ def create_app(registry=None):
     @app.get('/api/v1/health')
     def health():
         result = {'ready': registry.ready, 'engine_version': registry.version, 'model_version': registry.version,
-                  'vi_model_version': getattr(registry, 'vi_version', None), 'rules_version': VERSION,
-                  'supported_types': list(LABELS), 'languages': ['en', 'vi'],
+                  'rules_version': VERSION, 'supported_types': list(SERVED), 'languages': ['en'],
                   'sensitivity_modes': list(SENSITIVITY), 'reason': registry.failure,
                   'limits': {'characters': MAX_CHARACTERS, 'spans': MAX_SPANS, 'upload_bytes': MAX_UPLOAD}}
         return JSONResponse(result, status_code=200 if registry.ready else 503)
@@ -114,12 +112,12 @@ def create_app(registry=None):
     @app.post('/api/v1/analyze', response_model=AnalyzeResponse)
     def analyze(body: AnalyzeRequest):
         if body.mode == 'regex':
-            candidates, language, segments = engine.detect(body.text, mode='regex'), 'en', []
+            candidates = engine.regex_only(body.text)
         else:
             if not registry.ready:
                 raise HTTPException(503, 'NER_CHECKPOINT_NOT_READY')
             with registry.lock:
-                candidates, language, segments = engine.analyze(body.text, registry.nlp, getattr(registry, 'vi_nlp', None), body.sensitivity)
+                candidates = engine.analyze(body.text, registry.nlp, body.sensitivity)
         spans, warnings = resolve(body.text, candidates)
         if len(spans) > MAX_SPANS:
             raise HTTPException(422, 'TOO_MANY_ENTITIES')
@@ -127,13 +125,10 @@ def create_app(registry=None):
             warnings.append('REGEX_DIAGNOSTIC_ONLY_PERSON_NOT_ANALYZED')
         if not spans:
             warnings.append('NO_SUPPORTED_ENTITIES_DETECTED_NOT_A_SAFETY_GUARANTEE')
-        if language != 'en' and getattr(registry, 'vi_nlp', None) is None:
-            warnings.append('VI_MODEL_NOT_LOADED_RULES_ONLY')
-        vi_version = getattr(registry, 'vi_version', None)
-        version = f'{registry.version}+{vi_version}' if vi_version else registry.version
-        return {'document_hash': document_hash(body.text), 'engine_version': f'{version}/{VERSION}' if body.mode == 'hybrid' else VERSION,
+        warnings += engine.language_warnings(body.text)
+        return {'document_hash': document_hash(body.text),
+                'engine_version': f'{registry.version}/{VERSION}' if body.mode == 'hybrid' else VERSION,
                 'mode': body.mode, 'sensitivity': body.sensitivity if body.mode == 'hybrid' else 'balanced',
-                'language': language, 'segments': [{'start': a, 'end': b, 'language': lang} for a, b, lang in segments],
                 'spans': annotate(body.text, spans), 'warnings': warnings}
 
     @app.post('/api/v1/extract')

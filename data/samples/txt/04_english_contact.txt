@@ -1,9 +1,0 @@
-Customer escalation – ticket #58213
-
-Customer: Margaret Ellison
-Phone: (415) 555-0172
-Email: m.ellison@northwind-mail.com
-Account manager: Thomas Reed
-
-Margaret called twice about a duplicate charge on invoice INV-2026-0917.
-Please ask Thomas to call her back before Friday.

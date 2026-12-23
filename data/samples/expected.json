@@ -1,486 +1,422 @@
 {
- "engine": "privacy-slate-rules-v4.2.1",
- "sensitivity": "balanced",
- "note": "Kết quả thực tế của engine, đã đọc lại bằng tay; mọi thông tin trong các tệp mẫu đều là giả.",
+ "note": "What a careful reader would mark, for all nine types. Every value is fake. backend/scripts/check_samples.py compares the engine with this list and scores only the types the current model serves.",
  "files": {
-  "docx/01_hop_dong_lao_dong.docx": {
-   "warnings": [],
+  "txt/01_customer_form.txt": {
    "expected": [
     {
      "label": "PERSON",
-     "text": "Nguyễn Hữu Phước"
+     "text": "Emily Carter"
     },
     {
-     "label": "NATIONAL_ID",
-     "text": "001094021876"
-    },
-    {
-     "label": "ADDRESS",
-     "text": "số 18 ngõ 102 Trường Chinh, phường Phương Mai, quận Đống Đa, Hà Nội"
+     "label": "DATE_OF_BIRTH",
+     "text": "1987-05-22"
     },
     {
      "label": "PHONE",
-     "text": "0868 214 397"
+     "text": "707-859-9753"
     },
     {
      "label": "EMAIL",
-     "text": "phuoc.nh@gmail.com"
+     "text": "emily.carter@example.com"
+    },
+    {
+     "label": "ADDRESS",
+     "text": "94 Beatty Court"
+    },
+    {
+     "label": "ADDRESS",
+     "text": "20815"
+    },
+    {
+     "label": "GOV_ID",
+     "text": "447-62-1423"
+    }
+   ]
+  },
+  "txt/02_team_chat.txt": {
+   "expected": [
+    {
+     "label": "PERSON",
+     "text": "Jordan Whitfield"
+    },
+    {
+     "label": "PERSON",
+     "text": "Priya Raman"
+    },
+    {
+     "label": "PERSON",
+     "text": "Laura Bennett"
+    },
+    {
+     "label": "PERSON",
+     "text": "Priya"
+    },
+    {
+     "label": "PHONE",
+     "text": "(415) 555-0136"
+    },
+    {
+     "label": "PERSON",
+     "text": "Jordan Whitfield"
+    },
+    {
+     "label": "EMAIL",
+     "text": "marcus.hale@example.org"
+    },
+    {
+     "label": "PERSON",
+     "text": "Laura Bennett"
+    },
+    {
+     "label": "PERSON",
+     "text": "Marcus Hale"
+    }
+   ]
+  },
+  "txt/03_support_email.txt": {
+   "expected": [
+    {
+     "label": "PERSON",
+     "text": "Thomas Reed"
+    },
+    {
+     "label": "CREDIT_CARD",
+     "text": "4921 3678 9421 5632"
     },
     {
      "label": "BANK_ACCOUNT",
-     "text": "19036688992011"
+     "text": "2347895162"
     },
     {
-     "label": "TAX_ID",
-     "text": "8023456719"
-    },
-    {
-     "label": "PERSON",
-     "text": "Lâm Ngọc Trâm"
-    },
-    {
-     "label": "PERSON",
-     "text": "Nguyễn Hữu Phước"
+     "label": "PHONE",
+     "text": "+1 312-555-0188"
     },
     {
      "label": "EMAIL",
-     "text": "hr@anphatgroup.vn"
+     "text": "thomas.reed@example.com"
     },
     {
-     "label": "PHONE",
-     "text": "028 3930 1188"
+     "label": "IP_ADDRESS",
+     "text": "12.231.152.210"
+    },
+    {
+     "label": "PERSON",
+     "text": "Thomas Reed"
     }
-   ],
-   "export": "OK"
+   ]
   },
-  "docx/02_co_track_changes.docx": {
-   "warnings": [],
-   "expected": [
-    {
-     "label": "PERSON",
-     "text": "Nguyễn Hữu Phước"
-    },
-    {
-     "label": "NATIONAL_ID",
-     "text": "001094021876"
-    },
-    {
-     "label": "ADDRESS",
-     "text": "số 18 ngõ 102 Trường Chinh, phường Phương Mai, quận Đống Đa, Hà Nội"
-    },
-    {
-     "label": "PHONE",
-     "text": "0868 214 397"
-    },
-    {
-     "label": "EMAIL",
-     "text": "phuoc.nh@gmail.com"
-    },
-    {
-     "label": "BANK_ACCOUNT",
-     "text": "19036688992011"
-    },
-    {
-     "label": "TAX_ID",
-     "text": "8023456719"
-    },
-    {
-     "label": "PERSON",
-     "text": "Lâm Ngọc Trâm"
-    },
-    {
-     "label": "PERSON",
-     "text": "Nguyễn Hữu Phước"
-    },
-    {
-     "label": "EMAIL",
-     "text": "hr@anphatgroup.vn"
-    },
-    {
-     "label": "PHONE",
-     "text": "028 3930 1188"
-    }
-   ],
-   "export": "TRACKED_CHANGES"
-  },
-  "pdf/01_thu_moi_co_lop_chu.pdf": {
-   "warnings": [],
-   "expected": [
-    {
-     "label": "PERSON",
-     "text": "Lý Gia Hân"
-    },
-    {
-     "label": "EMAIL",
-     "text": "giahan.ly@outlook.com"
-    },
-    {
-     "label": "PHONE",
-     "text": "0397 552 016"
-    },
-    {
-     "label": "ADDRESS",
-     "text": "Tầng 5, 72 Nguyễn Văn Linh, phường Hải Châu, quận Hải Châu, Đà Nẵng"
-    },
-    {
-     "label": "PERSON",
-     "text": "Trịnh Minh Đức"
-    },
-    {
-     "label": "NATIONAL_ID",
-     "text": "048196003341"
-    },
-    {
-     "label": "PASSPORT",
-     "text": "N2219837"
-    },
-    {
-     "label": "PERSON",
-     "text": "Võ Thu Hà"
-    },
-    {
-     "label": "PHONE",
-     "text": "0236 3888 999"
-    }
-   ],
-   "export": "OK"
-  },
-  "pdf/02_the_can_cuoc_gia_scan_xoay.pdf": {
-   "warnings": [
-    "OCR_USED"
-   ],
-   "expected": [
-    {
-     "label": "NATIONAL_ID",
-     "text": "001095012345"
-    },
-    {
-     "label": "PERSON",
-     "text": "NGUYEN VAN THỬ"
-    },
-    {
-     "label": "ADDRESS",
-     "text": "Số 12 ngõ 34 Kim Mã, Ba Đình, Hà Nội"
-    }
-   ],
-   "export": "EXPORT_INCOMPLETE"
-  },
-  "pdf/03_thu_moi_ban_scan.pdf": {
-   "warnings": [
-    "OCR_USED"
-   ],
-   "expected": [
-    {
-     "label": "PERSON",
-     "text": "Lý Gia Hân"
-    },
-    {
-     "label": "EMAIL",
-     "text": "giahan.ly@outlook.com"
-    },
-    {
-     "label": "PHONE",
-     "text": "0397 552 016"
-    },
-    {
-     "label": "PERSON",
-     "text": "Duong"
-    },
-    {
-     "label": "ADDRESS",
-     "text": "Tầng 5, 72 Nguyễn Văn Linh, phường Hải Châu, quận Hải Châu, Đà Nẵng"
-    },
-    {
-     "label": "PERSON",
-     "text": "Trịnh Minh Đức"
-    },
-    {
-     "label": "NATIONAL_ID",
-     "text": "048196003341"
-    },
-    {
-     "label": "PASSPORT",
-     "text": "N2219837"
-    },
-    {
-     "label": "PERSON",
-     "text": "Võ Thu Hà"
-    },
-    {
-     "label": "PHONE",
-     "text": "0236 3888 999"
-    }
-   ],
-   "export": "EXPORT_INCOMPLETE"
-  },
-  "txt/01_bieu_mau_vi.txt": {
-   "warnings": [],
-   "expected": [
-    {
-     "label": "PERSON",
-     "text": "Trần Thị Mỹ Duyên"
-    },
-    {
-     "label": "NATIONAL_ID",
-     "text": "079196004215"
-    },
-    {
-     "label": "TAX_ID",
-     "text": "8312456790"
-    },
-    {
-     "label": "PHONE",
-     "text": "0903 418 552"
-    },
-    {
-     "label": "EMAIL",
-     "text": "duyen.tran96@gmail.com"
-    },
-    {
-     "label": "ADDRESS",
-     "text": "số 27 ngõ 81 Lạc Long Quân, phường Nghĩa Đô, quận Cầu Giấy, Hà Nội"
-    },
-    {
-     "label": "BANK_ACCOUNT",
-     "text": "0451000398127"
-    },
-    {
-     "label": "PERSON",
-     "text": "Phạm Quốc Bảo"
-    }
-   ],
-   "export": null
-  },
-  "txt/02_tin_nhan_nhom.txt": {
-   "warnings": [],
-   "expected": [
-    {
-     "label": "PERSON",
-     "text": "Ngọc Lan"
-    },
-    {
-     "label": "PERSON",
-     "text": "Bảo Long"
-    },
-    {
-     "label": "PERSON",
-     "text": "Minh Thư"
-    },
-    {
-     "label": "PERSON",
-     "text": "hoàng"
-    },
-    {
-     "label": "PERSON",
-     "text": "Ngọc Lan"
-    },
-    {
-     "label": "PERSON",
-     "text": "Quyên"
-    },
-    {
-     "label": "PERSON",
-     "text": "Dũng"
-    },
-    {
-     "label": "PERSON",
-     "text": "Hiếu"
-    },
-    {
-     "label": "PERSON",
-     "text": "Quyên"
-    },
-    {
-     "label": "PERSON",
-     "text": "An"
-    },
-    {
-     "label": "PHONE",
-     "text": "0912 556 104"
-    },
-    {
-     "label": "PHONE",
-     "text": "1900 6750"
-    }
-   ],
-   "export": null
-  },
-  "txt/03_email_tron_viet_anh.txt": {
-   "warnings": [],
-   "expected": [
-    {
-     "label": "PERSON",
-     "text": "Daniel"
-    },
-    {
-     "label": "PERSON",
-     "text": "Lê Hoàng Yến"
-    },
-    {
-     "label": "EMAIL",
-     "text": "yen.le@saigontech.vn"
-    },
-    {
-     "label": "PHONE",
-     "text": "+84 28 3822 9145"
-    },
-    {
-     "label": "ADDRESS",
-     "text": "Dreamplex, 21 Nguyen Trung Ngan, Ben Nghe Ward, District 1, HCMC"
-    },
-    {
-     "label": "PERSON",
-     "text": "Oliver"
-    },
-    {
-     "label": "PERSON",
-     "text": "Minh Khang"
-    },
-    {
-     "label": "PERSON",
-     "text": "Sarah"
-    },
-    {
-     "label": "PERSON",
-     "text": "Tuấn"
-    },
-    {
-     "label": "PERSON",
-     "text": "Daniel"
-    },
-    {
-     "label": "PERSON",
-     "text": "Ngọc Hân"
-    }
-   ],
-   "export": null
-  },
-  "txt/04_english_contact.txt": {
-   "warnings": [],
+  "txt/04_rental_agreement.txt": {
    "expected": [
     {
      "label": "PERSON",
      "text": "Margaret Ellison"
     },
     {
-     "label": "PHONE",
-     "text": "(415) 555-0172"
-    },
-    {
-     "label": "EMAIL",
-     "text": "m.ellison@northwind-mail.com"
-    },
-    {
      "label": "PERSON",
-     "text": "Thomas Reed"
-    },
-    {
-     "label": "PERSON",
-     "text": "Margaret"
-    },
-    {
-     "label": "PERSON",
-     "text": "Thomas"
-    }
-   ],
-   "export": null
-  },
-  "txt/05_hop_dong_thue_nha.txt": {
-   "warnings": [],
-   "expected": [
-    {
-     "label": "PERSON",
-     "text": "Đoàn Văn Lực"
-    },
-    {
-     "label": "NATIONAL_ID",
-     "text": "036078001239"
+     "text": "Daniel Osei"
     },
     {
      "label": "ADDRESS",
-     "text": "số 22 đường Lê Hồng Phong, phường Vị Hoàng, thành phố Nam Định"
+     "text": "632 Oakwood Avenue"
     },
     {
-     "label": "PHONE",
-     "text": "0228 384 6612"
+     "label": "ADDRESS",
+     "text": "19803"
     },
     {
      "label": "PERSON",
-     "text": "Hà Thị Thu Trang"
+     "text": "Daniel Osei"
     },
     {
-     "label": "NATIONAL_ID",
-     "text": "034185007781"
+     "label": "DATE_OF_BIRTH",
+     "text": "March 14, 1990"
     },
     {
-     "label": "PASSPORT",
-     "text": "C3345127"
+     "label": "GOV_ID",
+     "text": "315-46-8923"
     },
     {
      "label": "BANK_ACCOUNT",
-     "text": "0451000287765"
+     "text": "9583276140"
+    },
+    {
+     "label": "BANK_ACCOUNT",
+     "text": "011504279"
     },
     {
      "label": "PERSON",
-     "text": "Đoàn Văn Lực"
+     "text": "Margaret Ellison"
+    },
+    {
+     "label": "PHONE",
+     "text": "302-555-0171"
+    },
+    {
+     "label": "EMAIL",
+     "text": "m.ellison@example.com"
+    },
+    {
+     "label": "PERSON",
+     "text": "Daniel Osei"
+    },
+    {
+     "label": "PHONE",
+     "text": "302-555-0125"
     }
-   ],
-   "export": null
+   ]
   },
-  "txt/06_khong_co_thong_tin.txt": {
-   "warnings": [],
+  "txt/05_nothing_sensitive.txt": {
+   "expected": []
+  },
+  "txt/06_combining_accents.txt": {
+   "expected": [
+    {
+     "label": "PERSON",
+     "text": "José Hernández"
+    },
+    {
+     "label": "PERSON",
+     "text": "Zoë Müller"
+    },
+    {
+     "label": "PHONE",
+     "text": "646-555-0142"
+    }
+   ]
+  },
+  "txt/07_utf16.txt": {
+   "expected": [
+    {
+     "label": "PERSON",
+     "text": "Hannah Brooks"
+    },
+    {
+     "label": "PHONE",
+     "text": "718-555-0119"
+    },
+    {
+     "label": "EMAIL",
+     "text": "hannah.brooks@example.net"
+    }
+   ]
+  },
+  "txt/08_not_english.txt": {
    "expected": [],
-   "export": null
+   "warning": "NON_ENGLISH_TEXT",
+   "note": "Vietnamese text: the app must warn; whatever it finds does not matter"
   },
-  "txt/07_unicode_to_hop_nfd.txt": {
-   "warnings": [],
+  "docx/01_employment_contract.docx": {
    "expected": [
     {
      "label": "PERSON",
-     "text": "Nguyễn Thị Hồng Nhung"
+     "text": "Kevin Alvarez"
     },
     {
-     "label": "PHONE",
-     "text": "0935 772 418"
-    }
-   ],
-   "export": null
-  },
-  "txt/08_khong_dau.txt": {
-   "warnings": [],
-   "expected": [
-    {
-     "label": "PERSON",
-     "text": "Nguyen Van Thanh"
-    },
-    {
-     "label": "PHONE",
-     "text": "0987 221 346"
+     "label": "DATE_OF_BIRTH",
+     "text": "1992-08-17"
     },
     {
      "label": "ADDRESS",
-     "text": "so 9 ngo 112 Tran Duy Hung, Cau Giay, Ha Noi"
-    },
-    {
-     "label": "PERSON",
-     "text": "Thanh"
-    }
-   ],
-   "export": null
-  },
-  "txt/09_utf16.txt": {
-   "warnings": [],
-   "expected": [
-    {
-     "label": "PERSON",
-     "text": "Vũ Minh Châu"
+     "text": "128 Loretta Street"
     },
     {
      "label": "PHONE",
-     "text": "0977 304 512"
+     "text": "503-555-0164"
+    },
+    {
+     "label": "EMAIL",
+     "text": "kevin.alvarez@example.com"
+    },
+    {
+     "label": "PERSON",
+     "text": "Kevin Alvarez"
+    },
+    {
+     "label": "GOV_ID",
+     "text": "526-86-8241"
+    },
+    {
+     "label": "BANK_ACCOUNT",
+     "text": "4865239172"
+    },
+    {
+     "label": "PERSON",
+     "text": "Rachel Simmons"
+    },
+    {
+     "label": "PERSON",
+     "text": "Rachel Simmons"
+    },
+    {
+     "label": "PERSON",
+     "text": "Kevin Alvarez"
+    },
+    {
+     "label": "EMAIL",
+     "text": "hr@example.com"
     }
    ],
-   "export": null
+   "export": "OK"
+  },
+  "docx/02_tracked_changes.docx": {
+   "expected": [
+    {
+     "label": "PERSON",
+     "text": "Kevin Alvarez"
+    },
+    {
+     "label": "DATE_OF_BIRTH",
+     "text": "1992-08-17"
+    },
+    {
+     "label": "ADDRESS",
+     "text": "128 Loretta Street"
+    },
+    {
+     "label": "PHONE",
+     "text": "503-555-0164"
+    },
+    {
+     "label": "EMAIL",
+     "text": "kevin.alvarez@example.com"
+    },
+    {
+     "label": "PERSON",
+     "text": "Kevin Alvarez"
+    },
+    {
+     "label": "GOV_ID",
+     "text": "526-86-8241"
+    },
+    {
+     "label": "BANK_ACCOUNT",
+     "text": "4865239172"
+    },
+    {
+     "label": "PERSON",
+     "text": "Rachel Simmons"
+    },
+    {
+     "label": "PERSON",
+     "text": "Rachel Simmons"
+    },
+    {
+     "label": "PERSON",
+     "text": "Kevin Alvarez"
+    },
+    {
+     "label": "EMAIL",
+     "text": "hr@example.com"
+    }
+   ],
+   "export": "TRACKED_CHANGES"
+  },
+  "pdf/01_invoice_text_layer.pdf": {
+   "expected": [
+    {
+     "label": "PERSON",
+     "text": "Olivia Grant"
+    },
+    {
+     "label": "ADDRESS",
+     "text": "460 Swallow Street"
+    },
+    {
+     "label": "EMAIL",
+     "text": "olivia.grant@example.com"
+    },
+    {
+     "label": "PHONE",
+     "text": "206-555-0193"
+    },
+    {
+     "label": "CREDIT_CARD",
+     "text": "4763 5217 3890 2987"
+    },
+    {
+     "label": "PERSON",
+     "text": "Samuel Grant"
+    },
+    {
+     "label": "DATE_OF_BIRTH",
+     "text": "1988-02-09"
+    },
+    {
+     "label": "PERSON",
+     "text": "Natalie Price"
+    },
+    {
+     "label": "EMAIL",
+     "text": "natalie.price@example.com"
+    }
+   ],
+   "export": "OK"
+  },
+  "pdf/02_id_card_scan_rotated.pdf": {
+   "ocr": true,
+   "expected": [
+    {
+     "label": "PERSON",
+     "text": "Victoria Lane"
+    },
+    {
+     "label": "DATE_OF_BIRTH",
+     "text": "1979-04-19"
+    },
+    {
+     "label": "ADDRESS",
+     "text": "276 Beechwood Drive"
+    },
+    {
+     "label": "ADDRESS",
+     "text": "85006"
+    },
+    {
+     "label": "GOV_ID",
+     "text": "132-31-6833"
+    }
+   ]
+  },
+  "pdf/03_invoice_scan.pdf": {
+   "ocr": true,
+   "expected": [
+    {
+     "label": "PERSON",
+     "text": "Olivia Grant"
+    },
+    {
+     "label": "ADDRESS",
+     "text": "460 Swallow Street"
+    },
+    {
+     "label": "EMAIL",
+     "text": "olivia.grant@example.com"
+    },
+    {
+     "label": "PHONE",
+     "text": "206-555-0193"
+    },
+    {
+     "label": "CREDIT_CARD",
+     "text": "4763 5217 3890 2987"
+    },
+    {
+     "label": "PERSON",
+     "text": "Samuel Grant"
+    },
+    {
+     "label": "DATE_OF_BIRTH",
+     "text": "1988-02-09"
+    },
+    {
+     "label": "PERSON",
+     "text": "Natalie Price"
+    },
+    {
+     "label": "EMAIL",
+     "text": "natalie.price@example.com"
+    }
+   ]
   }
  }
 }

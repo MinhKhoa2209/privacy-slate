@@ -1,35 +1,16 @@
 {
-  "version": "privacy-slate-rules-v4.2.1",
+  "version": "privacy-slate-rules-v5.0",
   "implementation": "backend/app/nlp/engine.py",
-  "pipeline": "v4",
-  "base": "ner",
-  "postprocess": [],
-  "selection_source": "reports/v3/policy_selection.json; validation v3 only",
-  "policy_selection_sha256": "601006178dcb7c09899c131d1e14c18209c96397b7708ba000b5898a24a239d4",
-  "layers": {
-    "en": "self-trained English NER (validation-selected v3 policy: raw NER)",
-    "vi": "backend/app/nlp/rules_vi.py; optional self-trained Vietnamese PERSON model in artifacts/ner-vi",
-    "all": "NFC copy with offsets mapped back; EMAIL/PHONE boundary repair"
-  },
-  "supported_types": [
-    "PERSON",
-    "EMAIL",
-    "PHONE",
-    "NATIONAL_ID",
-    "TAX_ID",
-    "PASSPORT",
-    "BANK_ACCOUNT"
-  ],
+  "language": "en",
+  "supported_types": ["PERSON", "EMAIL", "PHONE"],
   "sensitivity": {
-    "balanced": "English NER + Vietnamese rules (numbers need a valid prefix or a field label)",
-    "recall": "balanced + English recall rules (phone cues, name field cues, name propagation) + Vietnamese title-based given names",
-    "precision": "English NER + denylist; Vietnamese numbers only with a valid prefix or a label; names only with diacritics or a field label"
+    "balanced": "self-trained English NER with boundary repair",
+    "recall": "balanced + e-mail pattern, phone and name-field cues, repeated names"
   },
   "confidence": null,
   "limitations": [
-    "Not full RFC email validation",
-    "Address, dates and other identifiers are not detected",
-    "Vietnamese PERSON relies on surnames, field labels and an optional small self-trained model",
-    "Numbers without a field label are only reported as phones with a valid prefix"
+    "English text only; other languages raise the NON_ENGLISH_TEXT warning",
+    "The model gives no confidence score",
+    "Names from under-represented origins are missed more often"
   ]
 }

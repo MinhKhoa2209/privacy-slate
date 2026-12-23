@@ -11,7 +11,11 @@ def identity_key(label: str, value: str) -> str:
             return value  # A false-positive NER boundary must not crash rendering.
         local, domain = value.rsplit('@', 1)
         return local + '@' + domain.lower()
-    return ''.join(c for c in value if c.isdigit()) or value.casefold()
+    if label == 'PHONE':
+        return ''.join(c for c in value if c.isdigit()) or value.casefold()
+    if label == 'IP_ADDRESS':
+        return value.casefold()
+    return ''.join(c for c in value.casefold() if c.isalnum()) or value
 
 
 def annotate(text: str, spans: list[Candidate]) -> list[dict]:
@@ -38,11 +42,9 @@ def annotate(text: str, spans: list[Candidate]) -> list[dict]:
     return result
 
 
-VI_FAKE_NAMES = ['Nguyễn Văn A', 'Trần Thị B', 'Lê Văn C', 'Phạm Thị D', 'Hoàng Văn E', 'Vũ Thị G', 'Đỗ Văn H',
-                 'Bùi Thị K', 'Đặng Văn L', 'Ngô Thị M']
-VI_HINT = set('ăâđêôơưàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ')
 FAKE_NAMES = ['Alex Morgan', 'Jordan Lee', 'Taylor Reed', 'Casey Quinn', 'Riley Brooks', 'Avery Hayes', 'Morgan Blake',
               'Jamie Cole', 'Drew Parker', 'Skyler Gray', 'Rowan Ellis', 'Harper Lane']
+KEEP_LAST = {'PHONE': 4, 'CREDIT_CARD': 4}
 
 
 def partial(label: str, value: str) -> str:
@@ -50,43 +52,33 @@ def partial(label: str, value: str) -> str:
     if label == 'EMAIL' and '@' in value:
         local, domain = value.rsplit('@', 1)
         return (local[:1] + '***@' + domain) if local else '***@' + domain
-    if label == 'PHONE':
-        digits = [i for i, c in enumerate(value) if c.isdigit()]
-        keep = set(digits[-4:])
-        return ''.join(c if (not c.isdigit() or i in keep) else '*' for i, c in enumerate(value))
-    if label == 'ADDRESS':  # keep the last component (city or province) only
-        parts = [p.strip() for p in value.split(',')]
-        return '***, ' + parts[-1] if len(parts) > 1 else '***'
-    if label != 'PERSON':  # identifiers: keep the last 3 characters only
-        keep = {i for i, c in enumerate(value) if c.isalnum()}
-        last = set(sorted(keep)[-3:])
-        return ''.join(c if (not c.isalnum() or i in last) else '*' for i, c in enumerate(value))
-    parts = [p for p in value.split() if p[:1].isalpha()]
-    return ' '.join(p[0].upper() + '.' for p in parts) if parts else '***'
-
-
-def surrogate(label: str, number: int, value: str = '') -> str:
-    """Readable fake value, consistent per placeholder; reserved example domain, 555-01xx and the unused Vietnamese 010x prefix."""
-    if label == 'EMAIL':
-        return f'user{number}@example.com'
-    if label == 'PHONE':
-        return f'0100 000 {number % 1000:03d}' if value.lstrip('(').startswith(('0', '+84', '84')) else f'555-01{number % 100:02d}'
-    if label == 'NATIONAL_ID':
-        return f'000000000{number % 1000:03d}'
-    if label == 'TAX_ID':
-        return f'0000000{number % 1000:03d}'
-    if label == 'PASSPORT':
-        return f'X0000{number % 1000:03d}'
-    if label == 'BANK_ACCOUNT':
-        return f'0000000{number % 1000:03d}'
+    if label == 'PERSON':
+        parts = [p for p in value.split() if p[:1].isalpha()]
+        return ' '.join(p[0].upper() + '.' for p in parts) if parts else '***'
     if label == 'ADDRESS':
-        return f'Số {number} đường Giả Định, phường Mẫu, quận Ví Dụ'
-    vi = any(c in VI_HINT for c in value.lower()) or value.split()[:1] in (['Nguyen'], ['Tran'], ['Pham'], ['Hoang'])
-    names = VI_FAKE_NAMES if vi else FAKE_NAMES
-    name = names[(number - 1) % len(names)]
-    if vi:
-        return name if number <= len(names) else f'{name}{number}'
-    return name if number <= len(FAKE_NAMES) else f'{name} {number}'
+        return '***'
+    if label == 'DATE_OF_BIRTH':  # keep a four-digit year only
+        year = re.search(r'(?<!\d)(?:19|20)\d{2}(?!\d)', value)
+        keep = set(range(*year.span())) if year else set()
+        return ''.join(c if not c.isalnum() or i in keep else '*' for i, c in enumerate(value))
+    marks = [i for i, c in enumerate(value) if (c.isdigit() if label == 'PHONE' else c.isalnum())]
+    keep = set(marks[-KEEP_LAST.get(label, 3):]) if len(marks) > KEEP_LAST.get(label, 3) else set()
+    return ''.join('*' if i in marks and i not in keep else c for i, c in enumerate(value))
+
+
+def surrogate(label: str, number: int) -> str:
+    """Readable fake value, consistent per placeholder and taken from ranges reserved for examples or never issued."""
+    if label == 'PERSON':
+        name = FAKE_NAMES[(number - 1) % len(FAKE_NAMES)]
+        return name if number <= len(FAKE_NAMES) else f'{name} {number}'
+    return {'EMAIL': f'user{number}@example.com',
+            'PHONE': f'555-01{number % 100:02d}',
+            'ADDRESS': f'{number} Example Street',
+            'DATE_OF_BIRTH': f'1900-01-{(number - 1) % 28 + 1:02d}',
+            'GOV_ID': f'000-00-{number % 10000:04d}',
+            'CREDIT_CARD': f'0000 0000 0000 {number % 10000:04d}',
+            'BANK_ACCOUNT': f'000000{number % 10000:04d}',
+            'IP_ADDRESS': f'192.0.2.{(number - 1) % 254 + 1}'}[label]
 
 
 def replacements(text: str, spans: list[Candidate], selected_ids: list[str], style: str = 'placeholder'):
@@ -105,7 +97,7 @@ def replacements(text: str, spans: list[Candidate], selected_ids: list[str], sty
         if style == 'partial':
             replacement = partial(entity['label'], value)
         elif style == 'surrogate':
-            replacement = surrogate(entity['label'], int(entity['placeholder'].rsplit('_', 1)[1].rstrip(']')), value)
+            replacement = surrogate(entity['label'], int(entity['placeholder'].rsplit('_', 1)[1].rstrip(']')))
         else:
             replacement = entity['placeholder']
         chosen.append({**entity, 'value': value, 'replacement': replacement})

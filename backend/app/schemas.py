@@ -5,7 +5,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictInt, field_validator
 
 
 MAX_CHARACTERS = 200_000
-DETECTOR = re.compile(r'manual|ner:self-trained(?:-vi)?|(?:regex|rule|postprocess):[a-z0-9-]+')
+DETECTOR = re.compile(r'manual|ner:self-trained|(?:regex|rule|postprocess):[a-z0-9-]+')
 MAX_SPANS = 5000
 
 
@@ -13,11 +13,12 @@ class EntityType(str, Enum):
     PERSON = 'PERSON'
     EMAIL = 'EMAIL'
     PHONE = 'PHONE'
-    NATIONAL_ID = 'NATIONAL_ID'
-    TAX_ID = 'TAX_ID'
-    PASSPORT = 'PASSPORT'
-    BANK_ACCOUNT = 'BANK_ACCOUNT'
     ADDRESS = 'ADDRESS'
+    DATE_OF_BIRTH = 'DATE_OF_BIRTH'
+    GOV_ID = 'GOV_ID'
+    CREDIT_CARD = 'CREDIT_CARD'
+    BANK_ACCOUNT = 'BANK_ACCOUNT'
+    IP_ADDRESS = 'IP_ADDRESS'
 
 
 class Schema(BaseModel):
@@ -41,7 +42,7 @@ class Document(Schema):
 
 class AnalyzeRequest(Document):
     mode: Literal['hybrid', 'regex'] = 'hybrid'
-    sensitivity: Literal['balanced', 'recall', 'precision'] = 'balanced'
+    sensitivity: Literal['balanced', 'recall'] = 'balanced'
 
 
 class SpanRef(Schema):
@@ -58,19 +59,11 @@ class Entity(SpanRef):
     confidence: float | None = Field(default=None, ge=0, le=1)
 
 
-class Segment(Schema):
-    start: int
-    end: int
-    language: Literal['vi', 'en', 'mixed']
-
-
 class AnalyzeResponse(Schema):
     document_hash: str
     engine_version: str
-    language: Literal['vi', 'en', 'mixed'] = 'en'
-    segments: list[Segment] = []
     mode: Literal['hybrid', 'regex']
-    sensitivity: Literal['balanced', 'recall', 'precision'] = 'balanced'
+    sensitivity: Literal['balanced', 'recall'] = 'balanced'
     offset_unit: Literal['unicode_code_point'] = 'unicode_code_point'
     spans: list[Entity]
     warnings: list[str]

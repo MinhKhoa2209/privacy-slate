@@ -20,7 +20,6 @@ MAX_OCR_PAGES = 20
 OCR_DPI = 300
 WINDOWS_TESSERACT = r'C:\Program Files\Tesseract-OCR\tesseract.exe'
 logging.getLogger('pypdf').setLevel(logging.ERROR)  # its warnings would only add noise to server logs
-DETACHED = set('ảạằắẳẵặầấẩẫậẻẽẹềếểễệỉĩịỏọồốổỗộờớởỡợủũụừứửữựỳỷỹỵ')
 CONTROL = re.compile(r'[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]')
 
 
@@ -89,7 +88,7 @@ def extract_txt(data):
             raise ExtractionError('UNSUPPORTED_ENCODING') from None
     b = _Builder()
     for i, para in enumerate(re.split(r'\n\s*\n', _clean(text)), start=1):
-        b.add(para, 'paragraph', f'Đoạn {i}')
+        b.add(para, 'paragraph', f'Paragraph {i}')
     return b, 0, []
 
 
@@ -107,7 +106,7 @@ def extract_docx(data):
         tag = child.tag.rsplit('}', 1)[-1]
         if tag == 'p':
             para_n += 1
-            b.add(Paragraph(child, document).text, 'paragraph', f'Đoạn {para_n}')
+            b.add(Paragraph(child, document).text, 'paragraph', f'Paragraph {para_n}')
         elif tag == 'tbl':
             table_n += 1
             rows = []
@@ -118,7 +117,7 @@ def extract_docx(data):
                         seen.add(id(cell._tc))
                         cells.append(cell.text.strip())
                 rows.append(' | '.join(cells))
-            b.add('\n'.join(rows), 'table', f'Bảng {table_n}')
+            b.add('\n'.join(rows), 'table', f'Table {table_n}')
     seen = set()
     for section in document.sections:
         for part, kind, label in ((section.header, 'header', 'Header'), (section.footer, 'footer', 'Footer')):
@@ -196,7 +195,7 @@ def _deskew_angle(gray):
     return angle
 
 
-def _ocr_page(image, languages):
+def _ocr_page(image):
     """Read one rendered page. Tries the four orientations, fixes a small skew, enlarges small print and
     keeps the pass with the most confident text. Returns (text, mean confidence)."""
     import pytesseract
@@ -205,7 +204,7 @@ def _ocr_page(image, languages):
     gray = ImageOps.autocontrast(image.convert('L'), cutoff=0)
 
     def run(img, psm):
-        data = pytesseract.image_to_data(img, lang=languages, config=f'--psm {psm}', output_type=Output.DICT)
+        data = pytesseract.image_to_data(img, lang='eng', config=f'--psm {psm}', output_type=Output.DICT)
         return _ocr_score(data), data
 
     (score, conf), data = run(gray, 3)
@@ -231,29 +230,24 @@ def _ocr_page(image, languages):
 
 
 def ocr_pdf(data, count):
-    """Render each page in memory and read it with Tesseract (Vietnamese + English when installed)."""
+    """Render each page in memory and read it with Tesseract (English)."""
     binary = tesseract()
     if binary is None or count > MAX_OCR_PAGES:
         raise ExtractionError('NO_TEXT_LAYER')
     import pypdfium2 as pdfium
     import pytesseract
     pytesseract.pytesseract.tesseract_cmd = binary
-    try:
-        installed = set(pytesseract.get_languages(config=''))
-    except Exception:
-        installed = set()
-    languages = '+'.join(code for code in ('vie', 'eng') if code in installed) or 'eng'
     document = pdfium.PdfDocument(data)
     b, empty, weak, count = _Builder(), [], [], len(document)
     try:
         for i in range(count):
             image = document[i].render(scale=OCR_DPI / 72).to_pil()
-            text, conf = _ocr_page(image, languages)
+            text, conf = _ocr_page(image)
             if len(text.strip()) < 10:
                 empty.append(i + 1)
             elif conf < 55:
                 weak.append(i + 1)
-            b.add(text, 'page', f'Trang {i + 1}')
+            b.add(text, 'page', f'Page {i + 1}')
     except ExtractionError:
         raise
     except Exception:
@@ -265,8 +259,6 @@ def ocr_pdf(data, count):
     warnings = ['OCR_USED'] + ([f'EMPTY_PAGES:{",".join(map(str, empty))}'] if empty else [])
     if weak:
         warnings.append(f'OCR_LOW_CONFIDENCE:{",".join(map(str, weak))}')
-    if 'vie' not in installed:
-        warnings.append('OCR_NO_VIETNAMESE')
     return b, count, warnings
 
 
@@ -285,7 +277,7 @@ def extract_pdf(data):
             text = page.extract_text() or ''
             if len(text.strip()) < 10:
                 empty.append(i)
-            b.add(text, 'page', f'Trang {i}')
+            b.add(text, 'page', f'Page {i}')
     except ExtractionError:
         raise
     except (PdfReadError, Exception):
@@ -309,10 +301,5 @@ def extract(data: bytes) -> dict:
     odd = sum(1 for c in text if c == '\ufffd' or unicodedata.category(c) in ('Co', 'Cn'))
     if odd / max(len(text), 1) > 0.02:
         warnings.append('GARBLED_TEXT')
-    # PDFs whose font lacks precomposed Vietnamese glyphs extract "Nguy n ... ễ": marks come apart.
-    tokens = text.split()
-    detached = sum(1 for t in tokens if len(t) == 1 and t in DETACHED)
-    if detached >= 3 and detached / max(len(tokens), 1) > 0.03:
-        warnings.append('DIACRITICS_DETACHED')
     return {'kind': kind, 'text': text, 'characters': len(text), 'pages': pages,
             'segments': builder.segments, 'warnings': warnings}
