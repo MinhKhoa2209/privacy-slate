@@ -1,12 +1,14 @@
 {
   "config": {
     "argv": [
-      "/opt/node22/bin/node",
-      "/home/claude/ps/frontend/node_modules/.bin/playwright",
-      "test"
+      "C:\\Program Files\\nodejs\\node.exe",
+      "D:\\Documents\\NLP\\privacy-slate\\frontend\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--grep",
+      "repeated values|screenshots"
     ],
-    "configFile": "/home/claude/ps/frontend/playwright.config.ts",
-    "rootDir": "/home/claude/ps/frontend/tests/e2e",
+    "configFile": "D:\\Documents\\NLP\\privacy-slate\\frontend\\playwright.config.ts",
+    "rootDir": "D:/Documents/NLP/privacy-slate/frontend/tests/e2e",
     "failOnFlakyTests": false,
     "forbidOnly": false,
     "fullyParallel": false,
@@ -22,7 +24,7 @@
     "preserveOutput": "always",
     "projects": [
       {
-        "outputDir": "/home/claude/ps/frontend/test-results",
+        "outputDir": "D:/Documents/NLP/privacy-slate/frontend/test-results",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
@@ -30,7 +32,7 @@
         },
         "id": "",
         "name": "",
-        "testDir": "/home/claude/ps/frontend/tests/e2e",
+        "testDir": "D:/Documents/NLP/privacy-slate/frontend/tests/e2e",
         "testIgnore": [],
         "testMatch": [
           "**/*.@(spec|test).?(c|m)[jt]s?(x)"
@@ -42,15 +44,15 @@
       {
         "grep": {},
         "grepInvert": null,
-        "outputDir": "/home/claude/ps/frontend/test-results",
+        "outputDir": "D:\\Documents\\NLP\\privacy-slate\\frontend\\test-results",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
           "actualWorkers": 1
         },
         "name": "",
-        "testDir": "/home/claude/ps/frontend/tests/e2e",
-        "snapshotDir": "/home/claude/ps/frontend/tests/e2e",
+        "testDir": "D:\\Documents\\NLP\\privacy-slate\\frontend\\tests\\e2e",
+        "snapshotDir": "D:\\Documents\\NLP\\privacy-slate\\frontend\\tests\\e2e",
         "testIgnore": [],
         "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
         "timeout": 40000,
@@ -74,8 +76,7 @@
           "permissions": [
             "clipboard-read",
             "clipboard-write"
-          ],
-          "channel": "chrome"
+          ]
         },
         "dependencies": [],
         "ignoreSnapshots": false,
@@ -115,7 +116,7 @@
       "line": 0,
       "specs": [
         {
-          "title": "Vietnamese review: marks, keyboard, masked view, copy, download, manual mark, sensitivity, reset",
+          "title": "repeated values support per-occurrence decisions and group indeterminate state",
           "ok": true,
           "tags": [],
           "tests": [
@@ -130,12 +131,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1931,
+                  "duration": 2068,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-22T09:29:19.977Z",
+                  "startTime": "2026-12-22T15:05:20.959Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -143,13 +144,13 @@
               "status": "expected"
             }
           ],
-          "id": "b163ed09f68681248ada-c525dcf55786dfe9d8cf",
+          "id": "b163ed09f68681248ada-d42c51980e01a9721dfa",
           "file": "workspace.spec.ts",
-          "line": 15,
+          "line": 391,
           "column": 1
         },
         {
-          "title": "English text still works and nothing found is not presented as safe",
+          "title": "screenshots of all Mono Ink screens for direct visual review",
           "ok": true,
           "tags": [],
           "tests": [
@@ -164,12 +165,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1291,
+                  "duration": 2739,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-22T09:29:22.504Z",
+                  "startTime": "2026-12-22T15:05:23.239Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -177,179 +178,9 @@
               "status": "expected"
             }
           ],
-          "id": "b163ed09f68681248ada-8c22015340a2121feaeb",
+          "id": "b163ed09f68681248ada-8ecbb59858c3deba2849",
           "file": "workspace.spec.ts",
-          "line": 68,
-          "column": 1
-        },
-        {
-          "title": "uploads: DOCX and PDF are checked before analysis; locked PDF explains the problem",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 40000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 1831,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-22T09:29:23.813Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "b163ed09f68681248ada-a490609dd13fbca98273",
-          "file": "workspace.spec.ts",
-          "line": 75,
-          "column": 1
-        },
-        {
-          "title": "evaluation shows the current report per language and the v2/v3 history",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 40000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 707,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-22T09:29:25.667Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "b163ed09f68681248ada-5e42df5cc03095a66e4a",
-          "file": "workspace.spec.ts",
-          "line": 110,
-          "column": 1
-        },
-        {
-          "title": "accessibility: no serious or critical axe violations on the main screens",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 40000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 4502,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-22T09:29:26.395Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "b163ed09f68681248ada-66cf469bd879e2e9b237",
-          "file": "workspace.spec.ts",
-          "line": 119,
-          "column": 1
-        },
-        {
-          "title": "mobile: the inspector is a bottom sheet that opens on demand",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 40000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 917,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-22T09:29:30.920Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "b163ed09f68681248ada-dab75e649bbbfe7ae87b",
-          "file": "workspace.spec.ts",
-          "line": 139,
-          "column": 1
-        },
-        {
-          "title": "screenshots for the report",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 40000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 1712,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-22T09:29:31.861Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "b163ed09f68681248ada-c02dbb5e4916c97bc432",
-          "file": "workspace.spec.ts",
-          "line": 150,
+          "line": 535,
           "column": 1
         }
       ]
@@ -357,9 +188,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-22T09:29:16.023Z",
-    "duration": 17734.284,
-    "expected": 7,
+    "startTime": "2026-12-22T15:05:17.875Z",
+    "duration": 9249.095000000001,
+    "expected": 2,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0
