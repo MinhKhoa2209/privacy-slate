@@ -27,10 +27,8 @@ jobs:
           ${{ runner.os == 'Windows' && '.\.venv\Scripts\python.exe' || './.venv/bin/python' }} -m pip install -r requirements-dev.lock.txt
       - name: Backend tests
         run: ${{ runner.os == 'Windows' && '.\.venv\Scripts\python.exe' || './.venv/bin/python' }} -m pytest
-      - name: Locked evaluation sets
-        run: ${{ runner.os == 'Windows' && '.\.venv\Scripts\python.exe' || './.venv/bin/python' }} backend/scripts/vi/build_eval_sets.py --check
       - name: Quality gate (current report matches the engine)
-        run: ${{ runner.os == 'Windows' && '.\.venv\Scripts\python.exe' || './.venv/bin/python' }} backend/scripts/v3/check_quality_gate.py
+        run: ${{ runner.os == 'Windows' && '.\.venv\Scripts\python.exe' || './.venv/bin/python' }} backend/scripts/check_quality_gate.py
       - name: Install frontend dependencies
         working-directory: frontend
         run: npm ci

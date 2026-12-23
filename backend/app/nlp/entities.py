@@ -1,7 +1,8 @@
 from dataclasses import dataclass
 import hashlib
 
-LABELS = ('PERSON', 'EMAIL', 'PHONE', 'NATIONAL_ID', 'TAX_ID', 'PASSPORT', 'BANK_ACCOUNT', 'ADDRESS')
+# Every type the API accepts. The types the current model detects are `engine.SERVED` (configs/rules.json).
+LABELS = ('PERSON', 'EMAIL', 'PHONE', 'ADDRESS', 'DATE_OF_BIRTH', 'GOV_ID', 'CREDIT_CARD', 'BANK_ACCOUNT', 'IP_ADDRESS')
 
 
 @dataclass(frozen=True)

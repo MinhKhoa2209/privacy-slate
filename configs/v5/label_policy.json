@@ -1,0 +1,62 @@
+{
+  "version": "pii-label-policy-v5",
+  "decided_at": "2026-12-23",
+  "decided_before_holdout_v5": true,
+  "labels": ["PERSON", "EMAIL", "PHONE", "ADDRESS", "DATE_OF_BIRTH", "GOV_ID", "CREDIT_CARD", "BANK_ACCOUNT", "IP_ADDRESS"],
+  "primary_mapping": {
+    "first_name": "PERSON",
+    "last_name": "PERSON",
+    "email": "EMAIL",
+    "phone_number": "PHONE",
+    "fax_number": "PHONE",
+    "street_address": "ADDRESS",
+    "postcode": "ADDRESS",
+    "date_of_birth": "DATE_OF_BIRTH",
+    "ssn": "GOV_ID",
+    "tax_id": "GOV_ID",
+    "national_id": "GOV_ID",
+    "credit_debit_card": "CREDIT_CARD",
+    "account_number": "BANK_ACCOUNT",
+    "bank_routing_number": "BANK_ACCOUNT",
+    "ipv4": "IP_ADDRESS",
+    "ipv6": "IP_ADDRESS"
+  },
+  "contrast_mapping": {
+    "date": "DATE",
+    "date_time": "DATE",
+    "customer_id": "OTHER_ID",
+    "employee_id": "OTHER_ID",
+    "medical_record_number": "OTHER_ID",
+    "health_plan_beneficiary_number": "OTHER_ID",
+    "certificate_license_number": "OTHER_ID",
+    "unique_id": "OTHER_ID",
+    "device_identifier": "OTHER_ID",
+    "biometric_identifier": "OTHER_ID",
+    "vehicle_identifier": "OTHER_ID",
+    "license_plate": "OTHER_ID",
+    "swift_bic": "OTHER_ID",
+    "pin": "OTHER_ID",
+    "cvv": "OTHER_ID"
+  },
+  "contrast_purpose": "optional extra training labels (experiment N2) so the model separates birth dates from other dates and card, account and government numbers from other identifiers; never shown by the app and never scored",
+  "merge_adjacent_person_parts": true,
+  "merge_separator": "whitespace only; no intervening entity",
+  "offset_unit": "unicode_code_point",
+  "end_convention": "exclusive",
+  "record_validity": {
+    "invalid_primary_span": "exclude the whole record",
+    "invalid_other_span": "drop that span only and count it",
+    "overlapping_primary_spans": "exclude the whole record",
+    "malformed_spans": "exclude the whole record"
+  },
+  "tokenizer_alignment": {
+    "train_validation": "records whose primary spans do not align with the tokenizer are excluded and counted",
+    "holdout": "kept: a span the tokenizer cannot represent is an error of the system and counts as one"
+  },
+  "train_validation_cleaning": "same as v3 (EMAIL without @ dropped, PHONE with fewer than 7 digits dropped, leading title stripped from PERSON); holdout gold is unchanged",
+  "rationale": {
+    "GOV_ID": "SSN, tax and national numbers share one format: on 20,000 training documents an SSN regex hit 200 tax_id and 84 national_id spans. One label removes that noisy border, as fax -> PHONE did in v3",
+    "ADDRESS": "street line and postcode only, following the source labels; city, state and country are not masked",
+    "evidence": "official train file only"
+  }
+}

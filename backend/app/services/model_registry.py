@@ -2,6 +2,7 @@ import json
 import os
 from pathlib import Path
 from threading import Lock
+from backend.app.nlp.engine import SERVED
 from backend.artifacts import checkpoint_hash
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -13,20 +14,16 @@ def _resolve(path):
 
 
 class ModelRegistry:
-    """English NER (required) and Vietnamese PERSON NER (optional), both self-trained from scratch."""
+    """The self-trained English NER checkpoint with its training manifest."""
 
-    def __init__(self, model_path: Path | None = None, vi_model_path: Path | None = None):
+    def __init__(self, model_path: Path | None = None):
         self.path = _resolve(model_path or os.environ.get('PRIVACY_SLATE_MODEL_PATH', 'artifacts/ner/model-best'))
-        self.vi_path = _resolve(vi_model_path or os.environ.get('PRIVACY_SLATE_VI_MODEL_PATH', 'artifacts/ner-vi/model-best'))
-        self.nlp = self.vi_nlp = None
-        self.version = self.vi_version = None
+        self.nlp = self.version = None
         self.failure = 'CHECKPOINT_NOT_FOUND'
-        self.vi_failure = 'CHECKPOINT_NOT_FOUND'
         self.lock = Lock()
 
     def load(self):
-        self.nlp, self.version, self.failure = self._load(self.path, {'PERSON', 'EMAIL', 'PHONE'})
-        self.vi_nlp, self.vi_version, self.vi_failure = self._load(self.vi_path, {'PERSON'})
+        self.nlp, self.version, self.failure = self._load(self.path, set(SERVED))
 
     @staticmethod
     def _load(path, labels):
@@ -35,7 +32,7 @@ class ModelRegistry:
             return None, None, 'CHECKPOINT_NOT_FOUND'
         try:
             import spacy
-            import backend.v3.spacy_ext  # noqa: F401  (v3 checkpoints reference its scorer/readers)
+            import backend.v3.spacy_ext  # noqa: F401  (checkpoints reference its scorers and readers)
             spacy.require_cpu()
             nlp = spacy.load(path)
             if 'ner' not in nlp.pipe_names or not labels <= set(nlp.get_pipe('ner').labels):

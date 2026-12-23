@@ -16,3 +16,4 @@ docs/notices/** linguist-vendored=true
 *.pdf -text
 *.docx -text
 data/eval/** -text
+data/samples/** -text

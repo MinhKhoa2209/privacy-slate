@@ -14,9 +14,9 @@ def read(name):
 def test_docx_keeps_paragraphs_tables_and_header_in_order():
     result = extract(read('sample.docx'))
     assert result['kind'] == 'docx'
-    assert result['text'].startswith('Hợp đồng dịch vụ\n\nBên A: ông Nguyễn Văn An')
-    assert 'Họ tên | Trần Thị Bích Ngọc\nCCCD | 079203001234' in result['text']
-    assert [s['label'] for s in result['segments']] == ['Đoạn 1', 'Đoạn 2', 'Bảng 1', 'Header']
+    assert result['text'].startswith('Service agreement\n\nParty A: Anna Whitfield')
+    assert 'Full name | Benjamin Ortiz\nSSN | 447-62-1423' in result['text']
+    assert [s['label'] for s in result['segments']] == ['Paragraph 1', 'Paragraph 2', 'Table 1', 'Header']
     for s in result['segments']:
         assert result['text'][s['start']:s['end']].strip()
 
@@ -24,12 +24,8 @@ def test_docx_keeps_paragraphs_tables_and_header_in_order():
 def test_pdf_text_layer_by_page():
     result = extract(read('sample.pdf'))
     assert result['kind'] == 'pdf' and result['pages'] == 1
-    assert 'Nguyễn Văn An' in result['text'] and result['segments'][0]['label'] == 'Trang 1'
+    assert 'Anna Whitfield' in result['text'] and result['segments'][0]['label'] == 'Page 1'
     assert result['warnings'] == []
-
-
-def test_pdf_with_detached_diacritics_is_flagged():
-    assert 'DIACRITICS_DETACHED' in extract(read('detached_marks.pdf'))['warnings']
 
 
 @pytest.mark.parametrize('name,code', [('blank.pdf', 'NO_TEXT_LAYER'), ('locked.pdf', 'PASSWORD_PROTECTED')])
@@ -50,8 +46,8 @@ def test_unreadable_inputs(data, code):
 
 
 def test_txt_with_bom_crlf_and_utf16():
-    assert extract('\ufeffXin chào\r\nAnh An'.encode('utf-8'))['text'] == 'Xin chào\nAnh An'
-    assert extract('Xin chào'.encode('utf-16'))['text'] == 'Xin chào'
+    assert extract('\ufeffHello\r\nZoë'.encode('utf-8'))['text'] == 'Hello\nZoë'
+    assert extract('Hello Zoë'.encode('utf-16'))['text'] == 'Hello Zoë'
 
 
 def test_extract_endpoint_returns_text_and_errors_without_content(client):

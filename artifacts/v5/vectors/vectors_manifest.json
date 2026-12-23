@@ -1,0 +1,25 @@
+{
+  "tool": "gensim FastText (cbow, subwords 3-5)",
+  "dim": 128,
+  "window": 5,
+  "min_count": 3,
+  "epochs": 5,
+  "seed": 20261218,
+  "workers": 2,
+  "rows_exported": 100000,
+  "vocab_size": 102403,
+  "corpus": {
+    "documents": 181999,
+    "tokens": 33124101,
+    "duplicate_text": 1,
+    "excluded_evaluation_documents": 18000,
+    "sha256": "50cfbc0d7be93f96c8dd0b86e2415bc03ce9e39c9e6261a2c1ccf0c8480376f8",
+    "labels_used": false,
+    "excluded": "every UID of holdout v5, holdout v3, validation v5 and validation v3"
+  },
+  "initialization": "self_trained_on_nemotron_corpus",
+  "external_weights": false,
+  "vectors_txt_sha256": "7fcee15590e997d39f41f6128cc685dd2bcc4edae9896d09c81bfbd1aed3a4ba",
+  "seconds": 726,
+  "created_at_utc": "2026-12-23T14:05:26.754095+00:00"
+}

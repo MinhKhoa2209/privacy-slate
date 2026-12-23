@@ -6,6 +6,5 @@ PHONE = re.compile(r'(?<!\w)(?:\+\d{1,3}[ .-]?)?(?:\(\d{2,4}\)|\d{2,4})(?:[ .-]?
 DATE = re.compile(r'^\d{2,4}[-/.]\d{1,2}[-/.]\d{2,4}$')
 
 
-def candidates_from_doc(doc) -> list[Candidate]:
-    return [Candidate(e.start_char, e.end_char, e.label_, ('ner:self-trained',))
-            for e in doc.ents if e.label_ in {'PERSON', 'EMAIL', 'PHONE'}]
+def candidates_from_doc(doc, labels=('PERSON', 'EMAIL', 'PHONE')) -> list[Candidate]:
+    return [Candidate(e.start_char, e.end_char, e.label_, ('ner:self-trained',)) for e in doc.ents if e.label_ in labels]

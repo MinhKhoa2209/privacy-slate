@@ -2,11 +2,11 @@
   "config": {
     "argv": [
       "/opt/node22/bin/node",
-      "/home/claude/ps/frontend/node_modules/.bin/playwright",
+      "<project>/frontend/node_modules/.bin/playwright",
       "test"
     ],
-    "configFile": "/home/claude/ps/frontend/playwright.config.ts",
-    "rootDir": "/home/claude/ps/frontend/tests/e2e",
+    "configFile": "<project>/frontend/playwright.config.ts",
+    "rootDir": "<project>/frontend/tests/e2e",
     "failOnFlakyTests": false,
     "forbidOnly": false,
     "fullyParallel": false,
@@ -22,7 +22,7 @@
     "preserveOutput": "always",
     "projects": [
       {
-        "outputDir": "/home/claude/ps/frontend/test-results",
+        "outputDir": "<project>/frontend/test-results",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
@@ -30,7 +30,7 @@
         },
         "id": "",
         "name": "",
-        "testDir": "/home/claude/ps/frontend/tests/e2e",
+        "testDir": "<project>/frontend/tests/e2e",
         "testIgnore": [],
         "testMatch": [
           "**/*.@(spec|test).?(c|m)[jt]s?(x)"
@@ -42,15 +42,15 @@
       {
         "grep": {},
         "grepInvert": null,
-        "outputDir": "/home/claude/ps/frontend/test-results",
+        "outputDir": "<project>/frontend/test-results",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
           "actualWorkers": 1
         },
         "name": "",
-        "testDir": "/home/claude/ps/frontend/tests/e2e",
-        "snapshotDir": "/home/claude/ps/frontend/tests/e2e",
+        "testDir": "<project>/frontend/tests/e2e",
+        "snapshotDir": "<project>/frontend/tests/e2e",
         "testIgnore": [],
         "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
         "timeout": 40000,
@@ -115,7 +115,7 @@
       "line": 0,
       "specs": [
         {
-          "title": "Vietnamese review: marks, keyboard, masked view, copy, download, manual mark, sensitivity, reset",
+          "title": "review, keyboard, undo, manual annotation, sensitivity and session reset",
           "ok": true,
           "tags": [],
           "tests": [
@@ -130,12 +130,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1931,
+                  "duration": 3658,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-22T09:29:19.977Z",
+                  "startTime": "2026-12-23T14:05:16.778Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -143,13 +143,13 @@
               "status": "expected"
             }
           ],
-          "id": "b163ed09f68681248ada-c525dcf55786dfe9d8cf",
+          "id": "b163ed09f68681248ada-bf3963b8985153d83245",
           "file": "workspace.spec.ts",
-          "line": 15,
+          "line": 48,
           "column": 1
         },
         {
-          "title": "English text still works and nothing found is not presented as safe",
+          "title": "brand returns to a fresh intake from paste, upload, review, export and evaluation",
           "ok": true,
           "tags": [],
           "tests": [
@@ -164,12 +164,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1291,
+                  "duration": 5218,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-22T09:29:22.504Z",
+                  "startTime": "2026-12-23T14:05:21.329Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -177,13 +177,13 @@
               "status": "expected"
             }
           ],
-          "id": "b163ed09f68681248ada-8c22015340a2121feaeb",
+          "id": "b163ed09f68681248ada-23be395ff0493ef69026",
           "file": "workspace.spec.ts",
-          "line": 68,
+          "line": 97,
           "column": 1
         },
         {
-          "title": "uploads: DOCX and PDF are checked before analysis; locked PDF explains the problem",
+          "title": "copy and TXT export exactly match preview, with retained regions and emoji",
           "ok": true,
           "tags": [],
           "tests": [
@@ -198,12 +198,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1831,
+                  "duration": 1470,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-22T09:29:23.813Z",
+                  "startTime": "2026-12-23T14:05:26.576Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -211,13 +211,13 @@
               "status": "expected"
             }
           ],
-          "id": "b163ed09f68681248ada-a490609dd13fbca98273",
+          "id": "b163ed09f68681248ada-41af162991bd338ed0f3",
           "file": "workspace.spec.ts",
-          "line": 75,
+          "line": 136,
           "column": 1
         },
         {
-          "title": "evaluation shows the current report per language and the v2/v3 history",
+          "title": "English, other languages and no results preserve truthful limits",
           "ok": true,
           "tags": [],
           "tests": [
@@ -232,12 +232,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 707,
+                  "duration": 2244,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-22T09:29:25.667Z",
+                  "startTime": "2026-12-23T14:05:28.061Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -245,13 +245,13 @@
               "status": "expected"
             }
           ],
-          "id": "b163ed09f68681248ada-5e42df5cc03095a66e4a",
+          "id": "b163ed09f68681248ada-ee8483b2a85b6b0aa6e4",
           "file": "workspace.spec.ts",
-          "line": 110,
+          "line": 156,
           "column": 1
         },
         {
-          "title": "accessibility: no serious or critical axe violations on the main screens",
+          "title": "DOCX and PDF extraction, native-format downloads, and failed replacement preserve the current file",
           "ok": true,
           "tags": [],
           "tests": [
@@ -266,12 +266,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4502,
+                  "duration": 3006,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-22T09:29:26.395Z",
+                  "startTime": "2026-12-23T14:05:30.322Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -279,13 +279,13 @@
               "status": "expected"
             }
           ],
-          "id": "b163ed09f68681248ada-66cf469bd879e2e9b237",
+          "id": "b163ed09f68681248ada-45bc339162a17e4e553b",
           "file": "workspace.spec.ts",
-          "line": 119,
+          "line": 171,
           "column": 1
         },
         {
-          "title": "mobile: the inspector is a bottom sheet that opens on demand",
+          "title": "masked tab never falls back to original text during delayed or failed render",
           "ok": true,
           "tags": [],
           "tests": [
@@ -300,12 +300,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 917,
+                  "duration": 1455,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-22T09:29:30.920Z",
+                  "startTime": "2026-12-23T14:05:33.341Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -313,13 +313,13 @@
               "status": "expected"
             }
           ],
-          "id": "b163ed09f68681248ada-dab75e649bbbfe7ae87b",
+          "id": "b163ed09f68681248ada-40aafff2d19645b1b733",
           "file": "workspace.spec.ts",
-          "line": 139,
+          "line": 208,
           "column": 1
         },
         {
-          "title": "screenshots for the report",
+          "title": "entity search, type filtering, linked selection, removal and undo",
           "ok": true,
           "tags": [],
           "tests": [
@@ -334,12 +334,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1712,
+                  "duration": 1585,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-22T09:29:31.861Z",
+                  "startTime": "2026-12-23T14:05:34.817Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -347,9 +347,383 @@
               "status": "expected"
             }
           ],
-          "id": "b163ed09f68681248ada-c02dbb5e4916c97bc432",
+          "id": "b163ed09f68681248ada-94a4a9acd98f28bf1535",
           "file": "workspace.spec.ts",
-          "line": 150,
+          "line": 238,
+          "column": 1
+        },
+        {
+          "title": "evaluation separates current, historical datasets, history and methodology",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 40000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 883,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T14:05:36.418Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b163ed09f68681248ada-619950a9943171c0a228",
+          "file": "workspace.spec.ts",
+          "line": 255,
+          "column": 1
+        },
+        {
+          "title": "stale, missing and unavailable evaluation states offer recovery without showing current scores",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 40000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1639,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T14:05:37.318Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b163ed09f68681248ada-72e3f6dde316b8027f3d",
+          "file": "workspace.spec.ts",
+          "line": 273,
+          "column": 1
+        },
+        {
+          "title": "mobile review locates regions, exports, opens help and restores focus",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 40000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1380,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T14:05:38.976Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b163ed09f68681248ada-00a6fa30310612337f5f",
+          "file": "workspace.spec.ts",
+          "line": 298,
+          "column": 1
+        },
+        {
+          "title": "responsive layouts at 320, 390, 768, 1024 and 1440 pixels, including a 200% equivalent width",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 40000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7948,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T14:05:40.375Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b163ed09f68681248ada-3c9c5b211ac4e40c31fa",
+          "file": "workspace.spec.ts",
+          "line": 320,
+          "column": 1
+        },
+        {
+          "title": "axe on intake, review, export, dialogs and evaluation at desktop and mobile",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 40000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5940,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T14:05:48.347Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b163ed09f68681248ada-d1e430d905f63764682a",
+          "file": "workspace.spec.ts",
+          "line": 357,
+          "column": 1
+        },
+        {
+          "title": "repeated values support per-occurrence decisions and group indeterminate state",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 40000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1153,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T14:05:54.300Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b163ed09f68681248ada-d42c51980e01a9721dfa",
+          "file": "workspace.spec.ts",
+          "line": 391,
+          "column": 1
+        },
+        {
+          "title": "cancelled extraction, invalid files and oversized uploads preserve an active session",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 40000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4117,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T14:05:55.471Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b163ed09f68681248ada-8dc33ee90e2bc8b6897b",
+          "file": "workspace.spec.ts",
+          "line": 409,
+          "column": 1
+        },
+        {
+          "title": "editing from the document menu invalidates old results and preserves the input for correction",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 40000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1803,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T14:05:59.606Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b163ed09f68681248ada-52f35c5c9ed40211281f",
+          "file": "workspace.spec.ts",
+          "line": 450,
+          "column": 1
+        },
+        {
+          "title": "local fonts, assets and content processing make no requests to external services",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 40000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1511,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T14:06:01.426Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b163ed09f68681248ada-d1e330caa8e56f7a39be",
+          "file": "workspace.spec.ts",
+          "line": 467,
+          "column": 1
+        },
+        {
+          "title": "a 200000-character document with 1000 simulated regions stays searchable and fits a narrow viewport",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 40000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5482,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T14:06:02.953Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b163ed09f68681248ada-90ab0bf303714e856d2f",
+          "file": "workspace.spec.ts",
+          "line": 483,
+          "column": 1
+        },
+        {
+          "title": "screenshots of all Mono Ink screens for direct visual review",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 40000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3300,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T14:06:08.452Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b163ed09f68681248ada-8ecbb59858c3deba2849",
+          "file": "workspace.spec.ts",
+          "line": 534,
           "column": 1
         }
       ]
@@ -357,9 +731,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-22T09:29:16.023Z",
-    "duration": 17734.284,
-    "expected": 7,
+    "startTime": "2026-12-23T14:05:11.525Z",
+    "duration": 60390.3,
+    "expected": 18,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0

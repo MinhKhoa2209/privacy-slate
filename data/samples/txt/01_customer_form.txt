@@ -1,0 +1,12 @@
+Customer Registration Form
+
+Full name: Emily Carter
+Date of birth: 1987-05-22
+Phone number: 707-859-9753
+Email: emily.carter@example.com
+Street address: 94 Beatty Court
+City: Riverside
+Postcode: 20815
+Social Security number: 447-62-1423
+
+Notes: order reference CUS-834125, created on 2026-11-03.

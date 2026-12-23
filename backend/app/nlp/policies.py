@@ -1,10 +1,9 @@
-"""v2/v3 development policies (kept to reproduce the v2 baseline and the v3 policy selection)."""
+"""Pattern rules for e-mails and phone numbers that follow a cue ("call", "phone:")."""
 import ipaddress
 import re
 from .detectors import EMAIL, PHONE, DATE
 from .entities import Candidate
 
-POLICIES = ('ner_only', 'email_guard', 'phone_context', 'phone_context_strict')
 PHONE_CUE = re.compile(
     r'\b(?:phone(?:\s+(?:number|no\.?))?|telephone|tel\.?|mobile|cell(?:\s+phone)?|'
     r'contact(?:\s+number)?|call(?:\s+(?:me|us))?|reach(?:\s+(?:me|us))?)'
@@ -24,26 +23,13 @@ def valid_phone(value):
         return True
 
 
-def guarded_rules(text, strict=False):
+def guarded_rules(text):
     found = [Candidate(m.start(), m.end(), 'EMAIL', ('regex:email-v2',)) for m in EMAIL.finditer(text)]
     for match in PHONE.finditer(text):
         value = match.group()
         if not valid_phone(value):
             continue
         cue = PHONE_CUE.search(text[max(0, match.start()-64):match.start()])
-        if cue and (not strict or cue.group().lower().strip().startswith(('phone', 'telephone', 'tel', 'mobile', 'cell', 'call'))):
+        if cue:
             found.append(Candidate(match.start(), match.end(), 'PHONE', ('regex:phone-context-v2',)))
     return found
-
-
-def combine(text, ner, policy):
-    if policy not in POLICIES:
-        raise ValueError('Unknown development policy.')
-    if policy == 'ner_only':
-        return list(ner)
-    kept = [span for span in ner if (span.label != 'EMAIL' or EMAIL.fullmatch(text[span.start:span.end]))
-            and (span.label != 'PHONE' or valid_phone(text[span.start:span.end]))]
-    rules = guarded_rules(text, strict=policy == 'phone_context_strict')
-    if policy == 'email_guard':
-        rules = [span for span in rules if span.label == 'EMAIL']
-    return kept+rules

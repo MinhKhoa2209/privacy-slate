@@ -4,36 +4,36 @@ export class ApiError extends Error {
   constructor(public code: string, public status = 0) { super(code); }
 }
 const messages: Record<string, string> = {
-  OFFLINE: 'Không kết nối được tới máy chủ cục bộ. Hãy kiểm tra cửa sổ server rồi thử lại.',
-  TIMEOUT: 'Xử lý lâu hơn dự kiến. Hãy thử lại hoặc chia nhỏ tài liệu.',
-  NER_CHECKPOINT_NOT_READY: 'Model chưa sẵn sàng. Hãy kiểm tra checkpoint rồi khởi động lại server.',
-  DOCUMENT_CHANGED: 'Nội dung đã thay đổi. Hãy phát hiện lại.',
-  TOO_MANY_ENTITIES: 'Có quá nhiều vùng (trên 5.000). Hãy chia nhỏ tài liệu.',
-  PAYLOAD_TOO_LARGE: 'Nội dung vượt giới hạn gửi lên.',
-  INVALID_OR_OVERLAPPING_SPANS: 'Vùng mới chồng lên một vùng đã có. Hãy xóa vùng cũ trước.',
-  EMPTY_SPAN: 'Vùng được chọn chỉ có khoảng trắng.',
-  INVALID_REQUEST: 'Nội dung không hợp lệ (tối đa 200.000 ký tự, không chỉ có khoảng trắng).',
-  EMPTY_FILE: 'Tệp trống.',
-  FILE_TOO_LARGE: 'Tệp lớn hơn 10 MB.',
-  TOO_MANY_PAGES: 'Tài liệu có hơn 50 trang. Hãy tách thành nhiều tệp.',
-  TOO_MANY_CHARACTERS: 'Văn bản trích xuất dài hơn 200.000 ký tự. Hãy tách tài liệu.',
-  PASSWORD_PROTECTED: 'Tệp có mật khẩu. Hãy mở khóa rồi tải lại.',
-  NO_TEXT_LAYER: 'PDF này không có lớp chữ (bản scan) và máy chưa cài Tesseract OCR. Xem hướng dẫn cài OCR trong docs/user_guide.md.',
-  TRACKED_CHANGES: 'Tệp DOCX còn “Track changes”. Hãy chấp nhận hoặc từ chối mọi thay đổi trong Word rồi tải lại.',
-  HAS_COMMENTS: 'Tệp DOCX có bình luận. Hãy xóa bình luận trong Word rồi tải lại.',
-  EXPORT_INCOMPLETE: 'Không che được hết các vùng trong tệp gốc. Hãy dùng bản .txt đã che.',
-  FILE_DOES_NOT_MATCH_TEXT: 'Văn bản đã được sửa sau khi tải tệp, nên không xuất lại được tệp gốc. Hãy dùng bản .txt đã che.',
-  EXPORT_NEEDS_TEXT_LAYER: 'Bản scan đọc bằng OCR chỉ xuất được dạng .txt.',
-  EXPORT_NEEDS_DOCX_OR_PDF: 'Chỉ xuất lại được tệp DOCX hoặc PDF.',
-  NOTHING_SELECTED: 'Chưa chọn vùng nào để che.',
-  CORRUPTED: 'Không đọc được tệp. Tệp có thể bị hỏng.',
-  LEGACY_DOC: 'Định dạng .doc cũ chưa được hỗ trợ. Hãy lưu lại thành .docx.',
-  UNSUPPORTED_TYPE: 'Chỉ hỗ trợ TXT, DOCX và PDF có chữ.',
-  UNSUPPORTED_ENCODING: 'Tệp TXT không phải UTF-8 hoặc UTF-16. Hãy lưu lại với mã hóa UTF-8.',
+  OFFLINE: 'Cannot reach the local server. Check the server window, then try again.',
+  TIMEOUT: 'This is taking longer than expected. Try again or split the document.',
+  NER_CHECKPOINT_NOT_READY: 'The model is not ready. Check the checkpoint, then restart the server.',
+  DOCUMENT_CHANGED: 'The text has changed. Search it again.',
+  TOO_MANY_ENTITIES: 'Too many items (over 5,000). Split the document.',
+  PAYLOAD_TOO_LARGE: 'The content is over the upload limit.',
+  INVALID_OR_OVERLAPPING_SPANS: 'The new item overlaps an existing one. Remove the old item first.',
+  EMPTY_SPAN: 'The selection contains only spaces.',
+  INVALID_REQUEST: 'The text is not valid (up to 200,000 characters, not only spaces).',
+  EMPTY_FILE: 'The file is empty.',
+  FILE_TOO_LARGE: 'The file is larger than 10 MB.',
+  TOO_MANY_PAGES: 'The document has more than 50 pages. Split it into several files.',
+  TOO_MANY_CHARACTERS: 'The extracted text is longer than 200,000 characters. Split the document.',
+  PASSWORD_PROTECTED: 'The file is password-protected. Unlock it, then upload it again.',
+  NO_TEXT_LAYER: 'No text could be read from this PDF. It looks scanned; check that Tesseract OCR is installed (see docs/user_guide.md).',
+  TRACKED_CHANGES: 'The DOCX file still has tracked changes. Accept or reject them in Word, then upload it again.',
+  HAS_COMMENTS: 'The DOCX file has comments. Delete them in Word, then upload it again.',
+  EXPORT_INCOMPLETE: 'Some items could not be masked in the original file. Use the masked TXT instead.',
+  FILE_DOES_NOT_MATCH_TEXT: 'The text was edited after upload, so the original file cannot be exported. Use the masked TXT instead.',
+  EXPORT_NEEDS_TEXT_LAYER: 'Text read by OCR can only be exported as TXT.',
+  EXPORT_NEEDS_DOCX_OR_PDF: 'Only DOCX and PDF files can be exported in their own format.',
+  NOTHING_SELECTED: 'No item is selected for masking.',
+  CORRUPTED: 'The file could not be read. It may be damaged.',
+  LEGACY_DOC: 'The old .doc format is not supported. Save the file as .docx.',
+  UNSUPPORTED_TYPE: 'Only TXT, DOCX and PDF files are supported.',
+  UNSUPPORTED_ENCODING: 'The TXT file is not UTF-8 or UTF-16. Save it with UTF-8 encoding.',
 };
 export function errorMessage(error: unknown): string {
-  if (!(error instanceof ApiError)) return 'Không hoàn tất được yêu cầu. Nội dung vẫn được giữ nguyên để thử lại.';
-  return messages[error.code] ?? 'Không hoàn tất được yêu cầu. Nội dung vẫn được giữ nguyên để thử lại.';
+  if (!(error instanceof ApiError)) return 'The request did not finish. Your text is unchanged, so you can try again.';
+  return messages[error.code] ?? 'The request did not finish. Your text is unchanged, so you can try again.';
 }
 
 async function request<T>(path: string, body?: unknown, signal?: AbortSignal, options: { allow503?: boolean; raw?: Blob } = {}): Promise<T> {

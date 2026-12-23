@@ -1,75 +1,46 @@
-"""Paragraph-level language routing: 'vi', 'en' or 'mixed'. A heuristic, not a classifier.
+"""Finds text that is not English, so the app can warn that the model will miss things there.
 
-Vietnamese is recognised by letters outside basic Latin used in Vietnamese and by common
-function words, so text written without diacritics is still caught when it has enough of them.
+A line counts as non-English only on positive evidence: many words with letters outside plain Latin, or
+common function words of another language that outnumber the English ones. Names and codes prove nothing.
 """
 import re
 
-VI_LETTERS = set('ăâđêôơưàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ')
-VI_WORDS = {
-    'và', 'của', 'là', 'có', 'không', 'được', 'cho', 'với', 'các', 'những', 'này', 'một', 'người', 'khách', 'hàng',
-    'chị', 'anh', 'ông', 'bà', 'em', 'tôi', 'chúng', 'vui', 'lòng', 'liên', 'hệ', 'số', 'điện', 'thoại', 'địa', 'chỉ',
-    # common words written without diacritics
-    'va', 'cua', 'la', 'khong', 'duoc', 'voi', 'cac', 'nhung', 'nay', 'mot', 'nguoi', 'chi', 'ong', 'toi', 'chung',
-    'vui', 'long', 'lien', 'he', 'so', 'dien', 'thoai', 'dia', 'ngay', 'thang', 'nam', 'ban', 'gui', 'nhan',
-}
-EN_WORDS = {
-    'the', 'and', 'of', 'to', 'is', 'in', 'for', 'with', 'please', 'contact', 'at', 'or', 'you', 'your', 'we', 'our',
-    'this', 'that', 'are', 'be', 'on', 'from', 'by', 'will', 'can', 'call', 'email', 'phone', 'thanks', 'regards', 'dear',
-}
-WORD = re.compile(r"[^\W\d_]+", re.UNICODE)
-NOISE = re.compile(r"\S+@\S+|https?://\S+|www\.\S+")  # e-mail addresses and links say nothing about the language
+ENGLISH = set('''the and of to is in for with please at or you your we our this that are be on from by will can as has have was were
+it its not if any all may must been an a their they he she his her them who which when should would do does i my me'''.split())
+OTHER = set('''
+va cua la co khong duoc cho voi cac nhung nay mot nguoi chi anh ong ba em toi chung vui long lien he dien thoai dia ngay thang gui nhan cam on xin
+và của là có không được với các những này một người chị ông bà tôi chúng lòng liên hệ điện thoại địa chỉ ngày tháng gửi nhận cảm ơn số họ tên
+el los las una que por para con del se su es en como pero más este esta está son nos usted gracias sobre entre
+le les des est une dans pour pas que qui sur avec vous nous votre notre sont ce cette aux du et au mais merci
+der die das und ist nicht ein eine mit für auf von zu dem den sich auch wird sind bitte wir sie ihre ich haben oder
+il gli di che per non con una sono della delle nel questo alla grazie come anche
+o os um uma não com por para dos das ao você seu sua mais foi obrigado
+het een van en niet dat zijn voor met op aan wij uw ook naar
+'''.split()) - ENGLISH - {'die', 'on', 'a', 'come', 'son', 'long', 'em', 'co', 'la', 'le', 'el', 'de', 'des', 'du', 'van', 'den', 'dos',
+                         'das', 'del', 'los', 'las', 'di', 'chi', 'ba', 'o', 'per', 'con', 'en', 'es', 'se', 'su', 'ist', 'os', 'um', 'das'}
+WORD = re.compile(r"[^\W\d_]+")
+NOISE = re.compile(r'\S+@\S+|https?://\S+|www\.\S+')
+MIN_WORDS = 4
 
 
-def _words(text):
-    return WORD.findall(NOISE.sub(" ", text))
+def is_non_english(line: str) -> bool:
+    words = [w.lower() for w in WORD.findall(NOISE.sub(' ', line))]
+    if len(words) < MIN_WORDS:
+        return False
+    english = sum(w in ENGLISH for w in words)
+    accented = sum(not w.isascii() for w in words)
+    other = sum(w in OTHER for w in words)
+    if accented >= 3 and accented / len(words) >= 0.3 and accented > english:
+        return True
+    return other >= 2 and other / len(words) >= 0.15 and other > english
 
 
-def detect(text: str) -> str:
-    words = [w.lower() for w in _words(text)]
-    if not words:
-        return 'en'
-    letters = sum(len(w) for w in words)
-    vi_letters = sum(1 for w in words for c in w if c in VI_LETTERS)
-    vi_hits = sum(w in VI_WORDS for w in words)
-    en_hits = sum(w in EN_WORDS for w in words)
-    vi_score = vi_letters / max(letters, 1) * 10 + vi_hits / len(words) * 3
-    en_score = en_hits / len(words) * 3
-    vi = vi_score >= 0.35 or (vi_hits >= 3 and vi_hits > en_hits)
-    en = en_hits >= 2 and en_score >= 0.25
-    if vi and en:
-        return 'mixed'
-    return 'vi' if vi else 'en'
-
-
-def segments(text: str) -> list[tuple[int, int, str]]:
-    """Paragraphs (split on blank lines or single line breaks) with their language."""
-    out, start = [], 0
-    for m in re.finditer(r'\n', text):
-        if m.start() > start:
-            out.append((start, m.start()))
-        start = m.end()
-    if start < len(text):
-        out.append((start, len(text)))
-    parts = [(a, b, detect(text[a:b]), len(_words(text[a:b]))) for a, b in out if text[a:b].strip()]
-    # Short lines ("Email: a@b.vn", "Thanks,") say little: they take the language of the nearest long line.
-    long = [p for p in parts if p[3] >= 4]
-    result = []
-    for a, b, lang, words in parts:
-        if words < 4 and long:
-            lang = min(long, key=lambda p: min(abs(p[0] - b), abs(a - p[1])))[2]
-        result.append((a, b, lang))
-    return result
-
-
-def summary(text: str) -> str:
-    """'vi', 'en', 'mixed' for the whole text (by characters per language)."""
-    totals = {'vi': 0, 'en': 0, 'mixed': 0}
-    for a, b, lang in segments(text):
-        totals[lang] += b - a
-    used = [k for k, v in totals.items() if v]
-    if not used:
-        return 'en'
-    if totals['mixed'] or (totals['vi'] and totals['en']):
-        return 'mixed'
-    return used[0]
+def non_english_share(text: str) -> float:
+    """Share of the letters that sit in non-English lines."""
+    total = foreign = 0
+    for line in text.splitlines():
+        letters = sum(c.isalpha() for c in line)
+        total += letters
+        if letters and is_non_english(line):
+            foreign += letters
+    return foreign / total if total else 0.0

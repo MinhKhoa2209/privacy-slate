@@ -1,0 +1,422 @@
+{
+ "note": "What a careful reader would mark, for all nine types. Every value is fake. backend/scripts/check_samples.py compares the engine with this list and scores only the types the current model serves.",
+ "files": {
+  "txt/01_customer_form.txt": {
+   "expected": [
+    {
+     "label": "PERSON",
+     "text": "Emily Carter"
+    },
+    {
+     "label": "DATE_OF_BIRTH",
+     "text": "1987-05-22"
+    },
+    {
+     "label": "PHONE",
+     "text": "707-859-9753"
+    },
+    {
+     "label": "EMAIL",
+     "text": "emily.carter@example.com"
+    },
+    {
+     "label": "ADDRESS",
+     "text": "94 Beatty Court"
+    },
+    {
+     "label": "ADDRESS",
+     "text": "20815"
+    },
+    {
+     "label": "GOV_ID",
+     "text": "447-62-1423"
+    }
+   ]
+  },
+  "txt/02_team_chat.txt": {
+   "expected": [
+    {
+     "label": "PERSON",
+     "text": "Jordan Whitfield"
+    },
+    {
+     "label": "PERSON",
+     "text": "Priya Raman"
+    },
+    {
+     "label": "PERSON",
+     "text": "Laura Bennett"
+    },
+    {
+     "label": "PERSON",
+     "text": "Priya"
+    },
+    {
+     "label": "PHONE",
+     "text": "(415) 555-0136"
+    },
+    {
+     "label": "PERSON",
+     "text": "Jordan Whitfield"
+    },
+    {
+     "label": "EMAIL",
+     "text": "marcus.hale@example.org"
+    },
+    {
+     "label": "PERSON",
+     "text": "Laura Bennett"
+    },
+    {
+     "label": "PERSON",
+     "text": "Marcus Hale"
+    }
+   ]
+  },
+  "txt/03_support_email.txt": {
+   "expected": [
+    {
+     "label": "PERSON",
+     "text": "Thomas Reed"
+    },
+    {
+     "label": "CREDIT_CARD",
+     "text": "4921 3678 9421 5632"
+    },
+    {
+     "label": "BANK_ACCOUNT",
+     "text": "2347895162"
+    },
+    {
+     "label": "PHONE",
+     "text": "+1 312-555-0188"
+    },
+    {
+     "label": "EMAIL",
+     "text": "thomas.reed@example.com"
+    },
+    {
+     "label": "IP_ADDRESS",
+     "text": "12.231.152.210"
+    },
+    {
+     "label": "PERSON",
+     "text": "Thomas Reed"
+    }
+   ]
+  },
+  "txt/04_rental_agreement.txt": {
+   "expected": [
+    {
+     "label": "PERSON",
+     "text": "Margaret Ellison"
+    },
+    {
+     "label": "PERSON",
+     "text": "Daniel Osei"
+    },
+    {
+     "label": "ADDRESS",
+     "text": "632 Oakwood Avenue"
+    },
+    {
+     "label": "ADDRESS",
+     "text": "19803"
+    },
+    {
+     "label": "PERSON",
+     "text": "Daniel Osei"
+    },
+    {
+     "label": "DATE_OF_BIRTH",
+     "text": "March 14, 1990"
+    },
+    {
+     "label": "GOV_ID",
+     "text": "315-46-8923"
+    },
+    {
+     "label": "BANK_ACCOUNT",
+     "text": "9583276140"
+    },
+    {
+     "label": "BANK_ACCOUNT",
+     "text": "011504279"
+    },
+    {
+     "label": "PERSON",
+     "text": "Margaret Ellison"
+    },
+    {
+     "label": "PHONE",
+     "text": "302-555-0171"
+    },
+    {
+     "label": "EMAIL",
+     "text": "m.ellison@example.com"
+    },
+    {
+     "label": "PERSON",
+     "text": "Daniel Osei"
+    },
+    {
+     "label": "PHONE",
+     "text": "302-555-0125"
+    }
+   ]
+  },
+  "txt/05_nothing_sensitive.txt": {
+   "expected": []
+  },
+  "txt/06_combining_accents.txt": {
+   "expected": [
+    {
+     "label": "PERSON",
+     "text": "José Hernández"
+    },
+    {
+     "label": "PERSON",
+     "text": "Zoë Müller"
+    },
+    {
+     "label": "PHONE",
+     "text": "646-555-0142"
+    }
+   ]
+  },
+  "txt/07_utf16.txt": {
+   "expected": [
+    {
+     "label": "PERSON",
+     "text": "Hannah Brooks"
+    },
+    {
+     "label": "PHONE",
+     "text": "718-555-0119"
+    },
+    {
+     "label": "EMAIL",
+     "text": "hannah.brooks@example.net"
+    }
+   ]
+  },
+  "txt/08_not_english.txt": {
+   "expected": [],
+   "warning": "NON_ENGLISH_TEXT",
+   "note": "Vietnamese text: the app must warn; whatever it finds does not matter"
+  },
+  "docx/01_employment_contract.docx": {
+   "expected": [
+    {
+     "label": "PERSON",
+     "text": "Kevin Alvarez"
+    },
+    {
+     "label": "DATE_OF_BIRTH",
+     "text": "1992-08-17"
+    },
+    {
+     "label": "ADDRESS",
+     "text": "128 Loretta Street"
+    },
+    {
+     "label": "PHONE",
+     "text": "503-555-0164"
+    },
+    {
+     "label": "EMAIL",
+     "text": "kevin.alvarez@example.com"
+    },
+    {
+     "label": "PERSON",
+     "text": "Kevin Alvarez"
+    },
+    {
+     "label": "GOV_ID",
+     "text": "526-86-8241"
+    },
+    {
+     "label": "BANK_ACCOUNT",
+     "text": "4865239172"
+    },
+    {
+     "label": "PERSON",
+     "text": "Rachel Simmons"
+    },
+    {
+     "label": "PERSON",
+     "text": "Rachel Simmons"
+    },
+    {
+     "label": "PERSON",
+     "text": "Kevin Alvarez"
+    },
+    {
+     "label": "EMAIL",
+     "text": "hr@example.com"
+    }
+   ],
+   "export": "OK"
+  },
+  "docx/02_tracked_changes.docx": {
+   "expected": [
+    {
+     "label": "PERSON",
+     "text": "Kevin Alvarez"
+    },
+    {
+     "label": "DATE_OF_BIRTH",
+     "text": "1992-08-17"
+    },
+    {
+     "label": "ADDRESS",
+     "text": "128 Loretta Street"
+    },
+    {
+     "label": "PHONE",
+     "text": "503-555-0164"
+    },
+    {
+     "label": "EMAIL",
+     "text": "kevin.alvarez@example.com"
+    },
+    {
+     "label": "PERSON",
+     "text": "Kevin Alvarez"
+    },
+    {
+     "label": "GOV_ID",
+     "text": "526-86-8241"
+    },
+    {
+     "label": "BANK_ACCOUNT",
+     "text": "4865239172"
+    },
+    {
+     "label": "PERSON",
+     "text": "Rachel Simmons"
+    },
+    {
+     "label": "PERSON",
+     "text": "Rachel Simmons"
+    },
+    {
+     "label": "PERSON",
+     "text": "Kevin Alvarez"
+    },
+    {
+     "label": "EMAIL",
+     "text": "hr@example.com"
+    }
+   ],
+   "export": "TRACKED_CHANGES"
+  },
+  "pdf/01_invoice_text_layer.pdf": {
+   "expected": [
+    {
+     "label": "PERSON",
+     "text": "Olivia Grant"
+    },
+    {
+     "label": "ADDRESS",
+     "text": "460 Swallow Street"
+    },
+    {
+     "label": "EMAIL",
+     "text": "olivia.grant@example.com"
+    },
+    {
+     "label": "PHONE",
+     "text": "206-555-0193"
+    },
+    {
+     "label": "CREDIT_CARD",
+     "text": "4763 5217 3890 2987"
+    },
+    {
+     "label": "PERSON",
+     "text": "Samuel Grant"
+    },
+    {
+     "label": "DATE_OF_BIRTH",
+     "text": "1988-02-09"
+    },
+    {
+     "label": "PERSON",
+     "text": "Natalie Price"
+    },
+    {
+     "label": "EMAIL",
+     "text": "natalie.price@example.com"
+    }
+   ],
+   "export": "OK"
+  },
+  "pdf/02_id_card_scan_rotated.pdf": {
+   "ocr": true,
+   "expected": [
+    {
+     "label": "PERSON",
+     "text": "Victoria Lane"
+    },
+    {
+     "label": "DATE_OF_BIRTH",
+     "text": "1979-04-19"
+    },
+    {
+     "label": "ADDRESS",
+     "text": "276 Beechwood Drive"
+    },
+    {
+     "label": "ADDRESS",
+     "text": "85006"
+    },
+    {
+     "label": "GOV_ID",
+     "text": "132-31-6833"
+    }
+   ]
+  },
+  "pdf/03_invoice_scan.pdf": {
+   "ocr": true,
+   "expected": [
+    {
+     "label": "PERSON",
+     "text": "Olivia Grant"
+    },
+    {
+     "label": "ADDRESS",
+     "text": "460 Swallow Street"
+    },
+    {
+     "label": "EMAIL",
+     "text": "olivia.grant@example.com"
+    },
+    {
+     "label": "PHONE",
+     "text": "206-555-0193"
+    },
+    {
+     "label": "CREDIT_CARD",
+     "text": "4763 5217 3890 2987"
+    },
+    {
+     "label": "PERSON",
+     "text": "Samuel Grant"
+    },
+    {
+     "label": "DATE_OF_BIRTH",
+     "text": "1988-02-09"
+    },
+    {
+     "label": "PERSON",
+     "text": "Natalie Price"
+    },
+    {
+     "label": "EMAIL",
+     "text": "natalie.price@example.com"
+    }
+   ]
+  }
+ }
+}

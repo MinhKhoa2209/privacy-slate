@@ -1,0 +1,10 @@
+RESIDENTIAL LEASE AGREEMENT
+
+This agreement is made between Margaret Ellison ("Landlord") and Daniel Osei ("Tenant").
+
+1. Premises. The Landlord rents the house at 632 Oakwood Avenue, postcode 19803, to the Tenant.
+2. Tenant details. Daniel Osei was born on March 14, 1990. His tax identification number is 315-46-8923.
+3. Payment. Rent is due on the first day of each month, by transfer to account 9583276140, routing number 011504279.
+4. Contact. Margaret Ellison: 302-555-0171, m.ellison@example.com. Daniel Osei: 302-555-0125.
+
+Signed on 1 December 2026.

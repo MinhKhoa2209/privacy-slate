@@ -14,7 +14,7 @@ def client(tmp_path, monkeypatch):
     (demo/'examples.json').write_bytes((app_module.ROOT/'data/demo/examples.json').read_bytes())
     monkeypatch.setattr(app_module, 'ROOT', tmp_path)
     monkeypatch.setattr(report_module, 'ROOT', tmp_path)
-    with TestClient(create_app(ModelRegistry(tmp_path/'absent', tmp_path/'absent-vi'))) as connection:
+    with TestClient(create_app(ModelRegistry(tmp_path/'absent'))) as connection:
         yield connection
 
 

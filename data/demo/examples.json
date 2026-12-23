@@ -1,27 +1,27 @@
 [
   {
-    "id": "vi_form",
-    "purpose": "Biểu mẫu tiếng Việt với số có nhãn trường",
-    "text": "Họ và tên: Trần Thị Bích Ngọc\nSố CCCD: 079203001234\nĐiện thoại: 0912 345 678\nEmail: ngoc.tran@gmail.com\nSTK: 0071000123456 (Vietcombank)\nĐịa chỉ: số 12 ngõ 34 phố Kim Mã, Ba Đình, Hà Nội\n\nNgười giới thiệu: anh Lê Minh Khoa, SĐT 0903 112 457.\nGhi chú: mã đơn hàng 0981234567 không phải số điện thoại."
+    "id": "support_email",
+    "purpose": "Support e-mail with contact details",
+    "text": "Dear Support Team,\n\nMy name is Thomas Reed. I was charged twice for order 8841-22 on 14 October 2026.\nThe card used was 4921 3678 9421 5632. Please send the refund to account number 2347895162.\nYou can call me at +1 312-555-0188 or write to thomas.reed@example.com.\n\nBest,\nThomas Reed"
   },
   {
-    "id": "mixed",
-    "purpose": "Email trộn Việt – Anh",
-    "text": "Hi team,\nKhách hàng Nguyễn Văn An (SĐT: +84 912 345 678) muốn dời lịch demo sang thứ Năm.\nPlease email Sarah Johnson at sarah.j@globex.com to confirm.\n\nThanks,\nMinh"
+    "id": "customer_form",
+    "purpose": "Form with labelled fields",
+    "text": "Customer Registration Form\n\nFull name: Emily Carter\nDate of birth: 1987-05-22\nPhone number: 707-859-9753\nEmail: emily.carter@example.com\nStreet address: 94 Beatty Court\nPostcode: 20815\nSocial Security number: 447-62-1423"
   },
   {
-    "id": "contact",
-    "text": "Please contact Alice Smith at alice@example.com or call +1 202-555-0147. Alice Smith will reply tomorrow.",
-    "purpose": "Synthetic contact details and repeated name; predictions are not predefined."
+    "id": "repeated_name",
+    "purpose": "The same person mentioned twice",
+    "text": "Please contact Alice Smith at alice@example.com or call +1 202-555-0147. Alice Smith will reply tomorrow."
   },
   {
     "id": "ambiguous",
-    "text": "May will review the report in May. The account ID is 1234567890.",
-    "purpose": "Potential name and phone false positives."
+    "purpose": "Words that only look like names or numbers",
+    "text": "May will review the report in May. The ticket ID is 1234567890 and the build is 4.2.10."
   },
   {
     "id": "unicode",
-    "text": "😀 Contact Bob Jones at bob@example.com.\nPlease keep the rest of this text unchanged.",
-    "purpose": "Unicode code point offsets and newline preservation."
+    "purpose": "Emoji and accents keep their place",
+    "text": "😀 Contact José Hernández at jose@example.com.\nPlease keep the rest of this text unchanged."
   }
 ]

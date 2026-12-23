@@ -29,7 +29,7 @@ def _training(registry):
     manifest = _load(path.parent.relative_to(ROOT) / 'training_manifest.json') if path else None
     if not manifest or manifest.get('model_version') != registry.version:
         return None
-    split = _load('artifacts/v3/split_manifest.json') or {}
+    split = _load(manifest.get('split_manifest_path') or 'artifacts/v3/split_manifest.json') or {}
     run = _load(f"{manifest['source_run']}/result.json") if manifest.get('source_run') else None
     return {'model_version': manifest['model_version'], 'seed': manifest.get('seed'),
             'train_documents': split.get('splits', {}).get('train', {}).get('documents'),
@@ -43,13 +43,13 @@ def _history():
     if not final:
         return None
     engines = final['holdout']['engines']
-    pick = {'hybrid_v2_shipped': 'v2 (bản trước)', 'hybrid_v3': 'v3', 'regex_v2': 'Chỉ regex'}
+    pick = {'hybrid_v2_shipped': 'v2', 'hybrid_v3': 'v3', 'regex_v2': 'Regex only'}
     paired = final['holdout'].get('paired', {}).get('hybrid_v3_vs_hybrid_v2_shipped', {}).get('f1')
-    return {'dataset': 'Holdout tiếng Anh v3 (3.000 văn bản)', 'evaluated_at_utc': final.get('evaluated_at_utc'),
+    return {'dataset': 'Holdout v3 (3,000 documents, 3 types)', 'evaluated_at_utc': final.get('evaluated_at_utc'),
             'rows': [{'name': name, **{k: engines[key].get(k) for k in ('precision', 'recall', 'f1')},
                       'ci95_f1': (engines[key].get('ci95') or {}).get('f1')} for key, name in pick.items() if key in engines],
             'paired_f1': paired,
-            'note': 'Giữ lại để so sánh v2 và v3 trên cùng một holdout, chấm một lần trước khi có v4.'}
+            'note': 'v2 and v3 on the same holdout, scored once when v3 was frozen.'}
 
 
 def _experiments():
@@ -69,14 +69,12 @@ def evaluation_payload(registry):
             'rules_version': e.get('rules_version') == engine.VERSION,
             'engine_sources': e.get('source_hashes') == engine.source_hashes(),
             'en_model': e.get('en_model_version') == registry.version,
-            'vi_model': e.get('vi_model_version') == getattr(registry, 'vi_version', None),
             'datasets': all(_sha(d['manifest_path']) == d['manifest_sha256'] for d in report['datasets']),
         }
     status = 'missing' if not report else 'current' if all(checks.values()) and registry.ready else 'stale'
     return {'status': status, 'checks': checks,
-            'models': {'en': registry.version, 'vi': getattr(registry, 'vi_version', None), 'rules': engine.VERSION},
+            'models': {'en': registry.version, 'rules': engine.VERSION},
             'report': report if status == 'current' else None,
             'stale_report_date': report.get('evaluated_at_utc') if report and status == 'stale' else None,
             'history': _history(), 'training': _training(registry) if registry.ready else None,
-            'experiments': _experiments(), 'dataset_manifest': _load('artifacts/dataset_manifest.json'),
-            'vi_training': _load('artifacts/ner-vi/training_manifest.json') if getattr(registry, 'vi_version', None) else None}
+            'experiments': _experiments(), 'dataset_manifest': _load('artifacts/dataset_manifest.json')}
