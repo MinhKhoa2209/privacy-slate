@@ -106,7 +106,7 @@ describe('workspace request lifecycle', () => {
     await act(async () => {
       await result.current.copy();
     });
-    expect(result.current.copyStatus).toContain('Không truy cập được clipboard');
+    expect(result.current.copyStatus).toContain('clipboard is not available');
     expect(result.current.text).toBe('Alice');
   });
   it('passes the exact output, including CRLF and emoji, to the clipboard API', async () => {
@@ -125,10 +125,10 @@ describe('workspace request lifecycle', () => {
       await result.current.copy();
     });
     expect(writeText).toHaveBeenCalledWith(output.masked_text);
-    expect(result.current.copyStatus).toBe('Đã sao chép bản đã che.');
+    expect(result.current.copyStatus).toBe('Masked text copied.');
   });
   it('keeps manual spans, removals and deselections when the sensitivity changes', async () => {
-    const text = 'Gặp anh Nam, email nam@x.vn';
+    const text = 'Meet Ms. Kim, email kim@x.co';
     const auto: Analysis = {
       ...analysis,
       spans: [
@@ -139,7 +139,7 @@ describe('workspace request lifecycle', () => {
           label: 'PERSON',
           group_id: 'g1',
           placeholder: '[PERSON_1]',
-          detectors: ['rule:name-title-vi'],
+          detectors: ['postprocess:field-cue'],
           confidence: null,
         },
         {
@@ -177,7 +177,7 @@ describe('workspace request lifecycle', () => {
     act(() => result.current.updateSelection(['c'.repeat(20)], false)); // keep the email
     await act(async () => {
       await result.current.addSpan(0, 3, 'PERSON');
-    }); // mark "Gặp" by hand
+    }); // mark three characters by hand
     await act(async () => {
       result.current.setSensitivity('recall');
     });
@@ -196,20 +196,20 @@ describe('workspace request lifecycle', () => {
   it('extracts an uploaded file, waits for review and clears everything on a new session', async () => {
     const extracted = {
       kind: 'docx' as const,
-      text: 'Họ tên: An',
+      text: 'Name: Anna',
       characters: 10,
       pages: 0,
-      segments: [{ start: 0, end: 10, kind: 'paragraph' as const, label: 'Đoạn 1' }],
+      segments: [{ start: 0, end: 10, kind: 'paragraph' as const, label: 'Paragraph 1' }],
       warnings: [],
     };
     vi.spyOn(api, 'extract').mockResolvedValue(extracted);
     const { result } = renderHook(useWorkspace);
     await act(async () => {
-      await result.current.loadFile(new File(['x'], 'hop-dong.docx'));
+      await result.current.loadFile(new File(['x'], 'contract.docx'));
     });
     expect(result.current.stage).toBe('checking');
-    expect(result.current.text).toBe('Họ tên: An');
-    expect(result.current.downloadName).toBe('hop-dong-da-che.txt');
+    expect(result.current.text).toBe('Name: Anna');
+    expect(result.current.downloadName).toBe('contract-masked.txt');
     act(() => result.current.changeText('', true));
     expect(result.current.stage).toBe('empty');
     expect(result.current.source.kind).toBe('paste');

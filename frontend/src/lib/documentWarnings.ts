@@ -1,30 +1,33 @@
+const pages = (warning: string) => warning.split(':')[1].replaceAll(',', ', ');
+
 export function documentWarning(warning: string): string {
   if (warning.startsWith('EMPTY_PAGES:'))
-    return `Trang ${warning.split(':')[1].replaceAll(',', ', ')} không có chữ. Nội dung trong ảnh ở những trang này chưa được kiểm tra.`;
+    return `No text was found on page ${pages(warning)}. Pictures on these pages were not checked.`;
+  if (warning.startsWith('OCR_LOW_CONFIDENCE:'))
+    return `OCR was unsure about page ${pages(warning)}. Check the text against the original.`;
   const messages: Record<string, string> = {
-    DIACRITICS_DETACHED:
-      'Dấu tiếng Việt bị tách rời khỏi chữ trong PDF. Hãy so lại bản gốc hoặc dùng DOCX nếu có.',
+    NON_ENGLISH_TEXT:
+      'Part of this text is not in English. The app reads English only and will miss sensitive data there, so check those parts yourself.',
     GARBLED_TEXT:
-      'Bản trích xuất có ký tự không đọc được. Hãy kiểm tra nội dung trước khi tiếp tục.',
+      'The extracted text has unreadable characters. Check it before you continue.',
     TEXT_BOXES_SKIPPED:
-      'Nội dung trong text box chưa được kiểm tra. Khi xuất DOCX, các giá trị đã chọn vẫn được thay trong text box.',
+      'Text boxes were not searched. In a DOCX export, selected values are still replaced inside them.',
     OCR_USED:
-      'Tài liệu được đọc bằng OCR. Chữ có thể bị nhận sai; hãy đối chiếu bản gốc. Hiện chỉ xuất được văn bản TXT.',
-    OCR_NO_VIETNAMESE: 'OCR trên máy chưa có gói tiếng Việt. Chữ có dấu có thể bị đọc sai.',
+      'This document was read by OCR, so some characters may be wrong. Compare it with the original. Only TXT export is available.',
     PARTIAL_MASK_KEEPS_FRAGMENTS:
-      'Che một phần vẫn để lộ một phần giá trị gốc. Hãy cân nhắc trước khi chia sẻ.',
-    SURROGATES_ARE_FAKE_VALUES: 'Bản đã che dùng giá trị giả. Hãy ghi rõ dữ liệu đã được thay thế.',
+      'Partial masking still shows part of the original value. Consider this before sharing.',
+    SURROGATES_ARE_FAKE_VALUES: 'The masked copy uses fake values. State clearly that the data was replaced.',
     DETECTED_ENTITIES_RETAINED_BY_SELECTION:
-      'Một số vùng đã phát hiện đang được giữ nguyên trong bản đã che.',
+      'Some detected items are kept visible in the masked copy.',
     NO_SUPPORTED_ENTITIES_DETECTED_NOT_A_SAFETY_GUARANTEE:
-      'Chưa tìm thấy loại thông tin được hỗ trợ. Hãy đọc lại và đánh dấu thủ công phần bị sót.',
+      'No supported type of information was found. Read the text and mark anything that was missed.',
     OVERLAPPING_CANDIDATES_RESOLVED:
-      'Một số vùng phát hiện chồng nhau; hệ thống đã chọn ranh giới ưu tiên. Hãy kiểm tra lại các vùng được đánh dấu.',
+      'Some detected items overlapped and the app kept one of each. Check the marked items.',
     REGEX_DIAGNOSTIC_ONLY_PERSON_NOT_ANALYZED:
-      'Lần phân tích này chỉ dùng quy tắc chẩn đoán, chưa phân tích đầy đủ tên người.',
+      'This run used diagnostic rules only and did not look for names.',
   };
   return (
     messages[warning] ??
-    'Có lưu ý từ bộ xử lý. Hãy đối chiếu bản trích xuất và đọc lại nội dung trước khi chia sẻ.'
+    'The app raised a warning about this document. Compare the text with the original before you share it.'
   );
 }

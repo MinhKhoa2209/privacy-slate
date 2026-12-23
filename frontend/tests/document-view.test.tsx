@@ -43,7 +43,7 @@ describe('DocumentView', () => {
     }
   });
   it('keeps every character, places marks by code point and supports keyboard review', () => {
-    const text = '😀 An gặp Bình\r\nEND';
+    const text = '😀 An met Beth\r\nEND';
     const spans = [span('a', 2, 4), span('b', 9, 13)];
     const onActivate = vi.fn();
     const onToggle = vi.fn();

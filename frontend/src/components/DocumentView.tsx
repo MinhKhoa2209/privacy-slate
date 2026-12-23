@@ -65,7 +65,7 @@ export const DocumentView = forwardRef<HTMLDivElement, Props>(function DocumentV
         id={`mark-${span.id}`}
         data-label={span.label}
         className={`mark ${on ? 'on' : 'off'} ${activeId === span.id ? 'active' : ''}`}
-        title={`${labelNames[span.label]} · ${on ? 'sẽ che' : 'giữ nguyên'}`}
+        title={`${labelNames[span.label]} · ${on ? 'will be masked' : 'kept'}`}
         onClick={() => onActivate(span.id)}
       >
         {text.slice(offsets[span.start], offsets[span.end])}
@@ -103,7 +103,7 @@ export const DocumentView = forwardRef<HTMLDivElement, Props>(function DocumentV
       tabIndex={0}
       role="region"
       data-testid="document-view"
-      aria-label="Văn bản gốc. J/K để chuyển vùng, Space để bật/tắt che, Delete để xóa vùng, M để đánh dấu đoạn đang chọn."
+      aria-label="Original text. J/K moves between items, Space toggles masking, Delete removes an item, M marks the selected text."
       aria-describedby="active-span"
       onKeyDown={onKeyDown}
       onMouseUp={onMarkRequest}
@@ -111,7 +111,7 @@ export const DocumentView = forwardRef<HTMLDivElement, Props>(function DocumentV
       {pieces}
       <span id="active-span" className="sr-only" data-skip>
         {active
-          ? `Vùng ${index + 1}/${spans.length}: ${labelNames[active.label]}, ${selected.has(active.id) ? 'sẽ che' : 'giữ nguyên'}`
+          ? `Item ${index + 1}/${spans.length}: ${labelNames[active.label]}, ${selected.has(active.id) ? 'will be masked' : 'kept'}`
           : ''}
       </span>
     </div>

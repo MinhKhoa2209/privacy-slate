@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Privacy Slate API",
-    "version": "0.1.0"
+    "version": "5.0.0"
   },
   "paths": {
     "/api/v1/health": {
@@ -226,8 +226,7 @@
             "type": "string",
             "enum": [
               "balanced",
-              "recall",
-              "precision"
+              "recall"
             ],
             "title": "Sensitivity",
             "default": "balanced"
@@ -250,24 +249,6 @@
             "type": "string",
             "title": "Engine Version"
           },
-          "language": {
-            "type": "string",
-            "enum": [
-              "vi",
-              "en",
-              "mixed"
-            ],
-            "title": "Language",
-            "default": "en"
-          },
-          "segments": {
-            "items": {
-              "$ref": "#/components/schemas/Segment"
-            },
-            "type": "array",
-            "title": "Segments",
-            "default": []
-          },
           "mode": {
             "type": "string",
             "enum": [
@@ -280,8 +261,7 @@
             "type": "string",
             "enum": [
               "balanced",
-              "recall",
-              "precision"
+              "recall"
             ],
             "title": "Sensitivity",
             "default": "balanced"
@@ -446,11 +426,12 @@
           "PERSON",
           "EMAIL",
           "PHONE",
-          "NATIONAL_ID",
-          "TAX_ID",
-          "PASSPORT",
+          "ADDRESS",
+          "DATE_OF_BIRTH",
+          "GOV_ID",
+          "CREDIT_CARD",
           "BANK_ACCOUNT",
-          "ADDRESS"
+          "IP_ADDRESS"
         ],
         "title": "EntityType"
       },
@@ -558,35 +539,6 @@
           "warnings"
         ],
         "title": "RenderResponse"
-      },
-      "Segment": {
-        "properties": {
-          "start": {
-            "type": "integer",
-            "title": "Start"
-          },
-          "end": {
-            "type": "integer",
-            "title": "End"
-          },
-          "language": {
-            "type": "string",
-            "enum": [
-              "vi",
-              "en",
-              "mixed"
-            ],
-            "title": "Language"
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "required": [
-          "start",
-          "end",
-          "language"
-        ],
-        "title": "Segment"
       },
       "SpanDraft": {
         "properties": {

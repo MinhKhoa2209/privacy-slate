@@ -101,7 +101,7 @@ export function useWorkspace() {
       setText(value);
       setChecking(false);
       if (reset) setSource({ kind: 'paste' });
-      setNotice(reset && !value ? 'Đã xóa tài liệu và kết quả khỏi phiên này.' : '');
+      setNotice(reset && !value ? 'The document and results were cleared from this session.' : '');
     },
     [invalidate],
   );
@@ -109,7 +109,7 @@ export function useWorkspace() {
   const loadFile = useCallback(
     async (file: File) => {
       if (file.size > MAX_UPLOAD) {
-        setError('Tệp lớn hơn 10 MB.');
+        setError('The file is larger than 10 MB.');
         return;
       }
       const job = ++extractionGeneration.current;
@@ -149,7 +149,7 @@ export function useWorkspace() {
       setExtracting(false);
       setPendingFileName('');
       setError('');
-      setNotice('Đã hủy đọc tệp. Tài liệu đang làm được giữ nguyên.');
+      setNotice('File reading was cancelled. Your current document is unchanged.');
       return;
     }
     if (analyzing && analysis?.input === text) {
@@ -160,19 +160,19 @@ export function useWorkspace() {
       setAnalyzing(false);
       setSensitivityState(analysis.sensitivity ?? 'balanced');
       setRenderRevision((v) => v + 1);
-      setNotice('Đã hủy tìm lại. Các quyết định rà soát được giữ nguyên.');
+      setNotice('The new search was cancelled. Your review decisions are unchanged.');
       return;
     }
     invalidate();
     setChecking(source.kind === 'file');
-    setNotice('Đã hủy phân tích.');
+    setNotice('The search was cancelled.');
   }, [extracting, analyzing, analysis, text, invalidate, source]);
 
   const beginEdit = useCallback(() => {
     invalidate();
     forgetReview();
     setChecking(false);
-    setNotice('Bạn đang sửa văn bản. Hãy tìm thông tin nhạy cảm lại sau khi sửa.');
+    setNotice('You are editing the text. Search it again when you are done.');
   }, [invalidate]);
 
   const saveUndo = useCallback(() => {
@@ -207,7 +207,7 @@ export function useWorkspace() {
     setError('');
     setRenderError('');
     setCopyStatus('');
-    setNotice('Đã hoàn tác thay đổi rà soát.');
+    setNotice('The last review change was undone.');
   }, [history, editing, analyzing, extracting]);
 
   const merge = useCallback(
@@ -265,8 +265,8 @@ export function useWorkspace() {
         setActiveId(result.spans[0]?.id ?? null);
         setNotice(
           result.spans.length
-            ? `Tìm thấy ${result.spans.length} vùng. Hãy rà soát trước khi xuất.`
-            : 'Không thấy loại thông tin được hỗ trợ. Hãy tự đọc lại trước khi chia sẻ.',
+            ? `Found ${result.spans.length} ${result.spans.length === 1 ? 'item' : 'items'}. Review them before you export.`
+            : 'No supported type of information was found. Read the text yourself before you share it.',
         );
       } catch (err) {
         if (job === generation.current && !controller.signal.aborted) {
@@ -339,7 +339,7 @@ export function useWorkspace() {
       removed.current.delete(key(draft));
       const success = await editSpans(
         [...drafts(analysis.spans), draft].sort((a, b) => a.start - b.start),
-        'Đã thêm vùng bạn đánh dấu.',
+        'Your marked item was added.',
       );
       if (!success && job === generation.current) {
         manual.current = previous;
@@ -365,7 +365,7 @@ export function useWorkspace() {
       manual.current = manual.current.filter((m) => !gone.some((e) => key(e) === key(m)));
       const success = await editSpans(
         drafts(analysis.spans.filter((e) => !ids.includes(e.id))),
-        'Đã loại vùng nhận diện nhầm.',
+        'The item was removed.',
       );
       if (!success && job === generation.current) {
         removed.current = oldRemoved;
@@ -451,18 +451,18 @@ export function useWorkspace() {
       if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
       await navigator.clipboard.writeText(preview.masked_text);
       if (job === generation.current && renderJob === renderGeneration.current)
-        setCopyStatus('Đã sao chép bản đã che.');
+        setCopyStatus('Masked text copied.');
     } catch {
       if (job === generation.current && renderJob === renderGeneration.current)
         setCopyStatus(
-          'Không truy cập được clipboard. Hãy mở “Bản đã che”, chọn toàn bộ và sao chép thủ công.',
+          'The clipboard is not available. Open the Masked tab, select all the text and copy it by hand.',
         );
     }
   };
   const downloadName =
     source.kind === 'file'
-      ? `${source.name.replace(/\.[^.]+$/, '')}-da-che.txt`
-      : 'van-ban-da-che.txt';
+      ? `${source.name.replace(/\.[^.]+$/, '')}-masked.txt`
+      : 'text-masked.txt';
   const download = () => {
     if (!preview || rendering || editing || extracting) return;
     const url = URL.createObjectURL(
@@ -484,7 +484,7 @@ export function useWorkspace() {
       ? original.extracted.kind
       : null;
   const exportName = original
-    ? `${original.name.replace(/\.[^.]+$/, '')}-da-che.${original.extracted.kind}`
+    ? `${original.name.replace(/\.[^.]+$/, '')}-masked.${original.extracted.kind}`
     : '';
   const exportOriginal = async () => {
     if (
@@ -514,8 +514,8 @@ export function useWorkspace() {
       setTimeout(() => URL.revokeObjectURL(url), 1000);
       setCopyStatus(
         exportKind === 'pdf'
-          ? 'Đã tải PDF đã che (dạng ảnh, không còn lớp chữ).'
-          : 'Đã tải DOCX đã che. Hãy mở lại để kiểm tra trước khi chia sẻ.',
+          ? 'Masked PDF downloaded (image only, no searchable text).'
+          : 'Masked DOCX downloaded. Open it and check it before you share it.',
       );
     } catch (err) {
       if (job === generation.current && renderJob === renderGeneration.current)

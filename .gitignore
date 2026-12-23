@@ -40,3 +40,4 @@ artifacts/v5/smoke/
 artifacts/v5/vectors/spacy/
 run_local/
 data/vi/
+reports/ui-validation/

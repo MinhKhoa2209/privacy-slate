@@ -3,13 +3,13 @@ export type Label =
   | 'EMAIL'
   | 'PHONE'
   | 'ADDRESS'
-  | 'NATIONAL_ID'
-  | 'TAX_ID'
-  | 'PASSPORT'
-  | 'BANK_ACCOUNT';
-export type Sensitivity = 'balanced' | 'recall' | 'precision';
+  | 'DATE_OF_BIRTH'
+  | 'GOV_ID'
+  | 'CREDIT_CARD'
+  | 'BANK_ACCOUNT'
+  | 'IP_ADDRESS';
+export type Sensitivity = 'balanced' | 'recall';
 export type MaskStyle = 'placeholder' | 'partial' | 'surrogate';
-export type Language = 'vi' | 'en' | 'mixed';
 export interface Entity {
   id: string;
   start: number;
@@ -25,8 +25,6 @@ export interface Analysis {
   engine_version: string;
   mode: 'hybrid' | 'regex';
   sensitivity?: Sensitivity;
-  language?: Language;
-  segments?: { start: number; end: number; language: Language }[];
   offset_unit: 'unicode_code_point';
   spans: Entity[];
   warnings: string[];
@@ -43,7 +41,6 @@ export interface Health {
   ready: boolean;
   engine_version: string | null;
   model_version?: string | null;
-  vi_model_version?: string | null;
   rules_version?: string;
   reason: string | null;
   supported_types: Label[];
@@ -87,28 +84,19 @@ export type ModeResult = Partial<Record<Label, Score>> & {
 export interface DatasetReport {
   id: string;
   title: string;
-  language: Language;
   documents: number;
   independent: boolean;
   note: string;
   labels: Label[];
   modes: Record<Sensitivity, ModeResult>;
-  ablation?: Record<string, ModeResult>;
 }
 export interface EvaluationData {
   status: 'current' | 'stale' | 'missing';
   checks: Record<string, boolean>;
-  models: { en: string | null; vi: string | null; rules: string };
+  models: { en: string | null; rules: string };
   report: null | {
     evaluated_at_utc: string;
     datasets: DatasetReport[];
-    examples?: {
-      dataset: string;
-      kind: 'missed' | 'false_alarm';
-      label: Label;
-      value: string;
-      context: string;
-    }[];
   };
   stale_report_date: string | null;
   history: null | {
@@ -131,12 +119,6 @@ export interface EvaluationData {
     validation_f1?: number;
     train_seconds?: number;
   };
-  vi_training: null | {
-    model_version: string;
-    synthetic_dev_f1: number;
-    train_seconds: number;
-    data: { files: { train: { documents: number } } };
-  };
   experiments: {
     rows: { exp: string; variant: string; f1: number; f1_std: number; seeds: number }[];
     decisions: { component: string; kept: boolean; f1_gain: number }[];
@@ -152,55 +134,43 @@ export const labels: Label[] = [
   'EMAIL',
   'PHONE',
   'ADDRESS',
-  'NATIONAL_ID',
-  'TAX_ID',
-  'PASSPORT',
+  'DATE_OF_BIRTH',
+  'GOV_ID',
+  'CREDIT_CARD',
   'BANK_ACCOUNT',
+  'IP_ADDRESS',
 ];
 export const labelNames: Record<Label, string> = {
-  PERSON: 'Tên người',
+  PERSON: 'Name',
   EMAIL: 'Email',
-  PHONE: 'Số điện thoại',
-  ADDRESS: 'Địa chỉ',
-  NATIONAL_ID: 'CCCD/CMND',
-  TAX_ID: 'Mã số thuế',
-  PASSPORT: 'Hộ chiếu',
-  BANK_ACCOUNT: 'Số tài khoản',
+  PHONE: 'Phone number',
+  ADDRESS: 'Address',
+  DATE_OF_BIRTH: 'Date of birth',
+  GOV_ID: 'Government ID',
+  CREDIT_CARD: 'Credit card',
+  BANK_ACCOUNT: 'Bank account',
+  IP_ADDRESS: 'IP address',
 };
 export const sensitivityNames: Record<Sensitivity, string> = {
-  recall: 'Ưu tiên ít bỏ sót',
-  balanced: 'Cân bằng',
-  precision: 'Ưu tiên ít nhầm',
+  balanced: 'Balanced',
+  recall: 'Catch more',
 };
 export const sensitivityHints: Record<Sensitivity, string> = {
-  recall: 'Tìm thêm vùng dựa vào ngữ cảnh. Có thể nhận nhầm nhiều hơn.',
-  balanced: 'Cân bằng giữa tìm đủ thông tin và hạn chế nhận nhầm.',
-  precision: 'Chỉ giữ vùng có bằng chứng mạnh. Có thể bỏ sót nhiều hơn.',
-};
-export const styleNames: Record<MaskStyle, string> = {
-  placeholder: 'Nhãn thay thế [PERSON_1]',
-  partial: 'Che một phần',
-  surrogate: 'Giá trị giả',
-};
-export const languageNames: Record<Language, string> = {
-  vi: 'Tiếng Việt',
-  en: 'Tiếng Anh',
-  mixed: 'Việt – Anh',
+  balanced: 'The best balance between finding everything and avoiding false alarms.',
+  recall: 'Adds context rules to miss less. Expect more false alarms to review.',
 };
 export const percent = (value: number | null | undefined, digits = 2) =>
   value == null
     ? '–'
-    : new Intl.NumberFormat('vi-VN', {
+    : new Intl.NumberFormat('en-US', {
         style: 'percent',
         minimumFractionDigits: digits,
         maximumFractionDigits: digits,
       }).format(value);
 export const number = (value?: number | null) =>
-  value == null ? '–' : new Intl.NumberFormat('vi-VN').format(value);
+  value == null ? '–' : new Intl.NumberFormat('en-US').format(value);
 export function detectorName(detector: string): string {
-  if (detector === 'manual') return 'Bạn đánh dấu';
-  if (detector === 'ner:self-trained-vi') return 'Model tiếng Việt';
-  if (detector.startsWith('ner:')) return 'Model tiếng Anh';
-  if (detector.includes('cue')) return 'Quy tắc + nhãn trường';
-  return 'Quy tắc';
+  if (detector === 'manual') return 'You';
+  if (detector.startsWith('ner:')) return 'Language model';
+  return 'Context rule';
 }

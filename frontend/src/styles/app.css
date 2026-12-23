@@ -1815,7 +1815,7 @@ pre.document-text {
 }
 
 .dataset-controls .field {
-  flex: 1;
+  flex: 0 1 280px;
   min-width: min(220px, 100%);
 }
 

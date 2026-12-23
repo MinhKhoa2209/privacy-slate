@@ -23,11 +23,10 @@ import {
 } from '../lib/types';
 
 const checkNames: Record<string, string> = {
-  rules_version: 'phiên bản quy tắc',
-  engine_sources: 'mã nguồn engine',
-  en_model: 'model tiếng Anh',
-  vi_model: 'model tiếng Việt',
-  datasets: 'tập đánh giá',
+  rules_version: 'rules version',
+  engine_sources: 'engine code',
+  en_model: 'model',
+  datasets: 'test sets',
 };
 const ci = (v?: [number, number]) => (v ? `${percent(v[0], 1)} – ${percent(v[1], 1)}` : '–');
 
@@ -37,43 +36,43 @@ function Results({ dataset, mode }: { dataset: DatasetReport; mode: Sensitivity 
     <>
       <div className="headline">
         <div>
-          <span>F1 tổng</span>
+          <span>Overall F1</span>
           <strong>{percent(result.micro.f1)}</strong>
-          <small>Khoảng tin cậy 95%: {ci(result.micro.ci95_f1)}</small>
+          <small>95% confidence interval: {ci(result.micro.ci95_f1)}</small>
         </div>
         <div>
-          <span>Precision · độ chính xác</span>
+          <span>Precision</span>
           <strong>{percent(result.micro.precision)}</strong>
         </div>
         <div>
-          <span>Recall · mức tìm đủ</span>
+          <span>Recall</span>
           <strong>{percent(result.micro.recall)}</strong>
         </div>
         <div>
-          <span>Chưa che hết</span>
+          <span>Not fully masked</span>
           <strong>{number(result.not_fully_masked)}</strong>
-          <small>trên {number(result.micro.gold)} thực thể thật</small>
+          <small>of {number(result.micro.gold)} annotated items</small>
         </div>
       </div>
       <div
         className="table-scroll"
         role="region"
-        aria-label="Bảng kết quả theo loại thông tin"
+        aria-label="Results by type of information"
         tabIndex={0}
       >
         <table className="data">
           <caption className="sr-only">
-            Kết quả theo loại thông tin, {dataset.title}, chế độ {sensitivityNames[mode]}
+            Results by type of information, {dataset.title}, {sensitivityNames[mode]} mode
           </caption>
           <thead>
             <tr>
-              <th>Loại thông tin</th>
-              <th className="num">Thực thể</th>
+              <th>Type</th>
+              <th className="num">Items</th>
               <th className="num">Precision</th>
               <th className="num">Recall</th>
               <th className="num">F1</th>
-              <th className="num">Bỏ sót</th>
-              <th className="num">Nhận nhầm</th>
+              <th className="num">Missed</th>
+              <th className="num">False alarms</th>
             </tr>
           </thead>
           <tbody>
@@ -97,46 +96,16 @@ function Results({ dataset, mode }: { dataset: DatasetReport; mode: Sensitivity 
         </table>
       </div>
       <p className="table-hint">
-        Vuốt ngang trong bảng để xem các cột còn lại <ArrowRight size={12} />
+        Swipe the table to see the other columns <ArrowRight size={12} />
       </p>
       <div className="metric-definitions">
         <span>
-          <strong>Precision:</strong> Trong các vùng tìm thấy, bao nhiêu vùng đúng.
+          <strong>Precision:</strong> Of the items found, how many are correct.
         </span>
         <span>
-          <strong>Recall:</strong> Trong các vùng cần tìm, tìm được bao nhiêu.
+          <strong>Recall:</strong> Of the items to find, how many were found.
         </span>
       </div>
-      {dataset.ablation && (
-        <details className="sub">
-          <summary>So sánh có và không có model tiếng Việt</summary>
-          <div
-            className="table-scroll"
-            role="region"
-            aria-label="So sánh model tiếng Việt"
-            tabIndex={0}
-          >
-            <table className="data">
-              <thead>
-                <tr>
-                  <th>Cấu hình (Cân bằng)</th>
-                  <th>F1 tên người</th>
-                  <th>F1 tổng</th>
-                </tr>
-              </thead>
-              <tbody>
-                {Object.entries(dataset.ablation).map(([key, r]) => (
-                  <tr key={key}>
-                    <th scope="row">{key}</th>
-                    <td>{percent(r.PERSON?.f1)}</td>
-                    <td>{percent(r.micro.f1)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </details>
-      )}
     </>
   );
 }
@@ -144,7 +113,6 @@ function Results({ dataset, mode }: { dataset: DatasetReport; mode: Sensitivity 
 export function Evaluation() {
   const [data, setData] = useState<EvaluationData | null>(null);
   const [error, setError] = useState('');
-  const [datasetId, setDatasetId] = useState('');
   const [historyId, setHistoryId] = useState('');
   const [mode, setMode] = useState<Sensitivity>('balanced');
   const [revision, setRevision] = useState(0);
@@ -158,11 +126,6 @@ export function Evaluation() {
       .then((r) => {
         if (!controller.signal.aborted) {
           setData(r);
-          setDatasetId(
-            r.report?.datasets.find((d) => d.language === 'vi')?.id ??
-              r.report?.datasets[0]?.id ??
-              '',
-          );
         }
       })
       .catch((err) => {
@@ -174,13 +137,13 @@ export function Evaluation() {
     return (
       <div className="evaluation">
         <div className="panel report-state">
-          <h1>Không tải được báo cáo</h1>
+          <h1>The report could not be loaded</h1>
           <Notice tone="error" live>
             {error}
           </Notice>
           <button type="button" className="btn" onClick={() => setRevision((v) => v + 1)}>
             <RefreshCw size={16} />
-            Thử lại
+            Retry
           </button>
         </div>
       </div>
@@ -189,73 +152,68 @@ export function Evaluation() {
     return (
       <div className="evaluation">
         <p role="status">
-          <LoaderCircle className="spin" size={17} /> Đang tải báo cáo đánh giá…
+          <LoaderCircle className="spin" size={17} /> Loading the evaluation report…
         </p>
       </div>
     );
   const report = data.report;
-  const latest =
-    report?.datasets.filter(
-      (d, index, all) => all.findIndex((x) => x.language === d.language) === index,
-    ) ?? [];
-  const historical = report?.datasets.filter((d) => !latest.some((x) => x.id === d.id)) ?? [];
-  const dataset = latest.find((d) => d.id === datasetId) ?? latest[0];
+  // The first dataset describes the running system; the others are earlier sets scored again.
+  const [dataset, ...historical] = report?.datasets ?? [];
   const historicalDataset = historical.find((d) => d.id === historyId) ?? historical[0];
   return (
     <div className="evaluation">
       <header className="page-head">
         <div className="eyebrow">
           <Activity size={14} />
-          Hiệu quả và giới hạn
+          Results and limits
         </div>
-        <h1>Đánh giá hệ thống</h1>
+        <h1>System evaluation</h1>
         <p>
-          Kết quả theo từng ngôn ngữ và loại thông tin. Những con số này đo khả năng phát hiện trên
-          tập dữ liệu, không bảo đảm một tài liệu cụ thể đã được che hết.
+          Results for each type of information. These numbers measure detection on a test set; they do not guarantee that a particular document is fully masked.
         </p>
       </header>
       {data.status === 'current' && report && (
         <Notice tone="success">
-          <strong>Báo cáo khớp với hệ thống đang chạy</strong>
+          <strong>This report matches the running system</strong>
           <p>
-            Đo ngày {new Date(report.evaluated_at_utc).toLocaleDateString('vi-VN')} ·{' '}
+            Measured on {new Date(report.evaluated_at_utc).toLocaleDateString('en-US', { dateStyle: 'medium' })} ·{' '}
             {data.models.rules}
           </p>
         </Notice>
       )}
       <Tabs.Root value={section} onValueChange={setSection}>
-        <Tabs.List className="evaluation-tabs" aria-label="Nội dung đánh giá">
+        <Tabs.List className="evaluation-tabs" aria-label="Evaluation sections">
           <Tabs.Trigger value="current">
-            <BarChart3 size={15} /> Hiện tại
+            <BarChart3 size={15} /> Current
           </Tabs.Trigger>
           <Tabs.Trigger value="history">
-            <History size={15} /> Lịch sử
+            <History size={15} /> History
           </Tabs.Trigger>
           <Tabs.Trigger value="method">
-            <BookOpen size={15} /> Phương pháp
+            <BookOpen size={15} /> Method
           </Tabs.Trigger>
         </Tabs.List>
         <Tabs.Content value="current" className="evaluation-content">
           {data.status !== 'current' && (
             <section className="panel report-state">
               <h2>
-                {data.status === 'stale' ? 'Báo cáo cần được cập nhật' : 'Chưa có báo cáo hiện tại'}
+                {data.status === 'stale' ? 'The report needs an update' : 'No current report'}
               </h2>
               <Notice tone="warning">
                 {data.status === 'stale'
-                  ? `Báo cáo không khớp ${Object.entries(data.checks)
+                  ? `The report does not match the ${Object.entries(data.checks)
                       .filter(([, ok]) => !ok)
                       .map(([key]) => checkNames[key] ?? key)
-                      .join(', ')}. Số liệu hiện tại được ẩn để tránh dùng nhầm.`
-                  : 'Chưa có số liệu cho hệ thống đang chạy. Không sử dụng kết quả cũ để thay thế.'}
+                      .join(', ')}. Its numbers are hidden so they are not misread.`
+                  : 'There are no numbers for the running system yet, and older results are not shown in their place.'}
               </Notice>
               <p className="text-small">
-                Người quản trị có thể tạo báo cáo bằng{' '}
+                Create the report with{' '}
                 <code>backend/scripts/evaluate_current.py</code>.
               </p>
               <button type="button" className="btn" onClick={() => setRevision((v) => v + 1)}>
                 <RefreshCw size={16} />
-                Tải lại báo cáo
+                Reload report
               </button>
             </section>
           )}
@@ -263,25 +221,15 @@ export function Evaluation() {
             <section className="panel block" aria-labelledby="results-heading">
               <div className="block-head">
                 <div>
-                  <h2 id="results-heading">Kết quả hiện hành</h2>
-                  <p>Tách riêng ngôn ngữ để tránh so sánh khác tập dữ liệu.</p>
+                  <h2 id="results-heading">Current results</h2>
+                  <p>Measured on documents the model never saw in training.</p>
                 </div>
               </div>
               <div className="dataset-controls">
                 <label className="field">
-                  <span>Ngôn ngữ và tập đánh giá</span>
-                  <select value={dataset.id} onChange={(e) => setDatasetId(e.target.value)}>
-                    {latest.map((d) => (
-                      <option key={d.id} value={d.id}>
-                        {d.title}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <label className="field">
-                  <span>Chế độ phát hiện</span>
+                  <span>Detection mode</span>
                   <select value={mode} onChange={(e) => setMode(e.target.value as Sensitivity)}>
-                    {(['precision', 'balanced', 'recall'] as Sensitivity[]).map((m) => (
+                    {(['balanced', 'recall'] as Sensitivity[]).map((m) => (
                       <option key={m} value={m}>
                         {sensitivityNames[m]}
                       </option>
@@ -290,11 +238,11 @@ export function Evaluation() {
                 </label>
               </div>
               <p className="dataset-context">
-                {number(dataset.documents)} văn bản ·{' '}
+                {dataset.title} · {number(dataset.documents)} documents ·{' '}
                 {dataset.independent
-                  ? 'Khóa trước lần đánh giá này; nay đã xem'
-                  : 'Kiểm tra hồi quy trên dữ liệu đã xem'}{' '}
-                · Nội dung đánh giá tổng hợp, chưa đại diện đầy đủ văn bản thật.
+                  ? 'Locked before training and scored once'
+                  : 'Regression check on a set scored before'}{' '}
+                · Synthetic text; real documents can be harder.
               </p>
               <Results dataset={dataset} mode={mode} />
             </section>
@@ -305,24 +253,24 @@ export function Evaluation() {
             <section className="panel block">
               <div className="block-head">
                 <div>
-                  <h2>So sánh v2 và v3</h2>
-                  <p>{data.history.dataset}, chế độ Cân bằng.</p>
+                  <h2>v2 and v3 compared</h2>
+                  <p>{data.history.dataset}, Balanced mode.</p>
                 </div>
               </div>
               <div
                 className="table-scroll"
                 role="region"
-                aria-label="Bảng so sánh v2 và v3"
+                aria-label="v2 and v3 comparison table"
                 tabIndex={0}
               >
                 <table className="data">
                   <thead>
                     <tr>
-                      <th>Hệ thống</th>
+                      <th>System</th>
                       <th className="num">Precision</th>
                       <th className="num">Recall</th>
                       <th className="num">F1</th>
-                      <th className="num">CI 95% F1</th>
+                      <th className="num">95% CI of F1</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -339,30 +287,29 @@ export function Evaluation() {
                 </table>
               </div>
               <p className="table-hint">
-                Vuốt ngang trong bảng để xem thêm cột <ArrowRight size={12} />
+                Swipe the table to see more columns <ArrowRight size={12} />
               </p>
               <p className="note">{data.history.note}</p>
               {data.history.paired_f1 && (
                 <p className="note">
-                  v3 − v2: +{number(Number((data.history.paired_f1.delta * 100).toFixed(2)))} điểm
-                  F1; khoảng tin cậy 95%:{' '}
-                  {(data.history.paired_f1.ci95[0] * 100).toLocaleString('vi-VN', {
+                  v3 − v2: +{number(Number((data.history.paired_f1.delta * 100).toFixed(2)))} F1 points; 95% confidence interval{' '}
+                  {(data.history.paired_f1.ci95[0] * 100).toLocaleString('en-US', {
                     maximumFractionDigits: 2,
                   })}{' '}
                   –{' '}
-                  {(data.history.paired_f1.ci95[1] * 100).toLocaleString('vi-VN', {
+                  {(data.history.paired_f1.ci95[1] * 100).toLocaleString('en-US', {
                     maximumFractionDigits: 2,
                   })}{' '}
-                  điểm, paired bootstrap trên cùng văn bản.
+                  points, paired bootstrap on the same documents.
                 </p>
               )}
             </section>
           )}
           {historicalDataset && (
             <section className="panel block">
-              <h2>Các tập đánh giá trước</h2>
+              <h2>Earlier test sets</h2>
               <label className="field">
-                <span>Tập dữ liệu đã xem</span>
+                <span>Test set scored before</span>
                 <select value={historicalDataset.id} onChange={(e) => setHistoryId(e.target.value)}>
                   {historical.map((d) => (
                     <option key={d.id} value={d.id}>
@@ -372,66 +319,58 @@ export function Evaluation() {
                 </select>
               </label>
               <p className="note">
-                Các số dưới đây đo engine đang chạy trên tập cũ đã xem, không phải số của engine ở
-                thời điểm phát hành trước.
+                These numbers measure the running system on an older set, not the system of that time.
               </p>
               <Results dataset={historicalDataset} mode="balanced" />
             </section>
           )}
           {!data.history && !historicalDataset && (
-            <Notice>Chưa có dữ liệu lịch sử để hiển thị.</Notice>
+            <Notice>There is no history to show.</Notice>
           )}
         </Tabs.Content>
         <Tabs.Content value="method" className="evaluation-content">
           <section className="panel block">
-            <h2>Dữ liệu và phương pháp</h2>
+            <h2>Data and method</h2>
             <dl className="facts">
               <div>
-                <dt>Dữ liệu tiếng Anh</dt>
+                <dt>Data</dt>
                 <dd>
                   {data.dataset_manifest ? (
                     <>
                       NVIDIA Nemotron-PII · {data.dataset_manifest.license_from_dataset_card} ·
-                      revision <code>{data.dataset_manifest.revision.slice(0, 10)}</code>. Văn bản
-                      tổng hợp từ một nguồn, chưa đo trên văn bản thật.
+                      revision <code>{data.dataset_manifest.revision.slice(0, 10)}</code>. English
+                      documents generated for research; every person in them is fictional.
                     </>
                   ) : (
-                    'Chưa có manifest dữ liệu.'
+                    'The dataset manifest is missing.'
                   )}
                 </dd>
               </div>
               {data.training && (
                 <div>
-                  <dt>Huấn luyện model tiếng Anh</dt>
+                  <dt>Model</dt>
                   <dd>
-                    {number(data.training.train_documents)} văn bản train,{' '}
-                    {number(data.training.validation_documents)} validation. F1 validation{' '}
-                    {percent(data.training.validation_f1)} · seed {data.training.seed}. spaCy tự
-                    train từ đầu: hash embedding, FastText tự train, CNN và NER transition-based.
+                    A spaCy named-entity recognizer trained from scratch, without pretrained
+                    weights: hash embeddings and self-trained FastText vectors, a convolutional
+                    encoder and a transition-based parser. {number(data.training.train_documents)}{' '}
+                    training documents, {number(data.training.validation_documents)} for validation
+                    (F1 {percent(data.training.validation_f1)}), seed {data.training.seed}.
                   </dd>
                 </div>
               )}
               <div>
-                <dt>Xử lý tiếng Việt</dt>
+                <dt>Test protocol</dt>
                 <dd>
-                  {data.vi_training ? (
-                    <>
-                      Model tự train trên {number(data.vi_training.data.files.train.documents)} văn
-                      bản tổng hợp. F1 trên dev tổng hợp{' '}
-                      {percent(data.vi_training.synthetic_dev_f1)} không phản ánh chất lượng trên
-                      văn bản thật.
-                    </>
-                  ) : (
-                    'Dùng quy tắc cho tên người, thông tin liên hệ, địa chỉ và các định danh có tín hiệu ngữ cảnh. Không dùng model tiếng Việt đã thử nghiệm.'
-                  )}
+                  The test set shares no document with training or validation. It was locked before
+                  training and scored once, after the model and rules were frozen. An item counts as
+                  correct only when its start, end and type all match.
                 </dd>
               </div>
               <div>
-                <dt>Tập đánh giá tiếng Việt và nội dung trộn</dt>
+                <dt>Limits</dt>
                 <dd>
-                  Do Claude soạn và gán nhãn, thông tin là giả. Cùng một tác giả viết dữ liệu và quy
-                  tắc nên kết quả có thể lạc quan. Khóa tập trước khi chấm chỉ mô tả lần đánh giá
-                  đó; sau khi chấm, tập đã được xem và cần tập mới cho lần phát triển tiếp theo.
+                  English only. The documents are synthetic, so real files can be harder. Names from
+                  under-represented origins are missed more often.
                 </dd>
               </div>
             </dl>

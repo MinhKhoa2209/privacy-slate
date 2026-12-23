@@ -29,7 +29,7 @@ export function Modal({
         <Dialog.Content className={`modal ${className}`}>
           <div className="modal-heading">
             <Dialog.Title>{title}</Dialog.Title>
-            <Dialog.Close className="icon-btn" aria-label="Đóng">
+            <Dialog.Close className="icon-btn" aria-label="Close">
               <X size={20} />
             </Dialog.Close>
           </div>
@@ -60,7 +60,7 @@ export function Notice({
       <Icon size={17} aria-hidden="true" />
       <div>
         {(tone === 'error' || tone === 'warning') && (
-          <strong className="notice-label">{tone === 'error' ? 'Lỗi' : 'Lưu ý'}</strong>
+          <strong className="notice-label">{tone === 'error' ? 'Error' : 'Note'}</strong>
         )}
         {children}
       </div>
@@ -91,7 +91,7 @@ export function DetectionSettings({
         <button className="btn settings-btn" disabled={disabled} type="button">
           <SlidersHorizontal size={16} />
           <span>
-            Độ nhạy: <strong>{sensitivityNames[value]}</strong>
+            Mode: <strong>{sensitivityNames[value]}</strong>
           </span>
         </button>
       </Popover.Trigger>
@@ -101,17 +101,17 @@ export function DetectionSettings({
           align="end"
           sideOffset={8}
           collisionPadding={16}
-          aria-label="Thiết lập phát hiện"
+          aria-label="Detection settings"
         >
           <div className="popover-heading">
-            <h2>Thiết lập phát hiện</h2>
-            <Popover.Close className="icon-btn" aria-label="Đóng thiết lập">
+            <h2>Detection settings</h2>
+            <Popover.Close className="icon-btn" aria-label="Close settings">
               <X size={17} />
             </Popover.Close>
           </div>
           <fieldset className="sensitivity-options">
-            <legend className="sr-only">Độ nhạy</legend>
-            {(['precision', 'balanced', 'recall'] as Sensitivity[]).map((level) => (
+            <legend className="sr-only">Detection mode</legend>
+            {(['balanced', 'recall'] as Sensitivity[]).map((level) => (
               <label className={`radio-option ${draft === level ? 'chosen' : ''}`} key={level}>
                 <input
                   type="radio"
@@ -128,7 +128,7 @@ export function DetectionSettings({
             ))}
           </fieldset>
           <p className="text-secondary text-small">
-            Đổi độ nhạy sẽ tìm lại trên cùng tài liệu. Các quyết định thủ công được giữ lại.
+            Changing the mode searches the same document again. Your manual decisions are kept.
           </p>
           <button
             className="btn primary full apply-settings"
@@ -138,7 +138,7 @@ export function DetectionSettings({
               if (draft !== value) onChange(draft);
             }}
           >
-            Áp dụng
+            Apply
           </button>
         </Popover.Content>
       </Popover.Portal>

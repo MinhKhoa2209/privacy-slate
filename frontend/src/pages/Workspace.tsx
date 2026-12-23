@@ -30,7 +30,6 @@ import { codePointCount, codePointSlice, selectionToCodePoints } from '../lib/of
 import {
   labelNames,
   labels,
-  languageNames,
   number,
   type Example,
   type Health,
@@ -38,11 +37,11 @@ import {
 } from '../lib/types';
 
 const exampleNames: Record<string, string> = {
-  vi_form: 'Biểu mẫu tiếng Việt',
-  mixed: 'Email Việt – Anh',
-  contact: 'Email tiếng Anh',
-  ambiguous: 'Trường hợp dễ nhầm',
-  unicode: 'Emoji và xuống dòng',
+  support_email: 'Support e-mail',
+  customer_form: 'Customer form',
+  repeated_name: 'Repeated name',
+  ambiguous: 'Look-alike words and numbers',
+  unicode: 'Emoji and accents',
 };
 
 export function Workspace({
@@ -81,7 +80,7 @@ export function Workspace({
   const reviewing = !!s.analysis;
   const exporting = reviewing && phase === 'export';
   const checking = s.stage === 'checking';
-  const name = s.source.kind === 'file' ? s.source.name : 'Văn bản dán';
+  const name = s.source.kind === 'file' ? s.source.name : 'Pasted text';
   const warnings = [
     ...new Set([
       ...(extracted?.warnings ?? []),
@@ -91,7 +90,6 @@ export function Workspace({
   ].filter(
     (w) =>
       ![
-        'VI_MODEL_NOT_LOADED_RULES_ONLY',
         'REVIEW_OUTPUT_BEFORE_SHARING',
         'PARTIAL_MASK_KEEPS_FRAGMENTS',
         'SURROGATES_ARE_FAKE_VALUES',
@@ -100,12 +98,12 @@ export function Workspace({
       ].includes(w),
   );
   const pickFile = () => fileInput.current?.click();
-  const askBeforeDiscard = (run: () => void, title = 'Thay tài liệu đang làm?') => {
+  const askBeforeDiscard = (run: () => void, title = 'Replace the current document?') => {
     if (s.hasReviewChanges)
       setConfirm({
         title,
         description:
-          'Các quyết định rà soát của tài liệu này sẽ không được giữ trong tài liệu mới.',
+          'Review decisions for this document will not carry over to the new one.',
         run,
       });
     else run();
@@ -175,11 +173,11 @@ export function Workspace({
     setView('original');
   };
   const captureStatus = s.extracting
-    ? `Đang đọc ${s.pendingFileName}…`
+    ? `Reading ${s.pendingFileName}…`
     : s.analyzing
-      ? 'Đang tìm thông tin nhạy cảm…'
+      ? 'Searching for sensitive data…'
       : s.editing
-        ? 'Đang cập nhật vùng…'
+        ? 'Updating items…'
         : s.copyStatus || s.notice;
 
   const maskedView = (
@@ -187,21 +185,21 @@ export function Workspace({
       {s.rendering || s.editing || s.analyzing ? (
         <div className="preview-state" role="status">
           <LoaderCircle size={24} className="spin" />
-          <h3>Đang cập nhật bản đã che…</h3>
-          <p>Các thay đổi của bạn đang được áp dụng.</p>
+          <h3>Updating the masked copy…</h3>
+          <p>Your changes are being applied.</p>
         </div>
       ) : s.renderError ? (
         <div className="preview-state">
           <Notice tone="error">{s.renderError}</Notice>
           <button className="btn" type="button" onClick={s.retryPreview}>
-            Thử tạo lại bản đã che
+            Try again
           </button>
         </div>
       ) : s.preview ? (
         <pre
           className="document-text masked"
           tabIndex={0}
-          aria-label="Bản đã che"
+          aria-label="Masked"
           data-testid="masked-view"
         >
           {s.preview.masked_text}
@@ -209,9 +207,9 @@ export function Workspace({
       ) : (
         <div className="preview-state">
           <FileText size={26} />
-          <p>Bản đã che chưa sẵn sàng.</p>
+          <p>The masked copy is not ready.</p>
           <button type="button" className="btn" onClick={s.retryPreview}>
-            Tạo bản đã che
+            Create masked copy
           </button>
         </div>
       )}
@@ -237,7 +235,7 @@ export function Workspace({
         type="file"
         hidden
         accept=".txt,.docx,.pdf,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-        aria-label="Chọn tệp TXT, DOCX hoặc PDF"
+        aria-label="Choose a TXT, DOCX or PDF file"
         onChange={(e) => {
           const file = e.target.files?.[0];
           if (file) chooseFile(file);
@@ -251,10 +249,9 @@ export function Workspace({
               <h1 title={name}>{name}</h1>
               <p>
                 {[
-                  exporting ? 'Xuất bản đã che' : 'Rà soát',
-                  extracted?.pages ? `${extracted.pages} trang` : null,
-                  `${number(count)} ký tự`,
-                  s.analysis?.language ? languageNames[s.analysis.language] : null,
+                  exporting ? 'Export' : 'Review',
+                  extracted?.pages ? `${extracted.pages} ${extracted.pages === 1 ? 'page' : 'pages'}` : null,
+                  `${number(count)} characters`,
                 ]
                   .filter(Boolean)
                   .join(' · ')}
@@ -267,7 +264,7 @@ export function Workspace({
               <Menu.Trigger asChild>
                 <button
                   className="btn icon-only"
-                  aria-label="Tùy chọn tài liệu"
+                  aria-label="Document options"
                   type="button"
                   disabled={busy}
                 >
@@ -278,15 +275,15 @@ export function Workspace({
                 <Menu.Content className="dropdown" align="end" sideOffset={8} collisionPadding={12}>
                   <Menu.Item className="menu-item" onSelect={pickFile}>
                     <Upload size={16} />
-                    Thay tài liệu
+                    Replace document
                   </Menu.Item>
                   <Menu.Item
                     className="menu-item"
                     onSelect={() => {
                       setConfirm({
-                        title: 'Sửa lại văn bản?',
+                        title: 'Edit the text?',
                         description:
-                          'Kết quả và quyết định rà soát sẽ được đặt lại. Tệp gốc trên máy không bị sửa. Bạn cần tìm thông tin nhạy cảm lại sau khi sửa.',
+                          'This clears the results and review decisions. Your original file is not changed. Search the text again after editing.',
                         run: () => {
                           s.beginEdit();
                           setIntakeMode('paste');
@@ -295,33 +292,33 @@ export function Workspace({
                     }}
                   >
                     <Pencil size={16} />
-                    Sửa văn bản
+                    Edit text
                   </Menu.Item>
                   <Menu.Item className="menu-item" onSelect={analyze}>
                     <ScanText size={16} />
-                    Tìm lại thông tin
+                    Search again
                   </Menu.Item>
                   <Menu.Separator className="menu-separator" />
                   <Menu.Item
                     className="menu-item danger"
                     onSelect={() =>
                       setConfirm({
-                        title: 'Xóa phiên làm việc?',
+                        title: 'Clear this session?',
                         description:
-                          'Tài liệu và quyết định rà soát sẽ được bỏ khỏi phiên này. File trên máy của bạn không bị xóa.',
+                          'The document and review decisions are removed from this session. The file on your computer is not deleted.',
                         run: () => s.changeText('', true),
                       })
                     }
                   >
                     <Trash2 size={16} />
-                    Xóa phiên
+                    Clear session
                   </Menu.Item>
                 </Menu.Content>
               </Menu.Portal>
             </Menu.Root>
             {!exporting && (
               <button type="button" className="btn primary" disabled={busy} onClick={goExport}>
-                Xem trước và xuất
+                Preview and export
                 <ArrowRight size={16} />
               </button>
             )}
@@ -331,16 +328,16 @@ export function Workspace({
         <header className="intake-heading">
           <div className="eyebrow">
             <ScanText size={15} />
-            Rà soát trước khi chia sẻ
+            Review before you share
           </div>
-          <h1>Kiểm tra thông tin nhạy cảm</h1>
-          <p>Thêm văn bản hoặc tài liệu để tìm, rà soát và che thông tin trước khi chia sẻ.</p>
+          <h1>Find sensitive data</h1>
+          <p>Add text or a document to find, review and mask personal data before you share it.</p>
         </header>
       )}
 
       {!reviewing && (
-        <ol className="workflow" aria-label="Quy trình rà soát">
-          {['Nhập tài liệu', 'Rà soát', 'Xuất bản đã che'].map((title, i) => (
+        <ol className="workflow" aria-label="Review steps">
+          {['Add document', 'Review', 'Export masked copy'].map((title, i) => (
             <li
               key={title}
               className={i === 0 ? 'current' : ''}
@@ -355,21 +352,21 @@ export function Workspace({
 
       {!ready && (
         <Notice tone="warning">
-          <p>{healthError || 'Máy chủ chưa sẵn sàng. Bạn vẫn có thể chuẩn bị nội dung.'}</p>
+          <p>{healthError || 'The server is not ready. You can still prepare your text.'}</p>
           <button type="button" className="text-button" onClick={refreshHealth}>
-            Kết nối lại
+            Reconnect
           </button>
         </Notice>
       )}
       {s.error && (
         <Notice tone="error" live>
           {s.error}
-          {reviewing && <p>Tài liệu đang làm vẫn được giữ nguyên.</p>}
+          {reviewing && <p>Your current document is unchanged.</p>}
         </Notice>
       )}
       {captureStatus && (
         <div
-          className={`session-status ${s.copyStatus ? 'copy-status' : ''} ${reviewing && !busy && captureStatus.startsWith('Tìm thấy ') ? 'sr-only' : ''}`}
+          className={`session-status ${s.copyStatus ? 'copy-status' : ''} ${reviewing && !busy && captureStatus.startsWith('Found ') ? 'sr-only' : ''}`}
           role="status"
           aria-live="polite"
         >
@@ -377,7 +374,7 @@ export function Workspace({
           <span>{captureStatus}</span>
           {(s.extracting || s.analyzing) && (
             <button className="text-button" type="button" onClick={s.cancel}>
-              Hủy
+              Cancel
             </button>
           )}
         </div>
@@ -394,7 +391,7 @@ export function Workspace({
 
       {!reviewing ? (
         <>
-          <section className="intake-panel panel" aria-label="Nhập tài liệu">
+          <section className="intake-panel panel" aria-label="Add document">
             {checking && extracted ? (
               <>
                 <div className="extraction-summary">
@@ -404,46 +401,45 @@ export function Workspace({
                   <div>
                     <h2>{name}</h2>
                     <p>
-                      Đã đọc{' '}
-                      {extracted.pages ? `${extracted.pages} trang` : `${segments.length} đoạn`} ·{' '}
-                      {number(extracted.characters)} ký tự
+                      Read{' '}
+                      {extracted.pages ? `${extracted.pages} ${extracted.pages === 1 ? 'page' : 'pages'}` : `${segments.length} ${segments.length === 1 ? 'section' : 'sections'}`} ·{' '}
+                      {number(extracted.characters)} characters
                     </p>
                   </div>
                   <button type="button" className="btn quiet" disabled={busy} onClick={pickFile}>
-                    Đổi tệp
+                    Change file
                   </button>
                 </div>
                 <div className="extraction-note">
-                  <strong>Kiểm tra bản trích xuất</strong>
+                  <strong>Check the extracted text</strong>
                   <p>
-                    Xem lại chữ và thứ tự nội dung trước khi phân tích. Đây là văn bản trích xuất,
-                    không phải bố cục tệp gốc.
+                    Check the wording and order before you search. This is the extracted text, not the layout of the original file.
                   </p>
                 </div>
                 <pre
                   className="extracted-text"
                   tabIndex={0}
                   role="region"
-                  aria-label="Văn bản trích xuất"
+                  aria-label="Extracted text"
                 >
                   {s.text}
                 </pre>
               </>
             ) : (
               <Tabs.Root value={intakeMode} onValueChange={setIntakeMode}>
-                <Tabs.List className="intake-tabs" aria-label="Cách nhập tài liệu">
+                <Tabs.List className="intake-tabs" aria-label="Ways to add a document">
                   <Tabs.Trigger value="paste">
                     <Pencil size={16} />
-                    Dán văn bản
+                    Paste text
                   </Tabs.Trigger>
                   <Tabs.Trigger value="file">
                     <Upload size={16} />
-                    Tải tài liệu
+                    Upload file
                   </Tabs.Trigger>
                 </Tabs.List>
                 <Tabs.Content value="paste" className="intake-content">
                   <label className="input-label" htmlFor="document-input">
-                    Văn bản cần kiểm tra
+                    Text to check
                   </label>
                   <textarea
                     id="document-input"
@@ -451,7 +447,7 @@ export function Workspace({
                     value={s.text}
                     spellCheck={false}
                     disabled={busy}
-                    placeholder="Dán nội dung email, tin nhắn, hợp đồng…"
+                    placeholder="Paste an e-mail, a message, a contract…"
                     onChange={(e) => s.changeText(e.target.value)}
                     onKeyDown={(e) => {
                       if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && canAnalyze) {
@@ -461,9 +457,9 @@ export function Workspace({
                     }}
                   />
                   <div className="input-meta">
-                    <span>Hỗ trợ tiếng Việt và tiếng Anh</span>
+                    <span>English text only</span>
                     <span className={count > MAX_CHARACTERS ? 'error-text' : ''}>
-                      {number(count)} / {number(MAX_CHARACTERS)} ký tự
+                      {number(count)} / {number(MAX_CHARACTERS)} characters
                     </span>
                   </div>
                 </Tabs.Content>
@@ -471,21 +467,21 @@ export function Workspace({
                   <div className="upload-symbol">
                     <Upload size={28} strokeWidth={1.5} />
                   </div>
-                  <h2>Kéo tài liệu vào đây</h2>
-                  <p>Hoặc chọn một tệp từ máy của bạn</p>
+                  <h2>Drop a document here</h2>
+                  <p>Or choose a file from your computer</p>
                   <button type="button" className="btn primary" disabled={busy} onClick={pickFile}>
                     <Plus size={16} />
-                    Chọn tệp
+                    Choose file
                   </button>
-                  <span>TXT, DOCX, PDF · tối đa 10 MB, 50 trang</span>
-                  <p className="text-small">PDF scan cần OCR được cài trên máy.</p>
+                  <span>TXT, DOCX, PDF · up to 10 MB, 50 pages</span>
+                  <p className="text-small">Scanned PDFs need OCR installed on this computer.</p>
                 </Tabs.Content>
               </Tabs.Root>
             )}
             {count > MAX_CHARACTERS && (
               <div className="intake-validation">
                 <Notice tone="error">
-                  Văn bản vượt 200.000 ký tự. Hãy chia nhỏ trước khi kiểm tra.
+                  The text is longer than 200,000 characters. Split it before you search.
                 </Notice>
               </div>
             )}
@@ -497,7 +493,7 @@ export function Workspace({
               />
               {s.extracting || s.analyzing ? (
                 <button type="button" className="btn" onClick={s.cancel}>
-                  Hủy xử lý
+                  Cancel
                 </button>
               ) : (
                 <button
@@ -506,7 +502,7 @@ export function Workspace({
                   disabled={!canAnalyze}
                   onClick={analyze}
                 >
-                  Tìm thông tin nhạy cảm
+                  Search text
                   <ArrowRight size={17} />
                 </button>
               )}
@@ -514,7 +510,7 @@ export function Workspace({
           </section>
           <div className="intake-support">
             <div className="example-actions">
-              <span>Thử nhanh với</span>
+              <span>Try an example:</span>
               {examples.slice(0, 1).map((x) => (
                 <button
                   type="button"
@@ -530,7 +526,7 @@ export function Workspace({
               {examples.length > 1 && (
                 <Menu.Root>
                   <Menu.Trigger className="text-button" disabled={busy}>
-                    Ví dụ khác
+                    More examples
                     <ChevronDown size={14} />
                   </Menu.Trigger>
                   <Menu.Portal>
@@ -547,7 +543,7 @@ export function Workspace({
             </div>
             <details className="supported-types">
               <summary>
-                Các loại thông tin được hỗ trợ
+                Supported types of information
                 <ChevronDown size={14} />
               </summary>
               <ul>
@@ -556,35 +552,33 @@ export function Workspace({
                 ))}
               </ul>
               <p>
-                Khả năng nhận diện phụ thuộc ngôn ngữ và ngữ cảnh. Chưa nhận diện ngày sinh, mật
-                khẩu hoặc mã OTP.
+                English text only. Results depend on context. Passwords and one-time codes are not detected.
               </p>
             </details>
           </div>
           <p className="privacy-footnote">
             <LockKeyhole size={14} />
-            Xử lý trên máy này. Nội dung chỉ dùng trong phiên, không lưu lịch sử.
+            Processed on this computer. Content stays in this session; no history is kept.
           </p>
         </>
       ) : (
         <>
           {!exporting && (
-            <div className="mobile-view-switch" role="group" aria-label="Vùng làm việc">
+            <div className="mobile-view-switch" role="group" aria-label="Workspace view">
               <button
                 type="button"
                 aria-pressed={mobileView === 'document'}
                 onClick={() => setMobileView('document')}
               >
                 <FileText size={16} />
-                Tài liệu
-              </button>
+                Document </button>
               <button
                 type="button"
                 aria-pressed={mobileView === 'entities'}
                 onClick={() => setMobileView('entities')}
               >
                 <List size={16} />
-                Danh sách vùng<span>{s.analysis?.spans.length}</span>
+                Items<span>{s.analysis?.spans.length}</span>
               </button>
             </div>
           )}
@@ -605,17 +599,17 @@ export function Workspace({
             )}
             <section
               className="document-panel panel"
-              aria-label={exporting ? 'Xem trước bản đã che' : 'Tài liệu'}
+              aria-label={exporting ? 'Masked preview' : 'Document'}
             >
               {exporting ? (
                 <>
                   <div className="document-toolbar">
                     <h2>
                       <FileCheck2 size={17} />
-                      Xem trước bản đã che
+                      Masked preview
                     </h2>
                     <span className="document-caption">
-                      {number(s.selected.size)} vùng được chọn che
+                      {number(s.selected.size)} {s.selected.size === 1 ? 'item' : 'items'} to mask
                     </span>
                   </div>
                   {maskedView}
@@ -629,15 +623,15 @@ export function Workspace({
                   }}
                 >
                   <div className="document-toolbar">
-                    <Tabs.List className="document-tabs" aria-label="Chế độ xem">
-                      <Tabs.Trigger value="original">Bản gốc</Tabs.Trigger>
-                      <Tabs.Trigger value="masked">Bản đã che</Tabs.Trigger>
+                    <Tabs.List className="document-tabs" aria-label="View">
+                      <Tabs.Trigger value="original">Original</Tabs.Trigger>
+                      <Tabs.Trigger value="masked">Masked</Tabs.Trigger>
                     </Tabs.List>
                     <Modal
-                      title="Phím tắt rà soát"
-                      description="Đặt con trỏ vào tài liệu để dùng các phím sau."
+                      title="Review shortcuts"
+                      description="Click the document first, then use these keys."
                       trigger={
-                        <button className="icon-btn" type="button" aria-label="Phím tắt">
+                        <button className="icon-btn" type="button" aria-label="Shortcuts">
                           <Keyboard size={17} />
                         </button>
                       }
@@ -647,25 +641,25 @@ export function Workspace({
                           <dt>
                             <kbd>J</kbd> / <kbd>K</kbd>
                           </dt>
-                          <dd>Vùng tiếp theo / trước đó</dd>
+                          <dd>Next / previous item</dd>
                         </div>
                         <div>
                           <dt>
                             <kbd>Space</kbd>
                           </dt>
-                          <dd>Che hoặc giữ nguyên vùng đang chọn</dd>
+                          <dd>Mask or keep the current item</dd>
                         </div>
                         <div>
                           <dt>
                             <kbd>Delete</kbd>
                           </dt>
-                          <dd>Loại vùng nhận diện nhầm</dd>
+                          <dd>Remove an item that is not sensitive</dd>
                         </div>
                         <div>
                           <dt>
                             <kbd>M</kbd>
                           </dt>
-                          <dd>Đánh dấu đoạn đã bôi đen</dd>
+                          <dd>Mark the selected text</dd>
                         </div>
                       </dl>
                     </Modal>
@@ -691,27 +685,27 @@ export function Workspace({
                 <div className="document-bottom">
                   <span>
                     {view === 'original'
-                      ? 'Chọn vùng để rà soát · Bôi đen để đánh dấu thêm'
-                      : 'Bản xem trước cập nhật theo lựa chọn của bạn'}
+                      ? 'Select an item to review it · Highlight text to mark more'
+                      : 'The preview follows your choices'}
                   </span>
-                  <span>{number(count)} ký tự</span>
+                  <span>{number(count)} characters</span>
                 </div>
               )}
               {pending && view === 'original' && !exporting && (
-                <div className="selection-bar" aria-label="Đánh dấu đoạn đã chọn" role="group">
+                <div className="selection-bar" aria-label="Mark selected text" role="group">
                   <p>
-                    Đã chọn: <strong>{codePointSlice(s.text, pending.start, pending.end)}</strong>
+                    Selected: <strong>{codePointSlice(s.text, pending.start, pending.end)}</strong>
                   </p>
                   <div>
                     <label className="sr-only" htmlFor="mark-type">
-                      Loại thông tin cần đánh dấu
+                      Type of information
                     </label>
                     <select
                       id="mark-type"
                       value={markType}
                       onChange={(e) => setMarkType(e.target.value as Label)}
                     >
-                      {labels.map((l) => (
+                      {(health?.supported_types ?? labels).map((l) => (
                         <option key={l} value={l}>
                           {labelNames[l]}
                         </option>
@@ -724,12 +718,12 @@ export function Workspace({
                       onClick={() => void mark()}
                     >
                       <Plus size={16} />
-                      Đánh dấu thông tin
+                      Mark as sensitive
                     </button>
                     <button
                       className="icon-btn"
                       type="button"
-                      aria-label="Hủy đánh dấu"
+                      aria-label="Cancel marking"
                       onClick={() => setPending(null)}
                     >
                       <X size={17} />
@@ -743,10 +737,10 @@ export function Workspace({
             <div className="review-footer">
               <div>
                 <span>
-                  <strong>{number(s.selected.size)}</strong> vùng sẽ che
+                  <strong>{number(s.selected.size)}</strong> to mask
                 </span>
                 <span className="retained-summary">
-                  {number(s.analysis!.spans.length - s.selected.size)} giữ nguyên
+                  {number(s.analysis!.spans.length - s.selected.size)} kept
                 </span>
                 <button
                   className="btn quiet undo-button"
@@ -755,10 +749,10 @@ export function Workspace({
                   onClick={s.undo}
                 >
                   <RotateCcw size={15} />
-                  Hoàn tác
+                  Undo
                 </button>
               </div>
-              <span className="session-footnote">Nội dung chỉ dùng trong phiên này</span>
+              <span className="session-footnote">Content stays in this session</span>
             </div>
           )}
         </>
@@ -766,8 +760,8 @@ export function Workspace({
       {dragging && (
         <div className="drop-overlay">
           <Upload size={30} />
-          <strong>Thả tệp để đọc</strong>
-          <span>Tài liệu hiện tại được giữ cho đến khi tệp mới đọc thành công.</span>
+          <strong>Drop the file to read it</strong>
+          <span>Your current document stays until the new file has been read.</span>
         </div>
       )}
       <Modal
@@ -775,12 +769,12 @@ export function Workspace({
         onOpenChange={(open) => {
           if (!open) setConfirm(null);
         }}
-        title={confirm?.title ?? 'Xác nhận'}
+        title={confirm?.title ?? 'Confirm'}
         description={confirm?.description ?? ''}
       >
         <div className="confirm-actions">
           <button type="button" className="btn" onClick={() => setConfirm(null)}>
-            Quay lại
+            Go back
           </button>
           <button
             type="button"
@@ -791,7 +785,7 @@ export function Workspace({
               action?.();
             }}
           >
-            Tiếp tục
+            Continue
           </button>
         </div>
       </Modal>

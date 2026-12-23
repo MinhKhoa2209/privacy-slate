@@ -5,9 +5,9 @@ import { number, type MaskStyle } from '../lib/types';
 import { Notice } from './Controls';
 
 const styles: { value: MaskStyle; name: string; example: string }[] = [
-  { value: 'placeholder', name: 'Nhãn thay thế', example: 'Nguyễn Văn An → [PERSON_1]' },
-  { value: 'partial', name: 'Che một phần', example: 'Giữ lại một phần tên, email hoặc số' },
-  { value: 'surrogate', name: 'Giá trị giả', example: 'Thay bằng dữ liệu mẫu nhất quán' },
+  { value: 'placeholder', name: 'Placeholder', example: 'Emily Carter → [PERSON_1]' },
+  { value: 'partial', name: 'Partial mask', example: 'Emily Carter → E. C.' },
+  { value: 'surrogate', name: 'Fake value', example: 'Emily Carter → Alex Morgan' },
 ];
 
 export function ExportPanel({ s, onBack }: { s: WorkspaceState; onBack: () => void }) {
@@ -21,11 +21,11 @@ export function ExportPanel({ s, onBack }: { s: WorkspaceState; onBack: () => vo
     <aside className="export-panel panel" aria-labelledby="export-heading">
       <div className="panel-heading">
         <FileText size={18} />
-        <h2 id="export-heading">Xuất bản đã che</h2>
+        <h2 id="export-heading">Export masked copy</h2>
       </div>
       <div className="export-body">
         <fieldset className="style-options">
-          <legend>Cách che thông tin</legend>
+          <legend>Masking style</legend>
           {styles.map((item) => (
             <label
               key={item.value}
@@ -48,16 +48,16 @@ export function ExportPanel({ s, onBack }: { s: WorkspaceState; onBack: () => vo
         </fieldset>
         {s.style === 'partial' && (
           <Notice tone="warning">
-            Che một phần vẫn để lộ chữ cái đầu, tên miền hoặc vài số cuối.
+            Partial masking still shows initials, e-mail domains, birth years or the last few digits.
           </Notice>
         )}
         {s.style === 'surrogate' && (
           <Notice tone="warning">
-            Giá trị giả có thể trông như dữ liệu thật. Hãy ghi rõ văn bản đã được ẩn danh.
+            Fake values can look like real data. State clearly that the text has been anonymized.
           </Notice>
         )}
         <label className="field">
-          <span>Định dạng tải xuống</span>
+          <span>Download format</span>
           <select
             value={format}
             onChange={(e) => setFormat(e.target.value as typeof format)}
@@ -65,38 +65,38 @@ export function ExportPanel({ s, onBack }: { s: WorkspaceState; onBack: () => vo
           >
             {s.exportKind && (
               <option value={s.exportKind}>
-                {s.exportKind === 'docx' ? 'DOCX · giữ định dạng' : 'PDF · dạng ảnh'}
+                {s.exportKind === 'docx' ? 'DOCX · keeps formatting' : 'PDF · image only'}
               </option>
             )}
-            <option value="txt">TXT · văn bản thuần</option>
+            <option value="txt">TXT · plain text</option>
           </select>
         </label>
         <p className="format-note">
           {format === 'pdf'
-            ? 'PDF đầu ra được vẽ lại thành ảnh và không còn lớp chữ để tìm kiếm. Chữ vốn nằm trong ảnh chưa được che.'
+            ? 'The exported PDF is redrawn as images and has no searchable text. Text inside existing pictures is not masked.'
             : format === 'docx'
-              ? 'Giữ định dạng theo khả năng xuất của hệ thống. Hãy mở tệp đã tải để kiểm tra lại trước khi chia sẻ.'
-              : 'Chỉ xuất văn bản trích xuất đã che. Bố cục, hình ảnh và định dạng của tài liệu gốc không được giữ lại.'}
+              ? 'Formatting is kept where possible. Open the downloaded file and check it before you share it.'
+              : 'Exports the masked text only. The layout, pictures and formatting of the original are not kept.'}
         </p>
         {s.source.kind === 'file' && !s.exportKind && (
           <Notice>
-            Chỉ xuất được văn bản TXT cho nguồn này. Tệp gốc trên máy không bị thay đổi.
+            This source can only be exported as TXT. Your original file is not changed.
           </Notice>
         )}
         <div className="export-summary">
           <span>
-            Vùng được chọn che<strong>{number(s.selected.size)}</strong>
+            Items to mask<strong>{number(s.selected.size)}</strong>
           </span>
           <span>
-            Vùng giữ nguyên<strong>{number(retained)}</strong>
+            Items kept<strong>{number(retained)}</strong>
           </span>
         </div>
         {retained > 0 && (
-          <Notice tone="warning">Có {number(retained)} vùng được giữ nguyên trong bản xuất.</Notice>
+          <Notice tone="warning">{number(retained)} detected {retained === 1 ? 'item stays' : 'items stay'} visible in the export.</Notice>
         )}
         {!s.selected.size && format !== 'txt' && (
           <Notice tone="warning">
-            Chọn ít nhất một vùng để xuất {format.toUpperCase()} đã che, hoặc tải văn bản TXT.
+            Select at least one item to export a masked {format.toUpperCase()}, or download TXT.
           </Notice>
         )}
         <div className="export-actions">
@@ -107,7 +107,7 @@ export function ExportPanel({ s, onBack }: { s: WorkspaceState; onBack: () => vo
             onClick={() => (format === 'txt' ? s.download() : void s.exportOriginal())}
           >
             {s.exporting ? <LoaderCircle size={17} className="spin" /> : <Download size={17} />}
-            {s.exporting ? 'Đang tạo tệp…' : 'Tải bản đã che'}
+            {s.exporting ? 'Creating file…' : 'Download masked copy'}
             <span className="file-extension">.{format}</span>
           </button>
           <button
@@ -117,15 +117,15 @@ export function ExportPanel({ s, onBack }: { s: WorkspaceState; onBack: () => vo
             onClick={() => void s.copy()}
           >
             <Copy size={16} />
-            Sao chép văn bản đã che
+            Copy masked text
           </button>
         </div>
         <p className="text-secondary text-small">
-          Đọc lại bản đã che trước khi chia sẻ. Hệ thống có thể bỏ sót thông tin.
+          Read the masked copy before you share it. The app can miss things.
         </p>
         <button className="text-button" type="button" onClick={onBack}>
           <ArrowLeft size={15} />
-          Quay lại rà soát
+          Back to review
         </button>
       </div>
     </aside>

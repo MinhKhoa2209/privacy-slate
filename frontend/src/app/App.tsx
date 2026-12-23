@@ -61,7 +61,7 @@ function Application() {
   return (
     <>
       <a className="skip-link" href="#main">
-        Đến nội dung chính
+        Skip to main content
       </a>
       <header className="topbar">
         <NavLink
@@ -80,26 +80,26 @@ function Application() {
           </span>
           Privacy Slate
         </NavLink>
-        <nav aria-label="Điều hướng chính">
-          <NavLink to="/workspace">Rà soát</NavLink>
-          <NavLink to="/evaluation">Đánh giá</NavLink>
+        <nav aria-label="Main navigation">
+          <NavLink to="/workspace">Review</NavLink>
+          <NavLink to="/evaluation">Evaluation</NavLink>
         </nav>
         <div className="shell-tools">
           <span className={`model ${health?.ready ? 'ok' : 'down'}`} role="status">
             <span className="status-dot" />
             {health?.ready
-              ? 'Xử lý trên máy này'
+              ? 'Runs on this computer'
               : health || healthError
-                ? 'Chưa kết nối'
-                : 'Đang kết nối…'}
+                ? 'Not connected'
+                : 'Connecting…'}
           </span>
           <Modal
-            title="Sử dụng Privacy Slate"
-            description="Rà soát thông tin cá nhân trước khi chia sẻ tài liệu."
+            title="Using Privacy Slate"
+            description="Review personal data before you share a document."
             trigger={
-              <button type="button" className="help-button" aria-label="Trợ giúp">
+              <button type="button" className="help-button" aria-label="Help">
                 <CircleHelp size={17} />
-                <span>Trợ giúp</span>
+                <span>Help</span>
               </button>
             }
           >
@@ -107,71 +107,62 @@ function Application() {
               <section>
                 <h3>
                   <FileCheck2 size={18} />
-                  Ba bước để bắt đầu
+                  Three steps to get started
                 </h3>
                 <ol className="help-steps">
                   <li>
-                    <strong>Thêm tài liệu</strong>
+                    <strong>Add a document</strong>
                     <p>
-                      Dán văn bản hoặc chọn TXT, DOCX, PDF. Xem lại bản trích xuất trước khi phân
-                      tích.
+                      Paste text or choose a TXT, DOCX or PDF file. Check the extracted text before you search it.
                     </p>
                   </li>
                   <li>
-                    <strong>Rà soát từng vùng</strong>
+                    <strong>Review each item</strong>
                     <p>
-                      Chọn giá trị để xem ngữ cảnh. Bỏ chọn để giữ nguyên, hoặc đánh dấu thêm phần
-                      hệ thống bỏ sót.
+                      Select a value to see it in context. Clear its checkbox to keep it, or mark anything the app missed.
                     </p>
                   </li>
                   <li>
-                    <strong>Xem trước và xuất</strong>
-                    <p>Chọn cách che và định dạng phù hợp. Đọc lại tệp đầu ra trước khi chia sẻ.</p>
+                    <strong>Preview and export</strong>
+                    <p>Choose a masking style and a format. Read the output once more before you share it.</p>
                   </li>
                 </ol>
               </section>
               <section>
                 <h3>
                   <ShieldCheck size={18} />
-                  Thông tin có thể phát hiện
+                  What it can find
                 </h3>
                 <p>
                   {(health?.supported_types ?? []).map((l) => labelNames[l]).join(', ') ||
-                    'Kết nối máy chủ để xem danh sách được hỗ trợ.'}
+                    'Connect to the server to see the supported types.'}
                 </p>
                 <p>
-                  Hỗ trợ tiếng Việt, tiếng Anh và nội dung trộn. Chưa nhận diện ngày sinh, mật khẩu
-                  hoặc OTP. Không có kết quả không đồng nghĩa tài liệu không chứa thông tin nhạy
-                  cảm.
+                  The detector reads English text only and warns you about other languages. Passwords and one-time codes are not detected. An empty result does not mean a document is safe.
                 </p>
               </section>
               <section>
                 <h3>
                   <HardDrive size={18} />
-                  PDF scan và OCR
+                  Scanned PDFs and OCR
                 </h3>
                 <p>
-                  PDF có chữ được đọc trực tiếp. PDF scan cần Tesseract cài trên máy, kèm gói tiếng
-                  Việt (vie) và tiếng Anh (eng). Nếu chưa cài, hãy dùng DOCX hoặc PDF có thể chọn
-                  được chữ.
+                  PDFs with selectable text are read directly. Scanned PDFs need Tesseract OCR on this computer. Without it, use a DOCX file or a PDF with selectable text.
                 </p>
                 <p>
-                  Bản đọc bằng OCR hiện chỉ xuất được TXT. PDF xuất từ tài liệu có chữ là dạng ảnh,
-                  không tìm kiếm được và không che chữ vốn nằm sẵn trong ảnh.
+                  Text read by OCR can only be exported as TXT. Exported PDFs are images: they are not searchable, and text inside existing pictures is not masked.
                 </p>
               </section>
               <section>
                 <h3>
                   <LockKeyhole size={18} />
-                  Phiên riêng tư
+                  Private session
                 </h3>
                 <p>
-                  Nội dung được xử lý bởi máy chủ cục bộ, chỉ giữ trong bộ nhớ của phiên. Không lưu
-                  lịch sử hay gửi nội dung ra dịch vụ bên ngoài. Tải lại trang sẽ kết thúc phiên
-                  trên giao diện.
+                  A local server processes your content and keeps it in memory only. Nothing is saved or sent to outside services. Reloading the page ends the session.
                 </p>
               </section>
-              <p>Trang Đánh giá có kết quả, phương pháp và giới hạn của hệ thống.</p>
+              <p>The Evaluation page shows the results, method and limits of the system.</p>
             </div>
           </Modal>
         </div>
@@ -198,15 +189,15 @@ function Application() {
       <Modal
         open={confirmHome}
         onOpenChange={setConfirmHome}
-        title="Về màn hình nhập tài liệu?"
-        description="Nội dung, kết quả và các quyết định rà soát trong phiên này sẽ được đặt lại. Tệp gốc trên máy không bị thay đổi."
+        title="Return to the start screen?"
+        description="This clears the text, results and review decisions of this session. Your original file is not changed."
       >
         <div className="confirm-actions">
           <button type="button" className="btn" onClick={() => setConfirmHome(false)}>
-            Quay lại
+            Go back
           </button>
           <button type="button" className="btn primary" onClick={goHome}>
-            Tiếp tục
+            Continue
           </button>
         </div>
       </Modal>

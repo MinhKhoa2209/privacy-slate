@@ -69,8 +69,8 @@ export function Inspector({
         (!filter || items[0].label === filter) &&
         s.text
           .slice(offsets[items[0].start], offsets[items[0].end])
-          .toLocaleLowerCase('vi')
-          .includes(search.toLocaleLowerCase('vi')),
+          .toLocaleLowerCase('en')
+          .includes(search.toLocaleLowerCase('en')),
     );
     return result.sort((a, b) =>
       order === 'type'
@@ -94,8 +94,8 @@ export function Inspector({
     <aside className="inspector panel" aria-labelledby="inspector-title">
       <div className="panel-heading">
         <ListFilter size={18} />
-        <h2 id="inspector-title">Thông tin phát hiện</h2>
-        <span className="count-badge">{number(spans.length)} vùng</span>
+        <h2 id="inspector-title">Detected items</h2>
+        <span className="count-badge">{number(spans.length)}</span>
       </div>
       <div className="inspector-tools">
         {spans.length > 0 && (
@@ -103,19 +103,19 @@ export function Inspector({
             <label className="search-field">
               <Search size={15} />
               <input
-                aria-label="Tìm giá trị phát hiện"
-                placeholder="Tìm trong danh sách…"
+                aria-label="Search detected values"
+                placeholder="Search the list…"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
             </label>
             <div className="inspector-filters">
               <select
-                aria-label="Lọc loại thông tin"
+                aria-label="Filter by type"
                 value={filter}
                 onChange={(e) => setFilter(e.target.value as Label | '')}
               >
-                <option value="">Tất cả các loại</option>
+                <option value="">All types</option>
                 {labels
                   .filter((l) => spans.some((e) => e.label === l))
                   .map((l) => (
@@ -125,12 +125,12 @@ export function Inspector({
                   ))}
               </select>
               <select
-                aria-label="Sắp xếp vùng"
+                aria-label="Sort items"
                 value={order}
                 onChange={(e) => setOrder(e.target.value as typeof order)}
               >
-                <option value="position">Theo vị trí</option>
-                <option value="type">Theo loại</option>
+                <option value="position">By position</option>
+                <option value="type">By type</option>
               </select>
             </div>
             <div className="bulk-actions">
@@ -144,7 +144,7 @@ export function Inspector({
                   )
                 }
               >
-                Che tất cả
+                Mask all
               </button>
               <button
                 type="button"
@@ -156,7 +156,7 @@ export function Inspector({
                   )
                 }
               >
-                Giữ nguyên tất cả
+                Keep all
               </button>
             </div>
           </>
@@ -166,13 +166,13 @@ export function Inspector({
         {!spans.length && (
           <div className="empty-list">
             <Search size={24} />
-            <h3>Chưa có vùng được tìm thấy</h3>
-            <p>Bạn có thể chọn một đoạn trong tài liệu rồi đánh dấu thông tin bị sót.</p>
+            <h3>Nothing found</h3>
+            <p>You can select text in the document and mark anything that was missed.</p>
           </div>
         )}
         {spans.length > 0 && !groups.length && (
           <div className="empty-list">
-            <p>Không có giá trị phù hợp.</p>
+            <p>No matching values.</p>
             <button
               className="text-button"
               type="button"
@@ -181,7 +181,7 @@ export function Inspector({
                 setFilter('');
               }}
             >
-              Xóa bộ lọc
+              Clear filters
             </button>
           </div>
         )}
@@ -206,7 +206,7 @@ export function Inspector({
                 <GroupBox
                   all={all}
                   some={some}
-                  label={`Che ${value}`}
+                  label={`Mask ${value}`}
                   disabled={blocked}
                   onChange={(v) =>
                     s.updateSelection(
@@ -225,22 +225,22 @@ export function Inspector({
                   <small>
                     {labelNames[first.label]}
                     <span>
-                      {items.length > 1 ? `· ${items.length} lần` : ''}
+                      {items.length > 1 ? `· ${items.length} times` : ''}
                       {location ? ` · ${location}` : ''}
                     </span>
                     <span className="entity-state">
                       {all
-                        ? 'Sẽ che'
+                        ? 'Will be masked'
                         : some
-                          ? `${selectedCount}/${items.length} lần sẽ che`
-                          : 'Giữ nguyên'}
+                          ? `${selectedCount} of ${items.length} will be masked`
+                          : 'Kept'}
                     </span>
                   </small>
                 </button>
                 <button
                   className="icon-btn"
                   type="button"
-                  aria-label={`Chi tiết ${value}`}
+                  aria-label={`Details for ${value}`}
                   aria-expanded={isOpen}
                   onClick={() =>
                     setExpanded((prev) => {
@@ -257,7 +257,7 @@ export function Inspector({
               {isOpen && (
                 <div className="entity-details">
                   <p className="replacement">
-                    Nhãn thay thế <code>{first.placeholder}</code>
+                    Placeholder <code>{first.placeholder}</code>
                   </p>
                   <ol>
                     {items.map((e, i) => (
@@ -266,20 +266,20 @@ export function Inspector({
                           <label>
                             <input
                               type="checkbox"
-                              aria-label={`Che lần ${i + 1} của ${value}`}
+                              aria-label={`Mask occurrence ${i + 1} of ${value}`}
                               checked={s.selected.has(e.id)}
                               disabled={blocked}
                               onChange={(ev) => s.updateSelection([e.id], ev.target.checked)}
                             />
-                            {where(segments, e.start) ?? `Lần ${i + 1}`}
+                            {where(segments, e.start) ?? `Occurrence ${i + 1}`}
                             <span className="decision">
-                              {s.selected.has(e.id) ? 'Sẽ che' : 'Giữ nguyên'}
+                              {s.selected.has(e.id) ? 'Will be masked' : 'Kept'}
                             </span>
                           </label>
                           <button
                             className="icon-btn"
                             type="button"
-                            aria-label={`Xem lần ${i + 1} của ${value} trong văn bản`}
+                            aria-label={`Show occurrence ${i + 1} of ${value} in the text`}
                             onClick={() => locate(e.id)}
                           >
                             <LocateFixed size={15} />
@@ -297,15 +297,15 @@ export function Inspector({
                           onClick={() => void s.removeSpans([e.id])}
                         >
                           <X size={13} />
-                          Nhận diện nhầm
+                          Not sensitive
                         </button>
                       </li>
                     ))}
                   </ol>
                   <p className="text-secondary text-small">
-                    Nguồn:{' '}
+                    Found by:{' '}
                     {[...new Set(items.flatMap((e) => e.detectors).map(detectorName))].join(', ') ||
-                      'Không có thông tin'}
+                      'Unknown'}
                   </p>
                 </div>
               )}
@@ -314,7 +314,7 @@ export function Inspector({
         })}
       </div>
       <p className="inspector-foot">
-        Chọn một giá trị để xem vị trí trong tài liệu. Bỏ chọn để giữ nguyên khi xuất.
+        Select a value to see it in the document. Clear its checkbox to keep it in the export.
       </p>
     </aside>
   );
