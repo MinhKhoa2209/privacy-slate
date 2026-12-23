@@ -22,9 +22,11 @@ START = re.compile(
     r'|\d{1,3}(?:st|nd|rd|th)\s+floor)', re.I)
 CUE = re.compile(
     r'(?<![\w])(?:địa\s+chỉ(?:\s+(?:liên\s+hệ|nhận(?:\s+thư)?|giao\s+hàng|công\s+ty|kinh\s+doanh|cũ|mới))?|đ/c|đc|dia\s+chi|'
-    r'nơi\s+ở(?:\s+hiện\s+tại)?|thường\s+trú|tạm\s+trú(?:\s+tại)?|trụ\s+sở(?:\s+chính)?|giao(?:\s+hàng)?\s+(?:tới|đến|den|toi|về)|'
+    r'quê\s+quán|nguyên\s+quán|nơi\s+sinh|place\s+of\s+(?:origin|residence|birth)|'
+    r'nơi\s+ở(?:\s+hiện\s+tại)?|(?:nơi\s+)?thường\s+trú|tạm\s+trú(?:\s+tại)?|trụ\s+sở(?:\s+chính)?|giao(?:\s+hàng)?\s+(?:tới|đến|den|toi|về)|'
     r'gửi(?:\s+hàng)?\s+(?:tới|về|đến)|chuyển(?:\s+nhà)?\s+về|chuyển\s+phát\s+nhanh\s+tới|'
-    r'(?:delivery|shipping|office|new|our\s+\w+\s+office)?\s*address|venue|location|pickup\s+point)\s*(?:is|:|-|–|tại|at)?\s*:?\s*',
+    r'(?:delivery|shipping|office|new|our\s+\w+\s+office)?\s*address|venue|location|pickup\s+point)'
+    r'(?:[ \t]*/[ \t]*[A-Za-z][A-Za-z ]{2,30})?\s*(?:is|:|-|–|tại|at)?\s*:?\s*',
     re.I)
 STOP = re.compile(r'\n|;|\s[–—|]\s|\s\(|\.\s+(?=[' + UP + r'])(?<!TP\.\s)(?<!Tp\.\s)(?<!Q\.\s)(?<!P\.\s)|[.!?](?=\s*$)')
 TAIL = re.compile(r'(?:,\s*)?(?<![\w])(?:người\s+nhận|receiver|recipient|sđt|điện\s+thoại|phone|tel|người\s+liên\s+hệ|anh|chị|em|'
@@ -98,7 +100,7 @@ def _extent(text, start, limit=160):
     return start + len(value)
 
 
-PLACE_NAME_BEFORE = re.compile(r'(?:(?<![\w])(?:at|tại|ở|venue|location|address|office|địa\s+chỉ|to)\s*:?\s*)'
+PLACE_NAME_BEFORE = re.compile(r'(?:(?<![\w])(?i:at|tại|ở|venue|location|address|office|địa\s+chỉ|địa\s+điểm|to)\s*:?\s*)'
                                r'((?:[A-Z' + UP + r'][\w\-&\']*|[a-zà-ỹđ]+)(?:\s+(?:[A-Z' + UP + r'][\w\-&\']*|[a-zà-ỹđ]+)){0,5}),\s*$')
 
 

@@ -117,3 +117,14 @@ def test_scanned_pdf_is_read_with_ocr():
     result = extract(scanned_pdf())
     assert 'OCR_USED' in result['warnings']
     assert 'Nguy' in result['text']
+
+
+@pytest.mark.skipif(tesseract() is None, reason='Tesseract is optional and not installed here')
+def test_rotated_scan_is_turned_upright_before_ocr():
+    import pypdfium2 as pdfium
+    page = pdfium.PdfDocument(read('sample.pdf'))[0]
+    image = page.render(scale=200 / 72).to_pil().convert('RGB').rotate(90, expand=True)
+    buffer = io.BytesIO()
+    image.save(buffer, 'PDF', resolution=200)
+    result = extract(buffer.getvalue())
+    assert 'OCR_USED' in result['warnings'] and 'Nguy' in result['text']

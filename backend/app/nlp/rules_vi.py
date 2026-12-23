@@ -67,7 +67,7 @@ NOT_A_PERSON_BEFORE = re.compile(
     r'làng|ấp|khu|khu\s+phố|tòa\s+nhà|chung\s+cư|cầu|chợ|bến|sông|núi|hồ|đảo|trường|thpt|thcs|th|đại\s+học|'
     r'học\s+viện|bệnh\s+viện|bv|công\s+ty|cty|tập\s+đoàn|ngân\s+hàng|nhà\s+thờ|chùa|đền|lăng|tượng|quảng\s+trường|'
     r'công\s+viên|sân|giải|cúp|giải\s+thưởng|tác\s+phẩm|phim|sách|bài|street|road|st\.|district|ward|city|school|university|'
-    r'(?<!hôm\s)(?<!hom\s)qua|ga|tại|ở|vào|rẽ|quẹo|góc|ngã\s+tư|ngã\s+ba|tiệm|quán|nhà\s+hàng|khách\s+sạn|hotel|cafe|café|chuyên|'
+    r'(?<!hôm\s)(?<!hom\s)qua|ga|tại|ở|vào|giới\s+tính|sex|gender|quốc\s+tịch|nationality|rẽ|quẹo|góc|ngã\s+tư|ngã\s+ba|tiệm|quán|nhà\s+hàng|khách\s+sạn|hotel|cafe|café|chuyên|'
     r'quầy(?:\s+thuốc)?|nhà\s+thuốc|xây\s+dựng|công\s+nghệ|thương\s+mại|dịch\s+vụ|đầu\s+tư|sản\s+xuất|du\s+lịch|'
     r'vận\s+tải|bất\s+động\s+sản|truyền\s+thông|thực\s+phẩm|cơ\s+khí|nội\s+thất|kiến\s+trúc|xuất\s+nhập\s+khẩu|'
     r'(?:công\s+ty|cty)\s+(?:tnhh|cp|cổ\s+phần|mtv|tnhh\s+mtv)|tieu\s+hoc|tiểu\s+học|mầm\s+non|trung\s+tâm|tòa|toà|'
@@ -166,7 +166,8 @@ NOT_LIST = {'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun', 'Monday', 'Tuesday'
             'School', 'Corp', 'Company', 'Ltd', 'Inc', 'Group', 'Bank', 'Hospital', 'Office', 'Department', 'Phòng', 'Ban',
             'Công', 'Trường', 'Ngân', 'Bệnh', 'Hội', 'Sở', 'Bộ', 'Cục', 'Viện', 'Trung', 'Chi', 'Tổng', 'Giám', 'Trưởng',
             'Phó', 'Chủ', 'Bí', 'Thư', 'Kế', 'Hành', 'Kinh', 'Nhân', 'Tài', 'Phụ', 'Số', 'Bên', 'Chức', 'Người', 'Địa',
-            'Điện', 'Email', 'Mã', 'Họ', 'Tên', 'Lớp', 'Khoa', 'Quầy', 'Nhà', 'Cửa', 'Tiệm', 'Quán', 'Ghi', 'Nội', 'Lý'}
+            'Điện', 'Email', 'Mã', 'Họ', 'Tên', 'Lớp', 'Khoa', 'Quầy', 'Nhà', 'Cửa', 'Tiệm', 'Quán', 'Ghi', 'Nội', 'Lý',
+            'Best', 'Regards', 'Cheers', 'Sincerely', 'Thanks', 'Thank', 'Trân', 'Thân'}
 SELF_INTRO = re.compile(f'(?<![\\w])(?:tôi|toi|mình|minh|em|tớ|tui|anh|chị|chi)[ \\t]+(?:là|la|tên|ten|tên là|ten la)[ \\t]+(?-i:({SYL}(?:[ \\t]+{SYL}){{0,3}}))(?![{LOW}\\w])', re.I)
 GREETING = re.compile(
     r'(?<![\w])(?:hi|hello|hey|dear|thanks|thank\s+you|cảm\s+ơn|cám\s+ơn|cam\s+on|gửi|gui|nhờ|nho|ask|ping|cc)[ \t]*,?[ \t]+'
@@ -180,7 +181,8 @@ CAPS_NAME = re.compile(f'(?<![\\w])([{UP}]{{1,7}}(?:[ \\t]+[{UP}]{{1,7}}){{1,4}}
 FIELD_NAME = re.compile(
     r'(?im)(?:^|[\n|;])[ \t>*_-]*(?:\*\*)?(?:họ\s+(?:và\s+)?tên|tên\s+(?:khách\s+hàng|người\s+\w+|bệnh\s+nhân|'
     r'học\s+sinh|sinh\s+viên|nhân\s+viên|chủ\s+tài\s+khoản)|người\s+(?:liên\s+hệ|đại\s+diện|nhận|gửi|bảo\s+lãnh)|'
-    r'chủ\s+tài\s+khoản|ho\s+(?:va\s+)?ten|nguoi\s+lien\s+he)(?:\*\*)?[ \t]*[:|][ \t]*(?:\*\*)?[ \t]*'
+    r'chủ\s+tài\s+khoản|ho\s+(?:va\s+)?ten|nguoi\s+lien\s+he)(?:[ \t]*/[ \t]*(?:full\s+name|name))?(?:\*\*)?[ \t]*[:|]'
+    r'[ \t]*\n?[ \t]*(?:\*\*)?[ \t]*'
     r'(?:(?:ông|bà|anh|chị|ong|ba|chi)[ \t]+)?(?-i:(' + NAME_ANY + '))')
 
 MOBILE = re.compile(r'^0(?:3[2-9]|5[25689]|7[06-9]|8[1-9]|9\d)\d{7}$')
@@ -210,6 +212,9 @@ PROVINCES = {'001', '002', '004', '006', '008', '010', '011', '012', '014', '015
              '072', '074', '075', '077', '079', '080', '082', '083', '084', '086', '087', '089', '091', '092', '093',
              '094', '095', '096'}
 GAP = r'[^\d\n]{0,25}?'
+# ID cards ("CĂN CƯỚC CÔNG DÂN ... Số / No.: 001095012345"): the number's own label is only "Số / No."
+CARD_DOC = re.compile(r'(?i)căn\s+cước|can\s+cuoc|cccd|chứng\s+minh\s+nhân\s+dân|citizen\s+identity|identity\s+card')
+CARD_NUMBER = re.compile(r'(?i)(?<![\w])(?:số|so|no\.?)[ \t]*(?:/[ \t]*no\.?)?[ \t]*:?[ \t]*(?<!\d)(\d{12})(?![\d\w])')
 CUED = [
     ('NATIONAL_ID', re.compile(r'(?:cccd|cmnd|cmtnd|căn\s+cước(?:\s+công\s+dân)?|can\s+cuoc|chứng\s+minh\s+(?:nhân\s+dân|thư)|'
                                r'số\s+định\s+danh(?:\s+cá\s+nhân)?|national\s+id(?:\s+(?:no\.?|number))?|id\s+card(?:\s+no\.?)?)'
@@ -256,6 +261,10 @@ def phones(text, prefix_rule=True):
 
 def identifiers(text):
     found = []
+    if CARD_DOC.search(text):
+        for m in CARD_NUMBER.finditer(text):
+            if m.group(1)[:3] in PROVINCES:
+                found.append(Candidate(m.start(1), m.end(1), 'NATIONAL_ID', ('rule:national-id-card',)))
     for label, pattern, detector in CUED:
         for m in pattern.finditer(text):
             value = m.group(1)
@@ -287,8 +296,8 @@ def _is_name(words):
             return words[1] not in RARE_NOT_SECOND and (len(words) >= 3 or words[1] in ('Văn', 'Thị'))
         return len(words) >= 2
     folded = [_fold(w) for w in words]
-    if folded != words:  # has diacritics but no known surname
-        return False
+    if folded != words:  # has diacritics but no known surname, unless OCR lost the surname's marks ("NGUYEN VÂN THU")
+        return _fold(first) == first and first in FOLDED_SURNAMES and first not in SHORT_FOLDED and len(words) >= 2
     if first in FOLDED_SURNAMES:
         if first in SHORT_FOLDED:
             return len(words) >= 3 and words[1] in MIDDLE
@@ -429,7 +438,8 @@ def names(text, recall=False, strict=False):
     for m in CAPS_NAME.finditer(text):
         raw = m.group(1).split()
         a = m.start(1)
-        while len(raw) > 2 and raw[0].capitalize() not in SURNAMES and raw[0].capitalize() not in FOLDED_SURNAMES:
+        while len(raw) > 2 and raw[0].rstrip('.:') in ('TK', 'STK', 'CTK', 'SĐT', 'SDT', 'MR', 'MRS', 'MS', 'DR', 'ÔNG',
+                                                         'BÀ', 'ONG', 'BA'):  # "chu TK TRAN MINH QUAN"
             a = text.index(raw[1], a + len(raw[0]))
             raw.pop(0)
         if _is_name([w.capitalize() for w in raw]):

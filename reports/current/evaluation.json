@@ -1,19 +1,19 @@
 {
- "evaluated_at_utc": "2026-12-22T09:27:05.425647+00:00",
+ "evaluated_at_utc": "2026-12-22T14:39:59.500253+00:00",
  "engine": {
-  "rules_version": "privacy-slate-rules-v4.2",
+  "rules_version": "privacy-slate-rules-v4.2.1",
   "source_hashes": {
-   "configs/rules.json": "d26c01dacb3aeebfc24d0f80cc1377fbd58ef32afcc61a2192fa9a39c9d493b0",
+   "configs/rules.json": "0611f4280d325b8fbcccb3a040dd3d83b43c3071b5ee724feeea55ffe7d63b6b",
    "configs/v3/person_denylist.json": "d10debf47536b70e3663e0ff90e2e51c56e020cc492fa346d2eb25538a19e108",
    "backend/app/nlp/detectors.py": "b8cd6e14ddf507c033414e01b63a2d6b8657952d0bd075c1f6acd0c2c6281edf",
    "backend/app/nlp/policies.py": "e0c231d2ef1682dc73cf33c4edf194bb45093abded271845b128068fe2c9fadb",
-   "backend/app/nlp/engine.py": "8f2c778e3103ab5f2b511d23f8b2ffa7fdb9373c27a2127c2321c7bbe22dec1a",
+   "backend/app/nlp/engine.py": "c2e0326bb64643ad9bbb7a92030ff1cace0464e7944c54ce039aa2183819dafe",
    "backend/app/nlp/span_resolver.py": "7649a5de35285a393e083dcb8aa181305a44d54f40c3bf231e9eb97309c685ff",
    "backend/app/nlp/postprocess.py": "d6203d636104634f402fb31fcb5bb57b8cd8fbf4b6e62a1b4dd595737f908567",
-   "backend/app/nlp/rules_vi.py": "92848501cb68bde56c41abb14b2cf78d15332d2ad6fdb052edb495869202d75e",
+   "backend/app/nlp/rules_vi.py": "5a986ffc66a0785eecc6cfe7790c81d7e596ea866f460aa2222e51817222b078",
    "backend/app/nlp/normalize.py": "9e8c81c52a58f8104c611dad7ab207442e4fd7aa4169f4d772ef96c3d2b0796c",
    "backend/app/nlp/language.py": "79ac5b105b6b4626303d0142d598b439e640173c9e72fcd09ed5009106d13cb2",
-   "backend/app/nlp/addresses.py": "3cc3eb5cfda79d64c6ba2344a8162841ab698b0193d68fb44920c576402b1825"
+   "backend/app/nlp/addresses.py": "7d94a42a3d1a18bf3bcb15f8a0cbaac6a39fe3484e01e6dbc7a32c349b462020"
   },
   "en_model_version": "ner-745f3e7a2fae",
   "vi_model_version": null
@@ -194,12 +194,12 @@
     "balanced": {
      "PERSON": {
       "tp": 181,
-      "fp": 13,
+      "fp": 10,
       "fn": 17,
       "gold": 198,
-      "precision": 0.9329896907216495,
+      "precision": 0.9476439790575916,
       "recall": 0.9141414141414141,
-      "f1": 0.923469387755102
+      "f1": 0.9305912596401028
      },
      "EMAIL": {
       "tp": 9,
@@ -256,130 +256,40 @@
       "f1": 0.967741935483871
      },
      "ADDRESS": {
-      "tp": 25,
+      "tp": 26,
       "fp": 6,
-      "fn": 15,
+      "fn": 14,
       "gold": 40,
-      "precision": 0.8064516129032258,
-      "recall": 0.625,
-      "f1": 0.704225352112676
-     },
-     "micro": {
-      "tp": 284,
-      "fp": 19,
-      "fn": 34,
-      "gold": 318,
-      "precision": 0.9372937293729373,
-      "recall": 0.8930817610062893,
-      "f1": 0.9146537842190016,
-      "ci95_f1": [
-       0.8846044045676998,
-       0.9411764705882353
-      ]
-     },
-     "not_fully_masked": 29,
-     "other_label_predictions": 0,
-     "documents": 248
-    },
-    "recall": {
-     "PERSON": {
-      "tp": 182,
-      "fp": 14,
-      "fn": 16,
-      "gold": 198,
-      "precision": 0.9285714285714286,
-      "recall": 0.9191919191919192,
-      "f1": 0.9238578680203046
-     },
-     "EMAIL": {
-      "tp": 9,
-      "fp": 0,
-      "fn": 0,
-      "gold": 9,
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1": 1.0
-     },
-     "PHONE": {
-      "tp": 37,
-      "fp": 0,
-      "fn": 0,
-      "gold": 37,
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1": 1.0
-     },
-     "NATIONAL_ID": {
-      "tp": 11,
-      "fp": 0,
-      "fn": 0,
-      "gold": 11,
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1": 1.0
-     },
-     "TAX_ID": {
-      "tp": 3,
-      "fp": 0,
-      "fn": 1,
-      "gold": 4,
-      "precision": 1.0,
-      "recall": 0.75,
-      "f1": 0.8571428571428571
-     },
-     "PASSPORT": {
-      "tp": 3,
-      "fp": 0,
-      "fn": 0,
-      "gold": 3,
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1": 1.0
-     },
-     "BANK_ACCOUNT": {
-      "tp": 15,
-      "fp": 0,
-      "fn": 1,
-      "gold": 16,
-      "precision": 1.0,
-      "recall": 0.9375,
-      "f1": 0.967741935483871
-     },
-     "ADDRESS": {
-      "tp": 25,
-      "fp": 6,
-      "fn": 15,
-      "gold": 40,
-      "precision": 0.8064516129032258,
-      "recall": 0.625,
-      "f1": 0.704225352112676
+      "precision": 0.8125,
+      "recall": 0.65,
+      "f1": 0.7222222222222222
      },
      "micro": {
       "tp": 285,
-      "fp": 20,
+      "fp": 16,
       "fn": 33,
       "gold": 318,
-      "precision": 0.9344262295081968,
+      "precision": 0.946843853820598,
       "recall": 0.8962264150943396,
-      "f1": 0.9149277688603531,
+      "f1": 0.9208400646203554,
       "ci95_f1": [
-       0.885521242963991,
-       0.9419162689951602
+       0.8909945224491002,
+       0.9462413594470046
       ]
      },
      "not_fully_masked": 28,
      "other_label_predictions": 0,
      "documents": 248
     },
-    "precision": {
+    "recall": {
      "PERSON": {
-      "tp": 171,
-      "fp": 12,
-      "fn": 27,
+      "tp": 182,
+      "fp": 11,
+      "fn": 16,
       "gold": 198,
-      "precision": 0.9344262295081968,
-      "recall": 0.8636363636363636,
-      "f1": 0.8976377952755905
+      "precision": 0.9430051813471503,
+      "recall": 0.9191919191919192,
+      "f1": 0.9309462915601023
      },
      "EMAIL": {
       "tp": 9,
@@ -436,28 +346,118 @@
       "f1": 0.967741935483871
      },
      "ADDRESS": {
-      "tp": 25,
+      "tp": 26,
       "fp": 6,
-      "fn": 15,
+      "fn": 14,
       "gold": 40,
-      "precision": 0.8064516129032258,
-      "recall": 0.625,
-      "f1": 0.704225352112676
+      "precision": 0.8125,
+      "recall": 0.65,
+      "f1": 0.7222222222222222
      },
      "micro": {
-      "tp": 274,
-      "fp": 18,
-      "fn": 44,
+      "tp": 286,
+      "fp": 17,
+      "fn": 32,
       "gold": 318,
-      "precision": 0.9383561643835616,
-      "recall": 0.8616352201257862,
-      "f1": 0.898360655737705,
+      "precision": 0.9438943894389439,
+      "recall": 0.89937106918239,
+      "f1": 0.9210950080515298,
       "ci95_f1": [
-       0.8629909268955595,
-       0.9282226329596946
+       0.891696325850529,
+       0.946314528723988
       ]
      },
-     "not_fully_masked": 39,
+     "not_fully_masked": 27,
+     "other_label_predictions": 0,
+     "documents": 248
+    },
+    "precision": {
+     "PERSON": {
+      "tp": 171,
+      "fp": 9,
+      "fn": 27,
+      "gold": 198,
+      "precision": 0.95,
+      "recall": 0.8636363636363636,
+      "f1": 0.9047619047619048
+     },
+     "EMAIL": {
+      "tp": 9,
+      "fp": 0,
+      "fn": 0,
+      "gold": 9,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "PHONE": {
+      "tp": 37,
+      "fp": 0,
+      "fn": 0,
+      "gold": 37,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "NATIONAL_ID": {
+      "tp": 11,
+      "fp": 0,
+      "fn": 0,
+      "gold": 11,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "TAX_ID": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 1,
+      "gold": 4,
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.8571428571428571
+     },
+     "PASSPORT": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "gold": 3,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "BANK_ACCOUNT": {
+      "tp": 15,
+      "fp": 0,
+      "fn": 1,
+      "gold": 16,
+      "precision": 1.0,
+      "recall": 0.9375,
+      "f1": 0.967741935483871
+     },
+     "ADDRESS": {
+      "tp": 26,
+      "fp": 6,
+      "fn": 14,
+      "gold": 40,
+      "precision": 0.8125,
+      "recall": 0.65,
+      "f1": 0.7222222222222222
+     },
+     "micro": {
+      "tp": 275,
+      "fp": 15,
+      "fn": 43,
+      "gold": 318,
+      "precision": 0.9482758620689655,
+      "recall": 0.8647798742138365,
+      "f1": 0.9046052631578947,
+      "ci95_f1": [
+       0.8697244601747932,
+       0.9326767676767677
+      ]
+     },
+     "not_fully_masked": 38,
      "other_label_predictions": 0,
      "documents": 248
     }
@@ -1366,13 +1366,6 @@
    "dataset": "vi_test_v3",
    "kind": "false_alarm",
    "label": "PERSON",
-   "value": "LÝ LỊCH",
-   "context": "SƠ YẾU LÝ LỊCH Họ tên: Bùi Minh Châu   Giới tính: Nữ E"
-  },
-  {
-   "dataset": "vi_test_v3",
-   "kind": "false_alarm",
-   "label": "PERSON",
    "value": "Bùi Minh Châu   Giới",
    "context": "SƠ YẾU LÝ LỊCH Họ tên: Bùi Minh Châu   Giới tính: Nữ Email: chau.bui.work@outlook.c"
   },
@@ -1382,13 +1375,6 @@
    "label": "PERSON",
    "value": "Nguyễn Hoàng Bảo Anh",
    "context": "Danh sách học sinh đạt giải: Nguyễn Hoàng Bảo Anh (lớp 8A), Tô Minh Khang (lớp 9B), Hà Ph"
-  },
-  {
-   "dataset": "vi_test_v3",
-   "kind": "false_alarm",
-   "label": "PERSON",
-   "value": "ĐỒNG THUÊ NHÀ",
-   "context": "HỢP ĐỒNG THUÊ NHÀ Bên cho thuê (Bên A): Ông Lương Văn Địn"
   },
   {
    "dataset": "vi_test_v3",
@@ -1452,13 +1438,6 @@
    "label": "ADDRESS",
    "value": "42/7 Lê Văn Sỹ, phường 13, quận Phú Nhuận",
    "context": "Hàng xóm nhà em ở 42/7 Lê Văn Sỹ, phường 13, quận Phú Nhuận cần tìm người trông trẻ buổi chiều."
-  },
-  {
-   "dataset": "vi_test_v3",
-   "kind": "false_alarm",
-   "label": "PERSON",
-   "value": "AN PHƯỜNG BẾN THÀNH",
-   "context": "CÔNG AN PHƯỜNG BẾN THÀNH Mời công dân Hồ Thanh Phong, sinh năm 1"
   },
   {
    "dataset": "vi_test_v3",
@@ -1585,13 +1564,6 @@
    "label": "ADDRESS",
    "value": "Hội trường A, số 1 Đại Cồ Việt, Hai Bà Trưng, Hà Nội",
    "context": "68: buổi sinh hoạt công dân diễn ra tại Hội trường A, số 1 Đại Cồ Việt, Hai Bà Trưng, Hà Nội."
-  },
-  {
-   "dataset": "vi_test_v3",
-   "kind": "missed",
-   "label": "ADDRESS",
-   "value": "xã A Ngo, huyện Đakrông, Quảng Trị",
-   "context": "45 Họ và tên: A Lăng Thị Hiền Quê quán: xã A Ngo, huyện Đakrông, Quảng Trị"
   },
   {
    "dataset": "vi_test_v3",

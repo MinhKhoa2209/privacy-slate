@@ -87,7 +87,8 @@ ROLE_PREFIX = {'ask', 'driver', 'coach', 'customer', 'student', 'patient', 'recr
                'cảm', 'gửi', 'chào', 'kính'}
 NOT_PERSON_VALUES = {'CV', 'Kindly', 'Danh', 'Luật', 'Cô', 'Thầy', 'Quý', 'HR', 'QA', 'PR', 'CEO', 'CTO', 'COO', 'CFO', 'PIC',
                      'Sếp', 'Team', 'Admin', 'IT', 'AI', 'Dev', 'Sales', 'Marketing', 'Finance', 'Legal', 'Design', 'Zalo',
-                     'Grab', 'Shopee', 'Momo', 'MoMo', 'Lazada', 'Tiki', 'Gmail', 'Slack', 'Jira', 'Figma', 'Google', 'Facebook'}
+                     'Grab', 'Shopee', 'Momo', 'MoMo', 'Lazada', 'Tiki', 'Gmail', 'Slack', 'Jira', 'Figma', 'Google', 'Facebook',
+                     'Best', 'Regards', 'Cheers', 'Sincerely', 'Thanks'}
 
 
 def person_cleanup(text, spans):

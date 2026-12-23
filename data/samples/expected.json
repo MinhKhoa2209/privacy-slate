@@ -1,0 +1,486 @@
+{
+ "engine": "privacy-slate-rules-v4.2.1",
+ "sensitivity": "balanced",
+ "note": "Kết quả thực tế của engine, đã đọc lại bằng tay; mọi thông tin trong các tệp mẫu đều là giả.",
+ "files": {
+  "docx/01_hop_dong_lao_dong.docx": {
+   "warnings": [],
+   "expected": [
+    {
+     "label": "PERSON",
+     "text": "Nguyễn Hữu Phước"
+    },
+    {
+     "label": "NATIONAL_ID",
+     "text": "001094021876"
+    },
+    {
+     "label": "ADDRESS",
+     "text": "số 18 ngõ 102 Trường Chinh, phường Phương Mai, quận Đống Đa, Hà Nội"
+    },
+    {
+     "label": "PHONE",
+     "text": "0868 214 397"
+    },
+    {
+     "label": "EMAIL",
+     "text": "phuoc.nh@gmail.com"
+    },
+    {
+     "label": "BANK_ACCOUNT",
+     "text": "19036688992011"
+    },
+    {
+     "label": "TAX_ID",
+     "text": "8023456719"
+    },
+    {
+     "label": "PERSON",
+     "text": "Lâm Ngọc Trâm"
+    },
+    {
+     "label": "PERSON",
+     "text": "Nguyễn Hữu Phước"
+    },
+    {
+     "label": "EMAIL",
+     "text": "hr@anphatgroup.vn"
+    },
+    {
+     "label": "PHONE",
+     "text": "028 3930 1188"
+    }
+   ],
+   "export": "OK"
+  },
+  "docx/02_co_track_changes.docx": {
+   "warnings": [],
+   "expected": [
+    {
+     "label": "PERSON",
+     "text": "Nguyễn Hữu Phước"
+    },
+    {
+     "label": "NATIONAL_ID",
+     "text": "001094021876"
+    },
+    {
+     "label": "ADDRESS",
+     "text": "số 18 ngõ 102 Trường Chinh, phường Phương Mai, quận Đống Đa, Hà Nội"
+    },
+    {
+     "label": "PHONE",
+     "text": "0868 214 397"
+    },
+    {
+     "label": "EMAIL",
+     "text": "phuoc.nh@gmail.com"
+    },
+    {
+     "label": "BANK_ACCOUNT",
+     "text": "19036688992011"
+    },
+    {
+     "label": "TAX_ID",
+     "text": "8023456719"
+    },
+    {
+     "label": "PERSON",
+     "text": "Lâm Ngọc Trâm"
+    },
+    {
+     "label": "PERSON",
+     "text": "Nguyễn Hữu Phước"
+    },
+    {
+     "label": "EMAIL",
+     "text": "hr@anphatgroup.vn"
+    },
+    {
+     "label": "PHONE",
+     "text": "028 3930 1188"
+    }
+   ],
+   "export": "TRACKED_CHANGES"
+  },
+  "pdf/01_thu_moi_co_lop_chu.pdf": {
+   "warnings": [],
+   "expected": [
+    {
+     "label": "PERSON",
+     "text": "Lý Gia Hân"
+    },
+    {
+     "label": "EMAIL",
+     "text": "giahan.ly@outlook.com"
+    },
+    {
+     "label": "PHONE",
+     "text": "0397 552 016"
+    },
+    {
+     "label": "ADDRESS",
+     "text": "Tầng 5, 72 Nguyễn Văn Linh, phường Hải Châu, quận Hải Châu, Đà Nẵng"
+    },
+    {
+     "label": "PERSON",
+     "text": "Trịnh Minh Đức"
+    },
+    {
+     "label": "NATIONAL_ID",
+     "text": "048196003341"
+    },
+    {
+     "label": "PASSPORT",
+     "text": "N2219837"
+    },
+    {
+     "label": "PERSON",
+     "text": "Võ Thu Hà"
+    },
+    {
+     "label": "PHONE",
+     "text": "0236 3888 999"
+    }
+   ],
+   "export": "OK"
+  },
+  "pdf/02_the_can_cuoc_gia_scan_xoay.pdf": {
+   "warnings": [
+    "OCR_USED"
+   ],
+   "expected": [
+    {
+     "label": "NATIONAL_ID",
+     "text": "001095012345"
+    },
+    {
+     "label": "PERSON",
+     "text": "NGUYEN VAN THỬ"
+    },
+    {
+     "label": "ADDRESS",
+     "text": "Số 12 ngõ 34 Kim Mã, Ba Đình, Hà Nội"
+    }
+   ],
+   "export": "EXPORT_INCOMPLETE"
+  },
+  "pdf/03_thu_moi_ban_scan.pdf": {
+   "warnings": [
+    "OCR_USED"
+   ],
+   "expected": [
+    {
+     "label": "PERSON",
+     "text": "Lý Gia Hân"
+    },
+    {
+     "label": "EMAIL",
+     "text": "giahan.ly@outlook.com"
+    },
+    {
+     "label": "PHONE",
+     "text": "0397 552 016"
+    },
+    {
+     "label": "PERSON",
+     "text": "Duong"
+    },
+    {
+     "label": "ADDRESS",
+     "text": "Tầng 5, 72 Nguyễn Văn Linh, phường Hải Châu, quận Hải Châu, Đà Nẵng"
+    },
+    {
+     "label": "PERSON",
+     "text": "Trịnh Minh Đức"
+    },
+    {
+     "label": "NATIONAL_ID",
+     "text": "048196003341"
+    },
+    {
+     "label": "PASSPORT",
+     "text": "N2219837"
+    },
+    {
+     "label": "PERSON",
+     "text": "Võ Thu Hà"
+    },
+    {
+     "label": "PHONE",
+     "text": "0236 3888 999"
+    }
+   ],
+   "export": "EXPORT_INCOMPLETE"
+  },
+  "txt/01_bieu_mau_vi.txt": {
+   "warnings": [],
+   "expected": [
+    {
+     "label": "PERSON",
+     "text": "Trần Thị Mỹ Duyên"
+    },
+    {
+     "label": "NATIONAL_ID",
+     "text": "079196004215"
+    },
+    {
+     "label": "TAX_ID",
+     "text": "8312456790"
+    },
+    {
+     "label": "PHONE",
+     "text": "0903 418 552"
+    },
+    {
+     "label": "EMAIL",
+     "text": "duyen.tran96@gmail.com"
+    },
+    {
+     "label": "ADDRESS",
+     "text": "số 27 ngõ 81 Lạc Long Quân, phường Nghĩa Đô, quận Cầu Giấy, Hà Nội"
+    },
+    {
+     "label": "BANK_ACCOUNT",
+     "text": "0451000398127"
+    },
+    {
+     "label": "PERSON",
+     "text": "Phạm Quốc Bảo"
+    }
+   ],
+   "export": null
+  },
+  "txt/02_tin_nhan_nhom.txt": {
+   "warnings": [],
+   "expected": [
+    {
+     "label": "PERSON",
+     "text": "Ngọc Lan"
+    },
+    {
+     "label": "PERSON",
+     "text": "Bảo Long"
+    },
+    {
+     "label": "PERSON",
+     "text": "Minh Thư"
+    },
+    {
+     "label": "PERSON",
+     "text": "hoàng"
+    },
+    {
+     "label": "PERSON",
+     "text": "Ngọc Lan"
+    },
+    {
+     "label": "PERSON",
+     "text": "Quyên"
+    },
+    {
+     "label": "PERSON",
+     "text": "Dũng"
+    },
+    {
+     "label": "PERSON",
+     "text": "Hiếu"
+    },
+    {
+     "label": "PERSON",
+     "text": "Quyên"
+    },
+    {
+     "label": "PERSON",
+     "text": "An"
+    },
+    {
+     "label": "PHONE",
+     "text": "0912 556 104"
+    },
+    {
+     "label": "PHONE",
+     "text": "1900 6750"
+    }
+   ],
+   "export": null
+  },
+  "txt/03_email_tron_viet_anh.txt": {
+   "warnings": [],
+   "expected": [
+    {
+     "label": "PERSON",
+     "text": "Daniel"
+    },
+    {
+     "label": "PERSON",
+     "text": "Lê Hoàng Yến"
+    },
+    {
+     "label": "EMAIL",
+     "text": "yen.le@saigontech.vn"
+    },
+    {
+     "label": "PHONE",
+     "text": "+84 28 3822 9145"
+    },
+    {
+     "label": "ADDRESS",
+     "text": "Dreamplex, 21 Nguyen Trung Ngan, Ben Nghe Ward, District 1, HCMC"
+    },
+    {
+     "label": "PERSON",
+     "text": "Oliver"
+    },
+    {
+     "label": "PERSON",
+     "text": "Minh Khang"
+    },
+    {
+     "label": "PERSON",
+     "text": "Sarah"
+    },
+    {
+     "label": "PERSON",
+     "text": "Tuấn"
+    },
+    {
+     "label": "PERSON",
+     "text": "Daniel"
+    },
+    {
+     "label": "PERSON",
+     "text": "Ngọc Hân"
+    }
+   ],
+   "export": null
+  },
+  "txt/04_english_contact.txt": {
+   "warnings": [],
+   "expected": [
+    {
+     "label": "PERSON",
+     "text": "Margaret Ellison"
+    },
+    {
+     "label": "PHONE",
+     "text": "(415) 555-0172"
+    },
+    {
+     "label": "EMAIL",
+     "text": "m.ellison@northwind-mail.com"
+    },
+    {
+     "label": "PERSON",
+     "text": "Thomas Reed"
+    },
+    {
+     "label": "PERSON",
+     "text": "Margaret"
+    },
+    {
+     "label": "PERSON",
+     "text": "Thomas"
+    }
+   ],
+   "export": null
+  },
+  "txt/05_hop_dong_thue_nha.txt": {
+   "warnings": [],
+   "expected": [
+    {
+     "label": "PERSON",
+     "text": "Đoàn Văn Lực"
+    },
+    {
+     "label": "NATIONAL_ID",
+     "text": "036078001239"
+    },
+    {
+     "label": "ADDRESS",
+     "text": "số 22 đường Lê Hồng Phong, phường Vị Hoàng, thành phố Nam Định"
+    },
+    {
+     "label": "PHONE",
+     "text": "0228 384 6612"
+    },
+    {
+     "label": "PERSON",
+     "text": "Hà Thị Thu Trang"
+    },
+    {
+     "label": "NATIONAL_ID",
+     "text": "034185007781"
+    },
+    {
+     "label": "PASSPORT",
+     "text": "C3345127"
+    },
+    {
+     "label": "BANK_ACCOUNT",
+     "text": "0451000287765"
+    },
+    {
+     "label": "PERSON",
+     "text": "Đoàn Văn Lực"
+    }
+   ],
+   "export": null
+  },
+  "txt/06_khong_co_thong_tin.txt": {
+   "warnings": [],
+   "expected": [],
+   "export": null
+  },
+  "txt/07_unicode_to_hop_nfd.txt": {
+   "warnings": [],
+   "expected": [
+    {
+     "label": "PERSON",
+     "text": "Nguyễn Thị Hồng Nhung"
+    },
+    {
+     "label": "PHONE",
+     "text": "0935 772 418"
+    }
+   ],
+   "export": null
+  },
+  "txt/08_khong_dau.txt": {
+   "warnings": [],
+   "expected": [
+    {
+     "label": "PERSON",
+     "text": "Nguyen Van Thanh"
+    },
+    {
+     "label": "PHONE",
+     "text": "0987 221 346"
+    },
+    {
+     "label": "ADDRESS",
+     "text": "so 9 ngo 112 Tran Duy Hung, Cau Giay, Ha Noi"
+    },
+    {
+     "label": "PERSON",
+     "text": "Thanh"
+    }
+   ],
+   "export": null
+  },
+  "txt/09_utf16.txt": {
+   "warnings": [],
+   "expected": [
+    {
+     "label": "PERSON",
+     "text": "Vũ Minh Châu"
+    },
+    {
+     "label": "PHONE",
+     "text": "0977 304 512"
+    }
+   ],
+   "export": null
+  }
+ }
+}

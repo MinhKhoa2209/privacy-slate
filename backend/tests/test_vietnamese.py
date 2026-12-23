@@ -152,3 +152,10 @@ def test_wifi_password_is_not_a_phone_and_account_cue_is_a_bank_account():
 def test_address_with_building_name_and_trailing_words_trimmed():
     text = 'Hẹn ở Saigon Hub, 12 Pasteur, Bến Nghé, Quận 1 lúc 3h nhé.'
     assert [x for x in found(text) if x[0] == 'ADDRESS'] == [('ADDRESS', 'Saigon Hub, 12 Pasteur, Bến Nghé, Quận 1')]
+
+
+def test_id_card_layout_from_ocr():
+    text = ('CĂN CƯỚC CÔNG DÂN\nSố / No.: 001095012345\nHọ và tên / Full name:\nNGUYEN VÂN THỬ\n'
+            'Giới tính / Sex: Nam Quốc tịch: Việt Nam\nNơi thường trú / Place of residence:\nSố 5 ngõ 7 Kim Mã, Ba Đình, Hà Nội')
+    assert found(text) == [('NATIONAL_ID', '001095012345'), ('PERSON', 'NGUYEN VÂN THỬ'),
+                           ('ADDRESS', 'Số 5 ngõ 7 Kim Mã, Ba Đình, Hà Nội')]
