@@ -2,7 +2,8 @@
 
   1. NFC copy of the text; every span is mapped back to the original offsets.
   2. Self-trained NER, on pieces of at most CHUNK characters.
-  3. Boundary repair ("email:a@b.com" -> "a@b.com") and removal of sign-off words read as names.
+  3. Dates right after "date of birth" or "born on"; boundary repair ("email:a@b.com" -> "a@b.com");
+     removal of sign-off words read as names.
   4. "recall" (Catch more in the app) adds context rules the model can miss.
 Overlaps are resolved afterwards by span_resolver.
 """
@@ -17,22 +18,23 @@ from .language import non_english_share
 from .normalize import normalize
 from .policies import guarded_rules
 from . import postprocess
+from .postprocess import overlaps_any
 
 ROOT = Path(__file__).resolve().parents[3]
 CONFIG = json.loads((ROOT/'configs/rules.json').read_text(encoding='utf-8'))
 VERSION = CONFIG['version']
 SERVED = tuple(CONFIG['supported_types'])
 SENSITIVITY = ('balanced', 'recall')
-RECALL_STEPS = ['phone_rules_v3', 'field_cues', 'propagate_names']
+RECALL_STEPS = ['typed_numbers', 'phone_rules_v3', 'propagate_names']
 CHUNK = 10_000  # the model was trained and evaluated on documents up to this size
 NON_ENGLISH_WARNING_SHARE = 0.1
 NOT_NAMES = {'Best', 'Regards', 'Cheers', 'Sincerely', 'Thanks', 'Team', 'HR', 'Admin', 'CEO', 'CTO', 'CFO', 'COO'}
 
 
 def add_recall_rules(text, spans):
-    """Rules that find more at the cost of more false alarms: e-mails, cued phones, name fields, repeated names."""
-    spans = spans + [c for c in guarded_rules(text) if c.label == 'EMAIL']
-    return postprocess.apply(text, spans, RECALL_STEPS)
+    """Rules that find more at the cost of more false alarms: e-mails, cued numbers and dates, repeated names."""
+    spans = spans + [c for c in guarded_rules(text) if c.label == 'EMAIL' and not overlaps_any(c, spans)]
+    return [c for c in postprocess.apply(text, spans, RECALL_STEPS) if c.label in SERVED]
 
 
 def repair_boundaries(text, spans):
@@ -87,6 +89,8 @@ def analyze(text, nlp, sensitivity='balanced'):
         raise ValueError('Unknown sensitivity.')
     norm = normalize(text)
     spans = _ner(nlp, norm.text)
+    if 'DATE_OF_BIRTH' in SERVED:
+        spans = postprocess.birth_dates(norm.text, spans)
     if sensitivity == 'recall':
         spans = add_recall_rules(norm.text, spans)
     spans = drop_sign_offs(norm.text, repair_boundaries(norm.text, spans))

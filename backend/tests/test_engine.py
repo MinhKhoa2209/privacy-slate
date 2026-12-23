@@ -37,6 +37,13 @@ def test_decomposed_accents_keep_original_offsets():
     assert len(normalize(text).text) == len(text) - 2
 
 
+def test_birth_date_after_its_cue_is_found_in_both_modes():
+    text = 'Ann Lee was born on March 14, 1990 and hired on March 1, 2020.'
+    for mode in engine.SENSITIVITY:
+        found = engine.analyze(text, model(('Ann Lee', 'PERSON')), mode)
+        assert [text[s.start:s.end] for s in found if s.label == 'DATE_OF_BIRTH'] == ['March 14, 1990']
+
+
 def test_types_the_app_does_not_serve_are_ignored():
     text = 'Ann Lee, 2026-12-01'
     assert [s.label for s in engine.analyze(text, model(('Ann Lee', 'PERSON'), ('2026-12-01', 'DATE')))] == ['PERSON']
@@ -99,7 +106,7 @@ def registry():
     return r
 
 
-@pytest.mark.parametrize('name', ['txt/01_customer_form.txt', 'txt/03_support_email.txt', 'txt/05_nothing_sensitive.txt',
+@pytest.mark.parametrize('name', ['txt/01_customer_form.txt', 'txt/02_team_chat.txt', 'txt/04_rental_agreement.txt', 'txt/03_support_email.txt', 'txt/05_nothing_sensitive.txt',
                                   'txt/06_combining_accents.txt', 'txt/07_utf16.txt', 'txt/08_not_english.txt',
                                   'docx/01_employment_contract.docx', 'docx/02_tracked_changes.docx', 'pdf/01_invoice_text_layer.pdf'])
 def test_real_model_on_sample_files(registry, name):

@@ -1,0 +1,344 @@
+{
+  "dataset": "validation v5",
+  "documents": 2996,
+  "model_version": "ner-dc8a91bbf473",
+  "served_labels": [
+    "PERSON",
+    "EMAIL",
+    "PHONE",
+    "ADDRESS",
+    "DATE_OF_BIRTH",
+    "GOV_ID",
+    "CREDIT_CARD",
+    "BANK_ACCOUNT",
+    "IP_ADDRESS"
+  ],
+  "nine_labels": {
+    "PERSON": {
+      "tp": 1874,
+      "fp": 47,
+      "fn": 54,
+      "gold": 1928,
+      "precision": 0.9755335762623634,
+      "recall": 0.9719917012448133,
+      "f1": 0.9737594180306574
+    },
+    "EMAIL": {
+      "tp": 1527,
+      "fp": 5,
+      "fn": 2,
+      "gold": 1529,
+      "precision": 0.9967362924281984,
+      "recall": 0.9986919555264879,
+      "f1": 0.9977131656321464
+    },
+    "PHONE": {
+      "tp": 1015,
+      "fp": 7,
+      "fn": 2,
+      "gold": 1017,
+      "precision": 0.9931506849315068,
+      "recall": 0.9980334316617503,
+      "f1": 0.9955860716037274
+    },
+    "ADDRESS": {
+      "tp": 689,
+      "fp": 13,
+      "fn": 21,
+      "gold": 710,
+      "precision": 0.9814814814814815,
+      "recall": 0.9704225352112676,
+      "f1": 0.9759206798866855
+    },
+    "DATE_OF_BIRTH": {
+      "tp": 369,
+      "fp": 1,
+      "fn": 4,
+      "gold": 373,
+      "precision": 0.9972972972972973,
+      "recall": 0.9892761394101877,
+      "f1": 0.9932705248990579
+    },
+    "GOV_ID": {
+      "tp": 342,
+      "fp": 23,
+      "fn": 15,
+      "gold": 357,
+      "precision": 0.936986301369863,
+      "recall": 0.957983193277311,
+      "f1": 0.9473684210526315
+    },
+    "CREDIT_CARD": {
+      "tp": 267,
+      "fp": 0,
+      "fn": 2,
+      "gold": 269,
+      "precision": 1.0,
+      "recall": 0.9925650557620818,
+      "f1": 0.996268656716418
+    },
+    "BANK_ACCOUNT": {
+      "tp": 469,
+      "fp": 16,
+      "fn": 20,
+      "gold": 489,
+      "precision": 0.9670103092783505,
+      "recall": 0.9591002044989775,
+      "f1": 0.9630390143737166
+    },
+    "IP_ADDRESS": {
+      "tp": 434,
+      "fp": 7,
+      "fn": 6,
+      "gold": 440,
+      "precision": 0.9841269841269841,
+      "recall": 0.9863636363636363,
+      "f1": 0.985244040862656
+    },
+    "micro": {
+      "tp": 6986,
+      "fp": 119,
+      "fn": 126,
+      "gold": 7112,
+      "precision": 0.9832512315270936,
+      "recall": 0.9822834645669292,
+      "f1": 0.982767109798129
+    },
+    "not_fully_masked": 107,
+    "other_label_predictions": 0
+  },
+  "old_labels": {
+    "v3_model": {
+      "PERSON": {
+        "tp": 1870,
+        "fp": 51,
+        "fn": 58,
+        "gold": 1928,
+        "precision": 0.9734513274336283,
+        "recall": 0.9699170124481328,
+        "f1": 0.9716809560924916
+      },
+      "EMAIL": {
+        "tp": 1527,
+        "fp": 6,
+        "fn": 2,
+        "gold": 1529,
+        "precision": 0.9960861056751468,
+        "recall": 0.9986919555264879,
+        "f1": 0.9973873285434357
+      },
+      "PHONE": {
+        "tp": 1013,
+        "fp": 7,
+        "fn": 4,
+        "gold": 1017,
+        "precision": 0.9931372549019608,
+        "recall": 0.9960668633235005,
+        "f1": 0.9945999018163967
+      },
+      "micro": {
+        "tp": 4410,
+        "fp": 64,
+        "fn": 64,
+        "gold": 4474,
+        "precision": 0.9856951274027715,
+        "recall": 0.9856951274027715,
+        "f1": 0.9856951274027715
+      },
+      "not_fully_masked": 59,
+      "other_label_predictions": 0
+    },
+    "v5_model": {
+      "PERSON": {
+        "tp": 1874,
+        "fp": 47,
+        "fn": 54,
+        "gold": 1928,
+        "precision": 0.9755335762623634,
+        "recall": 0.9719917012448133,
+        "f1": 0.9737594180306574
+      },
+      "EMAIL": {
+        "tp": 1527,
+        "fp": 5,
+        "fn": 2,
+        "gold": 1529,
+        "precision": 0.9967362924281984,
+        "recall": 0.9986919555264879,
+        "f1": 0.9977131656321464
+      },
+      "PHONE": {
+        "tp": 1015,
+        "fp": 7,
+        "fn": 2,
+        "gold": 1017,
+        "precision": 0.9931506849315068,
+        "recall": 0.9980334316617503,
+        "f1": 0.9955860716037274
+      },
+      "micro": {
+        "tp": 4416,
+        "fp": 59,
+        "fn": 58,
+        "gold": 4474,
+        "precision": 0.9868156424581006,
+        "recall": 0.9870362092087618,
+        "f1": 0.9869259135098893
+      },
+      "not_fully_masked": 50,
+      "other_label_predictions": 2630
+    }
+  },
+  "experiments": {
+    "experiments": {
+      "N1": {
+        "spec": {
+          "arch": "tok2vec",
+          "width": 96,
+          "depth": 4,
+          "rows": [
+            5000,
+            1000,
+            2500,
+            2500
+          ],
+          "hidden": 64,
+          "vectors": true,
+          "schedule": "warmup_linear",
+          "factory": "ner",
+          "dropout": 0.2,
+          "max_steps": 10000,
+          "eval_frequency": 1000,
+          "patience": 3000,
+          "contrast": false
+        },
+        "seeds": [
+          42,
+          43
+        ],
+        "per_seed_f1": [
+          0.9791959516446443,
+          0.9785859720564488
+        ],
+        "f1_mean": 0.9788909618505466,
+        "f1_std": 0.00043132070319843737,
+        "per_label_f1_mean": {
+          "PERSON": 0.9655810128006601,
+          "EMAIL": 0.996571455135599,
+          "PHONE": 0.9929023443118079,
+          "ADDRESS": 0.9759036144578314,
+          "DATE_OF_BIRTH": 0.9899526614052276,
+          "GOV_ID": 0.9356642098180055,
+          "CREDIT_CARD": 0.996268656716418,
+          "BANK_ACCOUNT": 0.9572744842083849,
+          "IP_ADDRESS": 0.9870285869888864
+        }
+      },
+      "N2": {
+        "spec": {
+          "arch": "tok2vec",
+          "width": 96,
+          "depth": 4,
+          "rows": [
+            5000,
+            1000,
+            2500,
+            2500
+          ],
+          "hidden": 64,
+          "vectors": true,
+          "schedule": "warmup_linear",
+          "factory": "ner",
+          "dropout": 0.2,
+          "max_steps": 10000,
+          "eval_frequency": 1000,
+          "patience": 3000,
+          "contrast": true
+        },
+        "seeds": [
+          42,
+          43
+        ],
+        "per_seed_f1": [
+          0.9778962879797909,
+          0.9771817735027732
+        ],
+        "f1_mean": 0.9775390307412821,
+        "f1_std": 0.0005052380319551377,
+        "per_label_f1_mean": {
+          "PERSON": 0.9656071329192941,
+          "EMAIL": 0.9970596773436133,
+          "PHONE": 0.9902257751345401,
+          "ADDRESS": 0.9726862268396177,
+          "DATE_OF_BIRTH": 0.9906040268456375,
+          "GOV_ID": 0.9374130737134909,
+          "CREDIT_CARD": 0.996268656716418,
+          "BANK_ACCOUNT": 0.9527965762233045,
+          "IP_ADDRESS": 0.9780778807143489
+        }
+      },
+      "N3": {
+        "spec": {
+          "arch": "tok2vec",
+          "width": 96,
+          "depth": 4,
+          "rows": [
+            5000,
+            1000,
+            2500,
+            2500
+          ],
+          "hidden": 64,
+          "vectors": true,
+          "schedule": "warmup_linear",
+          "factory": "ner",
+          "dropout": 0.2,
+          "max_steps": 20000,
+          "eval_frequency": 1000,
+          "patience": 3000,
+          "contrast": false
+        },
+        "seeds": [
+          42,
+          43
+        ],
+        "per_seed_f1": [
+          0.982767109798129,
+          0.9824314827828531
+        ],
+        "f1_mean": 0.982599296290491,
+        "f1_std": 0.0002373241384509875,
+        "per_label_f1_mean": {
+          "PERSON": 0.9743116862114936,
+          "EMAIL": 0.9972236631557205,
+          "PHONE": 0.9958303272640816,
+          "ADDRESS": 0.9769752230050012,
+          "DATE_OF_BIRTH": 0.9932705248990579,
+          "GOV_ID": 0.9473684210526315,
+          "CREDIT_CARD": 0.996268656716418,
+          "BANK_ACCOUNT": 0.9573674003009385,
+          "IP_ADDRESS": 0.9858500114019826
+        }
+      }
+    },
+    "decisions": [
+      {
+        "change": "contrast_labels",
+        "baseline": "N1",
+        "candidate": "N2",
+        "f1_gain": -0.0013519311092644593,
+        "kept": false
+      },
+      {
+        "change": "longer_training",
+        "baseline": "N1",
+        "candidate": "N3",
+        "f1_gain": 0.0037083344399444496,
+        "kept": true
+      }
+    ],
+    "best": "N3",
+    "best_run": "artifacts/v5/runs/N3/seed42",
+    "finished": true
+  }
+}

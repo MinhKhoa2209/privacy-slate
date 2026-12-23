@@ -1,26 +1,246 @@
 {
- "evaluated_at_utc": "2026-12-23T13:55:30.641253+00:00",
+ "evaluated_at_utc": "2026-12-23T21:31:01.320161+00:00",
  "engine": {
-  "rules_version": "privacy-slate-rules-v5.0",
+  "rules_version": "privacy-slate-rules-v5.1",
   "source_hashes": {
-   "configs/rules.json": "cf35b233f4849640c5b0c81bfdedf4e3b704f50095bf5c213fcad4f34564ff06",
+   "configs/rules.json": "6f0b8cdf625325201044071d2c2a027c8456cd2ae4f0ba89b1661408ad9cbe41",
    "backend/app/nlp/detectors.py": "e261484b0f88b36c69e7594c943265f70eca629b581d8c67fa1453e0a178766b",
    "backend/app/nlp/entities.py": "b69ad4c10fb6462edf340e10357bd20db94610b3cf540d3f871426843dd568f8",
    "backend/app/nlp/policies.py": "9a3bfde5798f8ffeba4f779c4bfde64f21b753f4ccc123770177a83f4bce0aef",
-   "backend/app/nlp/engine.py": "d21be6ff39befa38425d266869375abd9dd2f0b8ac9354740abca96bfc97d853",
+   "backend/app/nlp/engine.py": "51bc7f5de9858b794b3a0fa025f89e576b73a35e2c6f92938249766c9b345467",
    "backend/app/nlp/span_resolver.py": "3e33153eb6508a622570c8ca323737866a01cfe204b9acabdebd492344358e66",
-   "backend/app/nlp/postprocess.py": "7003374e03f7a5978f4fb72c225c838a8df266b7448ac70518fe4c3862fa2256",
+   "backend/app/nlp/postprocess.py": "083e60000c01367b54e841b446d045810da796233976477abf88135d6cebe6e9",
    "backend/app/nlp/normalize.py": "9e8c81c52a58f8104c611dad7ab207442e4fd7aa4169f4d772ef96c3d2b0796c",
    "backend/app/nlp/language.py": "108ed0e20dcf7cbc8f6c8aaec92b58235e82846cc6df31253efb3f90084f4d63"
   },
-  "en_model_version": "ner-745f3e7a2fae"
+  "en_model_version": "ner-dc8a91bbf473"
  },
  "datasets": [
+  {
+   "id": "en_holdout_v5",
+   "title": "Holdout v5",
+   "independent": true,
+   "note": "Synthetic English documents from NVIDIA Nemotron-PII, kept out of training, word vectors and selection. Locked before training and scored once after the system was frozen.",
+   "manifest_path": "artifacts/v5/holdout_manifest.json",
+   "labels": [
+    "PERSON",
+    "EMAIL",
+    "PHONE",
+    "ADDRESS",
+    "DATE_OF_BIRTH",
+    "GOV_ID",
+    "CREDIT_CARD",
+    "BANK_ACCOUNT",
+    "IP_ADDRESS"
+   ],
+   "documents": 3000,
+   "manifest_sha256": "5560743932e8a00d09a67486163b3ceb0965dd51b4d24fbf20b5cdc370fcef4b",
+   "modes": {
+    "balanced": {
+     "PERSON": {
+      "tp": 2824,
+      "fp": 63,
+      "fn": 91,
+      "gold": 2915,
+      "precision": 0.9781780394873572,
+      "recall": 0.9687821612349914,
+      "f1": 0.9734574284729404
+     },
+     "EMAIL": {
+      "tp": 1614,
+      "fp": 9,
+      "fn": 12,
+      "gold": 1626,
+      "precision": 0.9944547134935305,
+      "recall": 0.992619926199262,
+      "f1": 0.9935364727608494
+     },
+     "PHONE": {
+      "tp": 905,
+      "fp": 14,
+      "fn": 6,
+      "gold": 911,
+      "precision": 0.984766050054407,
+      "recall": 0.9934138309549945,
+      "f1": 0.9890710382513661
+     },
+     "ADDRESS": {
+      "tp": 688,
+      "fp": 21,
+      "fn": 28,
+      "gold": 716,
+      "precision": 0.9703808180535967,
+      "recall": 0.9608938547486033,
+      "f1": 0.9656140350877193
+     },
+     "DATE_OF_BIRTH": {
+      "tp": 577,
+      "fp": 12,
+      "fn": 3,
+      "gold": 580,
+      "precision": 0.9796264855687606,
+      "recall": 0.9948275862068966,
+      "f1": 0.9871685201026519
+     },
+     "GOV_ID": {
+      "tp": 273,
+      "fp": 22,
+      "fn": 9,
+      "gold": 282,
+      "precision": 0.9254237288135593,
+      "recall": 0.9680851063829787,
+      "f1": 0.9462738301559792
+     },
+     "CREDIT_CARD": {
+      "tp": 387,
+      "fp": 4,
+      "fn": 5,
+      "gold": 392,
+      "precision": 0.989769820971867,
+      "recall": 0.9872448979591837,
+      "f1": 0.9885057471264368
+     },
+     "BANK_ACCOUNT": {
+      "tp": 756,
+      "fp": 18,
+      "fn": 28,
+      "gold": 784,
+      "precision": 0.9767441860465116,
+      "recall": 0.9642857142857143,
+      "f1": 0.9704749679075738
+     },
+     "IP_ADDRESS": {
+      "tp": 238,
+      "fp": 6,
+      "fn": 15,
+      "gold": 253,
+      "precision": 0.9754098360655737,
+      "recall": 0.9407114624505929,
+      "f1": 0.9577464788732394
+     },
+     "micro": {
+      "tp": 8262,
+      "fp": 169,
+      "fn": 197,
+      "gold": 8459,
+      "precision": 0.9799549282410153,
+      "recall": 0.9767111951767349,
+      "f1": 0.9783303730017762,
+      "ci95_f1": [
+       0.9743818454004999,
+       0.9819604843004304
+      ]
+     },
+     "not_fully_masked": 154,
+     "other_label_predictions": 0,
+     "documents": 3000
+    },
+    "recall": {
+     "PERSON": {
+      "tp": 2853,
+      "fp": 95,
+      "fn": 62,
+      "gold": 2915,
+      "precision": 0.9677747625508819,
+      "recall": 0.9787307032590051,
+      "f1": 0.9732219000511684
+     },
+     "EMAIL": {
+      "tp": 1618,
+      "fp": 11,
+      "fn": 8,
+      "gold": 1626,
+      "precision": 0.9932473910374463,
+      "recall": 0.995079950799508,
+      "f1": 0.9941628264208909
+     },
+     "PHONE": {
+      "tp": 905,
+      "fp": 14,
+      "fn": 6,
+      "gold": 911,
+      "precision": 0.984766050054407,
+      "recall": 0.9934138309549945,
+      "f1": 0.9890710382513661
+     },
+     "ADDRESS": {
+      "tp": 688,
+      "fp": 21,
+      "fn": 28,
+      "gold": 716,
+      "precision": 0.9703808180535967,
+      "recall": 0.9608938547486033,
+      "f1": 0.9656140350877193
+     },
+     "DATE_OF_BIRTH": {
+      "tp": 577,
+      "fp": 12,
+      "fn": 3,
+      "gold": 580,
+      "precision": 0.9796264855687606,
+      "recall": 0.9948275862068966,
+      "f1": 0.9871685201026519
+     },
+     "GOV_ID": {
+      "tp": 273,
+      "fp": 29,
+      "fn": 9,
+      "gold": 282,
+      "precision": 0.9039735099337748,
+      "recall": 0.9680851063829787,
+      "f1": 0.934931506849315
+     },
+     "CREDIT_CARD": {
+      "tp": 387,
+      "fp": 4,
+      "fn": 5,
+      "gold": 392,
+      "precision": 0.989769820971867,
+      "recall": 0.9872448979591837,
+      "f1": 0.9885057471264368
+     },
+     "BANK_ACCOUNT": {
+      "tp": 756,
+      "fp": 18,
+      "fn": 28,
+      "gold": 784,
+      "precision": 0.9767441860465116,
+      "recall": 0.9642857142857143,
+      "f1": 0.9704749679075738
+     },
+     "IP_ADDRESS": {
+      "tp": 238,
+      "fp": 6,
+      "fn": 15,
+      "gold": 253,
+      "precision": 0.9754098360655737,
+      "recall": 0.9407114624505929,
+      "f1": 0.9577464788732394
+     },
+     "micro": {
+      "tp": 8295,
+      "fp": 210,
+      "fn": 164,
+      "gold": 8459,
+      "precision": 0.9753086419753086,
+      "recall": 0.9806123655278401,
+      "f1": 0.9779533128979014,
+      "ci95_f1": [
+       0.9736042168208517,
+       0.9819254940261481
+      ]
+     },
+     "not_fully_masked": 120,
+     "other_label_predictions": 0,
+     "documents": 3000
+    }
+   }
+  },
   {
    "id": "en_holdout_v3",
    "title": "Holdout v3",
    "independent": false,
-   "note": "Synthetic English documents from NVIDIA Nemotron-PII, kept out of training. This set was scored once for v3 with the same model, so it is now a regression check.",
+   "note": "The v3 test set, annotated for names, e-mails and phone numbers only. It was scored for v3, so it is now a regression check for these three types.",
    "manifest_path": "artifacts/v3/holdout_manifest.json",
    "labels": [
     "PERSON",
@@ -32,13 +252,13 @@
    "modes": {
     "balanced": {
      "PERSON": {
-      "tp": 2872,
-      "fp": 59,
-      "fn": 67,
+      "tp": 2886,
+      "fp": 60,
+      "fn": 53,
       "gold": 2939,
-      "precision": 0.9798703514158991,
-      "recall": 0.9772031303164341,
-      "f1": 0.9785349233390119
+      "precision": 0.9796334012219959,
+      "recall": 0.9819666553249404,
+      "f1": 0.9807986406117247
      },
      "EMAIL": {
       "tp": 1571,
@@ -50,74 +270,74 @@
       "f1": 0.9958795562599049
      },
      "PHONE": {
-      "tp": 910,
-      "fp": 6,
-      "fn": 3,
+      "tp": 912,
+      "fp": 8,
+      "fn": 1,
       "gold": 913,
-      "precision": 0.9934497816593887,
-      "recall": 0.9967141292442497,
-      "f1": 0.9950792782941498
+      "precision": 0.991304347826087,
+      "recall": 0.9989047097480832,
+      "f1": 0.9950900163666121
      },
      "micro": {
-      "tp": 5353,
-      "fp": 68,
-      "fn": 80,
+      "tp": 5369,
+      "fp": 71,
+      "fn": 64,
       "gold": 5433,
-      "precision": 0.9874561888950378,
-      "recall": 0.9852751702558439,
-      "f1": 0.9863644739266629,
+      "precision": 0.9869485294117647,
+      "recall": 0.9882201362046751,
+      "f1": 0.9875839234801803,
       "ci95_f1": [
-       0.983235438443973,
-       0.9891939621570257
+       0.9847901706875698,
+       0.990295703146703
       ]
      },
-     "not_fully_masked": 77,
-     "other_label_predictions": 0,
+     "not_fully_masked": 57,
+     "other_label_predictions": 2829,
      "documents": 3000
     },
     "recall": {
      "PERSON": {
-      "tp": 2899,
-      "fp": 174,
-      "fn": 40,
+      "tp": 2907,
+      "fp": 83,
+      "fn": 32,
       "gold": 2939,
-      "precision": 0.943377806703547,
-      "recall": 0.9863899285471249,
-      "f1": 0.9644045242847638
+      "precision": 0.9722408026755853,
+      "recall": 0.9891119428376999,
+      "f1": 0.9806038117726429
      },
      "EMAIL": {
-      "tp": 1571,
-      "fp": 6,
-      "fn": 10,
+      "tp": 1574,
+      "fp": 3,
+      "fn": 7,
       "gold": 1581,
-      "precision": 0.9961953075459734,
-      "recall": 0.9936748893105629,
-      "f1": 0.9949335022165928
+      "precision": 0.9980976537729866,
+      "recall": 0.9955724225173941,
+      "f1": 0.9968334388853705
      },
      "PHONE": {
-      "tp": 911,
-      "fp": 9,
-      "fn": 2,
+      "tp": 912,
+      "fp": 11,
+      "fn": 1,
       "gold": 913,
-      "precision": 0.9902173913043478,
-      "recall": 0.9978094194961665,
-      "f1": 0.993998908892526
+      "precision": 0.9880823401950163,
+      "recall": 0.9989047097480832,
+      "f1": 0.9934640522875817
      },
      "micro": {
-      "tp": 5381,
-      "fp": 189,
-      "fn": 52,
+      "tp": 5393,
+      "fp": 97,
+      "fn": 40,
       "gold": 5433,
-      "precision": 0.966068222621185,
-      "recall": 0.9904288606662985,
-      "f1": 0.9780968826683631,
+      "precision": 0.9823315118397086,
+      "recall": 0.992637585127922,
+      "f1": 0.9874576581525222,
       "ci95_f1": [
-       0.9738066450787506,
-       0.982100738527193
+       0.9842808531706237,
+       0.9903246224794285
       ]
      },
-     "not_fully_masked": 46,
-     "other_label_predictions": 0,
+     "not_fully_masked": 33,
+     "other_label_predictions": 2842,
      "documents": 3000
     }
    }

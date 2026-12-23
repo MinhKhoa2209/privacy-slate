@@ -1,0 +1,20 @@
+{
+ "arch": "tok2vec",
+ "width": 96,
+ "depth": 4,
+ "rows": [
+  5000,
+  1000,
+  2500,
+  2500
+ ],
+ "hidden": 64,
+ "vectors": true,
+ "schedule": "warmup_linear",
+ "factory": "ner",
+ "dropout": 0.2,
+ "max_steps": 20000,
+ "eval_frequency": 1000,
+ "patience": 3000,
+ "contrast": false
+}

@@ -1,6 +1,6 @@
 # Báo cáo huấn luyện và đánh giá v3
 
-> Tự sinh bởi `backend/scripts/v3/report_v3.py` từ các file kết quả; không chép số bằng tay.
+> Báo cáo lịch sử của v3 (ba loại thông tin). Script sinh báo cáo nằm ở tag `v4.2.1-bilingual`. Báo cáo hiện hành: [v5](training_evaluation_v5.md).
 
 ## 1. Giao thức
 

@@ -1,0 +1,152 @@
+{
+ "experiments": {
+  "N1": {
+   "spec": {
+    "arch": "tok2vec",
+    "width": 96,
+    "depth": 4,
+    "rows": [
+     5000,
+     1000,
+     2500,
+     2500
+    ],
+    "hidden": 64,
+    "vectors": true,
+    "schedule": "warmup_linear",
+    "factory": "ner",
+    "dropout": 0.2,
+    "max_steps": 10000,
+    "eval_frequency": 1000,
+    "patience": 3000,
+    "contrast": false
+   },
+   "seeds": [
+    42,
+    43
+   ],
+   "per_seed_f1": [
+    0.9791959516446443,
+    0.9785859720564488
+   ],
+   "f1_mean": 0.9788909618505466,
+   "f1_std": 0.00043132070319843737,
+   "per_label_f1_mean": {
+    "PERSON": 0.9655810128006601,
+    "EMAIL": 0.996571455135599,
+    "PHONE": 0.9929023443118079,
+    "ADDRESS": 0.9759036144578314,
+    "DATE_OF_BIRTH": 0.9899526614052276,
+    "GOV_ID": 0.9356642098180055,
+    "CREDIT_CARD": 0.996268656716418,
+    "BANK_ACCOUNT": 0.9572744842083849,
+    "IP_ADDRESS": 0.9870285869888864
+   }
+  },
+  "N2": {
+   "spec": {
+    "arch": "tok2vec",
+    "width": 96,
+    "depth": 4,
+    "rows": [
+     5000,
+     1000,
+     2500,
+     2500
+    ],
+    "hidden": 64,
+    "vectors": true,
+    "schedule": "warmup_linear",
+    "factory": "ner",
+    "dropout": 0.2,
+    "max_steps": 10000,
+    "eval_frequency": 1000,
+    "patience": 3000,
+    "contrast": true
+   },
+   "seeds": [
+    42,
+    43
+   ],
+   "per_seed_f1": [
+    0.9778962879797909,
+    0.9771817735027732
+   ],
+   "f1_mean": 0.9775390307412821,
+   "f1_std": 0.0005052380319551377,
+   "per_label_f1_mean": {
+    "PERSON": 0.9656071329192941,
+    "EMAIL": 0.9970596773436133,
+    "PHONE": 0.9902257751345401,
+    "ADDRESS": 0.9726862268396177,
+    "DATE_OF_BIRTH": 0.9906040268456375,
+    "GOV_ID": 0.9374130737134909,
+    "CREDIT_CARD": 0.996268656716418,
+    "BANK_ACCOUNT": 0.9527965762233045,
+    "IP_ADDRESS": 0.9780778807143489
+   }
+  },
+  "N3": {
+   "spec": {
+    "arch": "tok2vec",
+    "width": 96,
+    "depth": 4,
+    "rows": [
+     5000,
+     1000,
+     2500,
+     2500
+    ],
+    "hidden": 64,
+    "vectors": true,
+    "schedule": "warmup_linear",
+    "factory": "ner",
+    "dropout": 0.2,
+    "max_steps": 20000,
+    "eval_frequency": 1000,
+    "patience": 3000,
+    "contrast": false
+   },
+   "seeds": [
+    42,
+    43
+   ],
+   "per_seed_f1": [
+    0.982767109798129,
+    0.9824314827828531
+   ],
+   "f1_mean": 0.982599296290491,
+   "f1_std": 0.0002373241384509875,
+   "per_label_f1_mean": {
+    "PERSON": 0.9743116862114936,
+    "EMAIL": 0.9972236631557205,
+    "PHONE": 0.9958303272640816,
+    "ADDRESS": 0.9769752230050012,
+    "DATE_OF_BIRTH": 0.9932705248990579,
+    "GOV_ID": 0.9473684210526315,
+    "CREDIT_CARD": 0.996268656716418,
+    "BANK_ACCOUNT": 0.9573674003009385,
+    "IP_ADDRESS": 0.9858500114019826
+   }
+  }
+ },
+ "decisions": [
+  {
+   "change": "contrast_labels",
+   "baseline": "N1",
+   "candidate": "N2",
+   "f1_gain": -0.0013519311092644593,
+   "kept": false
+  },
+  {
+   "change": "longer_training",
+   "baseline": "N1",
+   "candidate": "N3",
+   "f1_gain": 0.0037083344399444496,
+   "kept": true
+  }
+ ],
+ "best": "N3",
+ "best_run": "artifacts/v5/runs/N3/seed42",
+ "finished": true
+}
