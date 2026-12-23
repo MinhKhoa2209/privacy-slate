@@ -1,87 +1,137 @@
-# Privacy Slate — Presentation Script (~8 minutes)
+# Privacy Slate: presentation script (about 11 minutes)
 
-Text in [square brackets] is an action, not spoken. Timings include actions. Rehearse once on the presentation machine.
+Text in square brackets is an action, not something to say.
 
-The app UI is in Vietnamese, so stage directions give the on-screen label followed by its English meaning.
+**Before you start:** run `run_local\start_app.bat`, open the **Evaluation** page in a second tab, open `train_sample_200.csv` in Excel, and have the folder `data\samples\docx` ready.
 
-**Before you start:**
-- Double-click `run_local\start_app.bat` (or run `run_app.py --production --open`) and check that the top-right corner shows "Model sẵn sàng" (Model ready).
-- Open the folder `backend\tests\fixtures\documents\` so you can drag `sample.pdf` into the app.
-- Keep the [v3 Q&A](defense_qa_v3.md) open for questions.
+---
 
-## 0:00–0:40 — Problem and goal
+## 1. The problem
 
-Think about the last time you pasted an email or a contract into an AI chatbot to rewrite it. It almost certainly contained someone's name, phone number or ID number, and all of it went to a server you don't control.
+Good morning, everyone. Our project is **Privacy Slate: finding and masking personal data in English text**.
 
-Privacy Slate catches that information before you share the text. It works on Vietnamese and English text, including Word and PDF files. You review what it finds, decide what to mask, and copy a clean version. Everything runs locally, so your text never leaves your machine.
+Picture something many of us already do: we paste a customer's e-mail into an AI tool and ask for a summary. That e-mail has a name, a card number and a bank account in it. All of it has just gone to a server we don't control.
 
-## 0:40–2:00 — Demo with Vietnamese text
+Privacy Slate covers the step right before that. It finds personal data, lets you review it, and gives you a masked copy. Everything runs on your own computer.
 
-[In the right column, pick the "Biểu mẫu tiếng Việt" (Vietnamese form) example, then click "Phát hiện" (Detect).]
+In NLP terms this is **named-entity recognition**. A text goes in. For each piece of personal data, out come its start, its end and its type.
 
-On the left is the original text. Each detected span is highlighted and labelled with its type. On the right is the list of spans, grouped by type. The app found the name, the national ID, the phone number, the email and the bank account number.
+*To learn that, a model needs examples where the answers are already marked.*
 
-[Point to the line "mã đơn hàng 0981234567" (order number 0981234567).]
+## 2. The dataset
 
-This number has ten digits and a valid mobile prefix, but it follows the words "order number", so it is not treated as a phone number. ID numbers and bank accounts are only reported when a field label comes with them. A bare string of digits is never flagged on its own.
+[Show `train_sample_200.csv`.]
 
-[Click into the text, press J a few times, then press Space on one span.]
+We used **Nemotron-PII from NVIDIA**, published on Hugging Face under a CC BY 4.0 license. Our version has 200,000 English documents: 100,000 for training and 100,000 for testing. The documents are synthetic, so we can train on personal data without using anyone's real details.
 
-Review works from the keyboard: J and K move between spans, Space turns masking on or off, Delete removes a wrong span. A span you keep is shown struck through, and the list on the right stays in sync.
+Each row has nine columns. Three of them matter for training:
 
-[Open the "Đã che" (Masked) tab.]
+- **`text`** is the document, the model's input.
+- **`spans`** holds the answers: where each item starts, where it ends, and what it is.
+- **`uid`** identifies the document. We need it to split the data correctly.
 
-The Masked tab shows the final result, ready to copy or download.
+[Point to the first row.]
 
-## 2:00–3:00 — Uploaded documents
+In the first row, the text says "I, Jason, am applying…", and `spans` tells us that characters 3 to 8 are a first name.
 
-[Drag `sample.pdf` into the text area.]
+*The raw data isn't ready to use, though. Some labels are misplaced, some documents are near copies, and one kind of data can be split over several labels.*
 
-For a document, the app reads the file in memory and shows the extracted text before analysing it. It warns about pages with no text or Vietnamese accents that came apart, and it rejects password-protected, corrupted or scanned files with a clear reason.
+## 3. Preparing the data
 
-[Click "Phân tích" (Analyse). Point to "Trang 1" (Page 1) in the list.]
+There are five steps, and the order matters.
 
-Every span records its page or paragraph. And the interface states one thing plainly: the app masks the extracted text. The original file is never modified.
+**First, we locked the test set.** We took 3,000 documents from the official test file, removed anything too close to the training data, and recorded a checksum. Doing this first means we can't tune the model to the exam, even by accident.
 
-## 3:00–4:20 — NLP techniques
+**Second, we merged labels.** The dataset has 55 fine-grained labels. We mapped 16 of them to **nine types**: names, e-mails, phone numbers, addresses, birth dates, government IDs, credit cards, bank accounts and IP addresses. Social security and tax numbers share one type because they look exactly the same.
 
-[Open the "Đánh giá" (Evaluation) page, or show the diagram from the README.]
+**Third, we cleaned.** Documents with misplaced labels were dropped, and so were labels such as an "e-mail" without an @ sign.
 
-This is named entity recognition at the character-span level. The pipeline has four steps:
+**Fourth, we split the text into tokens** and checked that every label lines up with them.
 
-- Unicode NFC normalisation on a copy, with an offset map back to the original, so Vietnamese typed with combining accents is still masked in the right place.
-- Language detection per paragraph: Vietnamese, English or mixed.
-- The English layer is an NER model we trained from scratch: hash embeddings plus our own FastText vectors, a 4-layer CNN encoder and a transition-based decoder.
-- The Vietnamese layer is rule-based: common surnames, field labels and titles, with exclusions for streets, schools and companies named after people, and Vietnamese phone prefixes.
+**Fifth, we separated training from validation by `uid`.** Each document exists in a US and an international variant. Had one landed in training and its twin in validation, our scores would have looked better than they are.
 
-We also trained a Vietnamese model on synthetic data. It scored almost 100% on synthetic text but only 86% on our hand-written dev set, against 97% for the rules, so we left it out.
+That leaves **92,394 training documents** with over 217,000 labels, and 2,996 for validation.
 
-## 4:20–5:20 — Data and trustworthy evaluation
+We did not lowercase, remove stop words or stem. The app has to mask exact characters, so even a small change to the text would shift every position after it.
 
-For English we used NVIDIA Nemotron-PII, split by document ID, with near-duplicates removed using MinHash LSH. The 3,000-document holdout set was locked before the first experiment and scored exactly once.
+*The data is clean now, but it's still words, and a neural network only works with numbers.*
 
-There was no suitable Vietnamese dataset, so we wrote and labelled our own: dev sets used only to build the rules, and the newest test sets with 248 Vietnamese and 191 mixed Vietnamese–English documents, in genres we never developed on: Zalo groups, shipping labels, invoices, Slack. Each test set was written and locked before we touched the rules, and scored once. Only after that did an old test set become development data.
+## 4. How the model reads text
 
-[Point to the status line at the top of the Evaluation page.]
+[Show the diagram in the README.]
 
-This page only shows numbers when the report matches the model, rules and code that are running. If anything changes, it says the report is out of date instead of showing old numbers.
+The model has three layers, and each answers one question.
 
-## 5:20–6:40 — Results
+**What is this word?** We describe every word in two ways. One is a FastText vector that we trained ourselves, so words used in similar contexts get similar vectors. The other is its form: prefix, suffix and shape. That gives the model a clue even for a name it has never seen.
 
-[Switch between the English, Vietnamese test v3 and Mixed test v3 tabs.]
+**What is around it?** "May" can be a person or a month. Nine digits can be a bank account or an order number. Only context can tell. A four-layer convolutional network lets each word see about four words on either side.
 
-English: an F1 of 98.6%, practically unchanged from 98.64% for v3 on the same holdout. Compared with v2, v3 gained 6.84 F1 points, with a 95% confidence interval of 6.14 to 7.55.
+**Is it part of an entity?** A transition-based parser reads from left to right and decides at each word whether to start, continue or close an entity. That's how we get "Sarah Johnson" as one name and not as two words.
 
-Vietnamese: an F1 of 91.5%, addresses included, up from 79% for the previous version on the same set. Person names went from 78% to 92%.
+*At the start, all the weights are random. So how did we train them, and how did we choose the setup?*
 
-Mixed text: 85.6% F1, up from 78%. Precision is above 93% on both sets; what is left is mostly missed names in mixed chat messages and addresses without a house number. On development data we reach about 98%; that gap tells us the rules still fit the data we have seen better than new text, and we report the test number as it is.
+## 5. Training and selection
 
-## 6:40–7:50 — Limitations and conclusion
+We trained from scratch with spaCy on a GPU, without any pretrained weights. We changed one thing at a time, under a rule we wrote down in advance: a change stays only if it adds at least 0.1 points of F1 on validation.
 
-[Upload a DOCX file, click the masked .docx download, open the result.]
+An earlier round with three types gave us the recipe. The full training data added almost 3.7 points. Our own word vectors and a better learning-rate schedule added about 0.2 each.
 
-For Word files, the app exports the same file with the values replaced and the formatting kept. For PDFs, every page is redrawn as an image with black boxes, so no original text is left in the file. Scanned PDFs are read with OCR when Tesseract is installed.
+We then applied that recipe to all nine types:
 
-Limitations: the Vietnamese sets were written by the same author as the rules, so the results may be optimistic. Names in mixed chat messages and addresses without a house number are still often missed. Users should still read the masked text before sharing it.
+| Experiment | Validation F1 | Decision |
+|---|---:|---|
+| Nine types, 10,000 steps | 97.89% | baseline |
+| Extra labels to tell numbers apart | 97.75% | dropped |
+| 20,000 steps | **98.26%** | kept |
 
-To sum up, we built an NER model trained from scratch, a Vietnamese layer that keeps false alarms in check, a safe document workflow and an honest evaluation process, all running locally on CPU. Thank you for listening.
+The second row is worth a comment. We expected the extra labels to reduce confusion between numbers. They made things slightly worse, so we removed them.
+
+*A good model isn't an app yet.*
+
+## 6. From model to app
+
+The app reads pasted text, Word files and PDFs, with OCR for scans. It normalizes accented characters and runs the model. A few rules then catch what the model may miss, such as a date right after "born on".
+
+It also checks the language. The model only reads English, so the app warns you when it sees something else. Otherwise "nothing found" could easily be mistaken for "safe".
+
+*So how accurate is it?*
+
+## 7. Results
+
+[Switch to the Evaluation page.]
+
+**Precision** is how much of what we masked was right. **Recall** is how much of what should be masked we actually found. **F1** combines the two. An item counts only if its start, end and type all match.
+
+On the 3,000 locked documents, scored once, we reached an **F1 of 97.83%**, with 98.0% precision and 97.7% recall.
+
+E-mails and card numbers score highest because their format is so clear. Government IDs are the hardest, at 94.6%. When we looked at validation errors for that type, 15 of the 23 "false alarms" were real social security numbers that the dataset had left unlabeled.
+
+We also asked whether going from three types to nine had cost us anything. We ran the old and new models on the same documents. For names, e-mails and phone numbers, F1 was 98.20% before and 98.21% now. We added six types with no measurable loss.
+
+*Let's see it on a real example.*
+
+## 8. Demo
+
+[On the Review page, choose the "Support e-mail" example and press "Search text".]
+
+A customer was charged twice. The app finds the name, card, account, phone number and e-mail.
+
+[Point to "order 8841-22" and "14 October 2026".]
+
+The order number and the date are left alone. They're numbers too, but the context shows they aren't personal data.
+
+[Clear one checkbox and open the "Masked" tab.]
+
+You have the final say on every item. Thomas Reed appears twice and gets the same label both times, so the text still makes sense.
+
+[Open the "..." menu, choose "Replace document", upload `01_employment_contract.docx`, press "Search text", then "Preview and export", and download the DOCX.]
+
+With a Word file, you get a masked Word file back with its formatting, including tables, headers and footers.
+
+## 9. Limits and conclusion
+
+There are three limits to keep in mind. Our data is synthetic, so real documents may be harder. The app reads only English, and it misses names from cultures that are rare in the data more often. And no model finds everything, which is why the review step is there.
+
+Next, we would like to test on real documents and train on a wider range of names.
+
+To sum up, we took one NLP problem all the way: data, preparation, representation, training, evaluation, and an app that runs on a laptop. Thank you for listening. We're happy to take questions.
