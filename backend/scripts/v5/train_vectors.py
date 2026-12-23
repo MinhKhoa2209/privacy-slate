@@ -57,11 +57,11 @@ def build_corpus(target):
 
 
 def main(workers=2):
-    from gensim.models import FastText
     out = ROOT / 'artifacts/v5/vectors'
     if (out / 'vectors_manifest.json').exists() and (out / 'spacy').exists():
         print('vectors already trained')
         return
+    from gensim.models import FastText
     out.mkdir(parents=True, exist_ok=True)
     corpus = ROOT / 'data/pretrain/corpus_v5.tok.txt'
     started = time.time()
