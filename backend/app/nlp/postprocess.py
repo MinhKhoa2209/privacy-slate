@@ -63,7 +63,31 @@ def phone_rules_v3(text, spans):
     return spans + added
 
 
-STEPS = {'field_cues': field_cues, 'phone_rules_v3': phone_rules_v3, 'propagate_names': propagate_names}
+MONTH = r'(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?'
+BOLD = r'(?:\*\*)?\s*'
+TYPED = {
+    'CREDIT_CARD': re.compile(r'(?<![\w-])(\d{4}[ -]\d{4}[ -]\d{4}[ -]\d{4}|3[47]\d{2}[ -]?\d{6}[ -]?\d{4,5}|[3-6]\d{15})(?![\w-])'),
+    'GOV_ID': re.compile(r'(?<![\w-])(\d{3}-\d{2}-\d{4})(?![\w-])'),
+    'BANK_ACCOUNT': re.compile(r'\b(?:account|acct\.?|routing)(?:\s+(?:number|no\.?|num))?\b' + BOLD + r'(?:is|:|#|\|)?\s*' + BOLD
+                               + r'([A-Z]{0,2}\d[\d-]{6,20}\d)(?![\w-])', re.I),
+    'DATE_OF_BIRTH': re.compile(r'\b(?:date\s+of\s+birth|birth\s*date|dob|born(?:\s+on)?)\b' + BOLD + r'(?:is|:|\||,)?\s*' + BOLD
+                                + r'(\d{4}-\d{2}-\d{2}|\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4}|' + MONTH + r'\s+\d{1,2},?\s+\d{4}|\d{1,2}\s+'
+                                + MONTH + r',?\s+\d{4})(?![\d-])', re.I),
+}
+
+
+def typed_numbers(text, spans):
+    """Card and SSN formats, and account numbers or dates that follow their field name. Never overrides the model."""
+    added = []
+    for label, pattern in TYPED.items():
+        for m in pattern.finditer(text):
+            c = Candidate(*m.span(1), label, ('postprocess:typed-number',))
+            if not any(_overlaps(c, s) for s in spans + added):
+                added.append(c)
+    return spans + added
+
+
+STEPS = {'typed_numbers': typed_numbers, 'field_cues': field_cues, 'phone_rules_v3': phone_rules_v3, 'propagate_names': propagate_names}
 
 
 def apply(text, spans, steps):

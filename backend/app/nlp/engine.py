@@ -23,7 +23,7 @@ CONFIG = json.loads((ROOT/'configs/rules.json').read_text(encoding='utf-8'))
 VERSION = CONFIG['version']
 SERVED = tuple(CONFIG['supported_types'])
 SENSITIVITY = ('balanced', 'recall')
-RECALL_STEPS = ['phone_rules_v3', 'field_cues', 'propagate_names']
+RECALL_STEPS = ['typed_numbers', 'phone_rules_v3', 'field_cues', 'propagate_names']
 CHUNK = 10_000  # the model was trained and evaluated on documents up to this size
 NON_ENGLISH_WARNING_SHARE = 0.1
 NOT_NAMES = {'Best', 'Regards', 'Cheers', 'Sincerely', 'Thanks', 'Team', 'HR', 'Admin', 'CEO', 'CTO', 'CFO', 'COO'}
@@ -32,7 +32,7 @@ NOT_NAMES = {'Best', 'Regards', 'Cheers', 'Sincerely', 'Thanks', 'Team', 'HR', '
 def add_recall_rules(text, spans):
     """Rules that find more at the cost of more false alarms: e-mails, cued phones, name fields, repeated names."""
     spans = spans + [c for c in guarded_rules(text) if c.label == 'EMAIL']
-    return postprocess.apply(text, spans, RECALL_STEPS)
+    return [c for c in postprocess.apply(text, spans, RECALL_STEPS) if c.label in SERVED]
 
 
 def repair_boundaries(text, spans):
