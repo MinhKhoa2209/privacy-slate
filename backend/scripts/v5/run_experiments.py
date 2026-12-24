@@ -11,7 +11,6 @@ from _bootstrap import ROOT
 import argparse
 from datetime import datetime
 import hashlib
-import importlib.util
 import json
 import os
 import shutil
@@ -20,6 +19,7 @@ import subprocess
 import sys
 import time
 
+from backend.v5.config import to_cfg
 from backend.v5.data import LABELS, read_jsonl, write_shards
 
 RULE = json.loads((ROOT / 'configs/v5/selection_rule.json').read_text(encoding='utf-8'))
@@ -30,21 +30,6 @@ SMOKE = False
 SPEC = {'arch': 'tok2vec', 'width': 96, 'depth': 4, 'rows': [5000, 1000, 2500, 2500], 'hidden': 64, 'vectors': True,
         'schedule': 'warmup_linear', 'factory': 'ner', 'dropout': 0.2, 'max_steps': 10000, 'eval_frequency': 1000,
         'patience': 3000, 'contrast': False}
-
-
-def v3_config():
-    """The v3 config builder: v5 keeps the winning v3 architecture and optimiser settings."""
-    sys.path.insert(0, str(ROOT / 'backend/scripts/v3'))
-    spec = importlib.util.spec_from_file_location('runner_v3', ROOT / 'backend/scripts/v3/run_experiments.py')
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module.to_cfg
-
-
-def config(spec, seed, train, dev):
-    text = v3_config()(spec, seed, train, dev)
-    return (text.replace('privacy_slate.primary_ner_scorer.v1', 'privacy_slate.v5_ner_scorer.v1')
-            .replace('artifacts/v3/vectors/spacy', 'artifacts/v5/vectors/spacy').replace('aux_ents_f = 0.0\n', ''))
 
 
 def log(message):
@@ -98,11 +83,11 @@ def train(exp, spec, seed):
     run.mkdir(parents=True)
     (run / 'spec.json').write_text(json.dumps(spec, indent=1), encoding='utf-8')
     paths = shards('train', spec['contrast']), shards('validation', spec['contrast'])
-    (run / 'config.cfg').write_text(config(spec, seed, *paths), encoding='utf-8')
+    (run / 'config.cfg').write_text(to_cfg(spec, seed, *paths), encoding='utf-8')
     log(f'train {exp}/seed{seed}')
     started = time.time()
     with (run / 'train.log').open('w', encoding='utf-8') as out:
-        step('-m', 'spacy', 'train', run / 'config.cfg', '--output', run, '--code', ROOT / 'backend/v3/spacy_ext.py',
+        step('-m', 'spacy', 'train', run / 'config.cfg', '--output', run, '--code', ROOT / 'backend/v5/spacy_ext.py',
              *([] if SMOKE else ['--gpu-id', '0']), out=out)
     shutil.rmtree(run / 'model-last', ignore_errors=True)
     with (run / 'eval.log').open('w', encoding='utf-8') as out:

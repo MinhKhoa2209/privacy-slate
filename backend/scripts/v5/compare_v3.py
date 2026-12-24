@@ -13,9 +13,9 @@ import sys
 import numpy as np
 import spacy
 
-import backend.v3.spacy_ext  # noqa: F401
+import backend.v5.spacy_ext  # noqa: F401
 from backend.artifacts import checkpoint_hash
-from backend.v4_eval import counts_for, summarize
+from backend.v5.scoring import counts_for, summarize
 from backend.v5.data import read_jsonl
 
 OLD = ('PERSON', 'EMAIL', 'PHONE')

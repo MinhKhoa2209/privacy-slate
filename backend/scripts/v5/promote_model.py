@@ -20,9 +20,9 @@ import sys
 import spacy
 import srsly
 
-import backend.v3.spacy_ext  # noqa: F401
+import backend.v5.spacy_ext  # noqa: F401
 from backend.artifacts import checkpoint_hash
-from backend.v4_eval import counts_for, summarize
+from backend.v5.scoring import counts_for, summarize
 from backend.v5.data import LABELS, read_jsonl
 
 SECRET = re.compile(r'^(?:sk|rk|pk)_(?:test|live)_|^AKIA[0-9A-Z]{12}|^gh[pousr]_[A-Za-z0-9]{20,}|^xox[bpas]-'

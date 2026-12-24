@@ -1,5 +1,5 @@
 """Protocol checks for the locked holdout v3. Data files are git-ignored, so data checks are skipped
-when the cohort has not been restored (python backend/scripts/v3/reserve_holdout.py --verify)."""
+when the file is not on this machine."""
 import hashlib
 import json
 from pathlib import Path

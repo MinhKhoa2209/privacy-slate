@@ -4,7 +4,6 @@ import json
 import pytest
 from fastapi.testclient import TestClient
 from backend.app.main import create_app
-from backend.app.nlp.entities import entity_id, document_hash
 from conftest import render_body
 
 

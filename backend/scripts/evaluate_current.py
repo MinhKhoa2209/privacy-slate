@@ -13,7 +13,7 @@ import sys
 
 from backend.app.nlp import engine
 from backend.app.services.model_registry import ModelRegistry
-from backend.v4_eval import evaluate
+from backend.v5.scoring import evaluate
 
 DATASETS = [
     {'id': 'en_holdout_v5', 'title': 'Holdout v5', 'labels': engine.SERVED,

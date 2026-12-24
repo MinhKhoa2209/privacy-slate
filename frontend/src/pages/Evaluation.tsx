@@ -366,13 +366,6 @@ export function Evaluation() {
                   correct only when its start, end and type all match.
                 </dd>
               </div>
-              <div>
-                <dt>Limits</dt>
-                <dd>
-                  English only. The documents are synthetic, so real files can be harder. Names from
-                  under-represented origins are missed more often.
-                </dd>
-              </div>
             </dl>
           </section>
         </Tabs.Content>

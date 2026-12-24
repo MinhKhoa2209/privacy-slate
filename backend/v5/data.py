@@ -1,10 +1,10 @@
 """v5 records: nine labels from the pinned Nemotron-PII files (configs/v5/label_policy.json)."""
 from collections import Counter
 import json
+import re
 from pathlib import Path
 
-from backend.data_v3 import InvalidRecord, group_id, parse_spans
-from backend.v3.prepare import clean_primary
+from backend.v5.records import InvalidRecord, group_id, parse_spans
 
 ROOT = Path(__file__).resolve().parents[2]
 POLICY_PATH = ROOT / 'configs/v5/label_policy.json'
@@ -12,6 +12,7 @@ POLICY = json.loads(POLICY_PATH.read_text(encoding='utf-8'))
 LABELS = tuple(POLICY['labels'])
 PRIMARY = POLICY['primary_mapping']
 CONTRAST = POLICY['contrast_mapping']
+TITLE = re.compile(r'^(?:Dr|Mr|Mrs|Ms|Miss|Mx|Prof|Professor|Doctor|Nurse|Sir|Madam|Rev|Capt|Officer|Judge)\.?\s+')
 
 
 def normalize(row, stats=None):
@@ -54,6 +55,26 @@ def normalize(row, stats=None):
     return {'uid': row['uid'], 'group_id': group_id(text), 'text': text, 'entities': entities, 'contrast': contrast,
             'domain': row.get('domain'), 'locale': row.get('locale'), 'document_type': row.get('document_type'),
             'document_format': row.get('document_format')}
+
+
+def clean_primary(text, entities, stats: Counter):
+    """Declared cleaning for train/validation only; never applied to holdout."""
+    cleaned = []
+    for e in entities:
+        value = text[e['start']:e['end']]
+        if e['label'] == 'EMAIL' and '@' not in value:
+            stats['clean_drop_email_without_at'] += 1
+            continue
+        if e['label'] == 'PHONE' and sum(c.isdigit() for c in value) < 7:
+            stats['clean_drop_phone_under_7_digits'] += 1
+            continue
+        if e['label'] == 'PERSON':
+            match = TITLE.match(value)
+            if match and match.end() < len(value):
+                stats['clean_strip_title'] += 1
+                e = {**e, 'start': e['start'] + match.end()}
+        cleaned.append(e)
+    return cleaned
 
 
 def clean_and_align(nlp, record, stats):

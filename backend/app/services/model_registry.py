@@ -32,7 +32,7 @@ class ModelRegistry:
             return None, None, 'CHECKPOINT_NOT_FOUND'
         try:
             import spacy
-            import backend.v3.spacy_ext  # noqa: F401  (checkpoints reference its scorers and readers)
+            import backend.v5.spacy_ext  # noqa: F401  (checkpoints reference its scorers and readers)
             spacy.require_cpu()
             nlp = spacy.load(path)
             if 'ner' not in nlp.pipe_names or not labels <= set(nlp.get_pipe('ner').labels):
