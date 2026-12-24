@@ -1,19 +1,12 @@
-"""v3 record normalisation and near-duplicate utilities.
+"""Reading source annotations and finding near-duplicate documents.
 
-Kept separate from backend/data.py so v1/v2 provenance hashes and behaviour stay untouched.
 Everything here is deterministic across platforms and Python processes (no built-in hash()).
 """
 import ast
 import hashlib
 import json
-from pathlib import Path
 
 import numpy as np
-
-ROOT = Path(__file__).resolve().parents[1]
-POLICY_PATH = ROOT / 'configs/v3/label_policy.json'
-POLICY = json.loads(POLICY_PATH.read_text(encoding='utf-8'))
-PRIMARY = POLICY['primary_mapping']
 
 
 class InvalidRecord(ValueError):
@@ -36,44 +29,6 @@ def parse_spans(value):
 
 def group_id(text: str) -> str:
     return hashlib.sha256(' '.join(text.casefold().split()).encode()).hexdigest()
-
-
-def normalize_record_v2(row: dict) -> dict:
-    """Validate one source row under label policy v3.
-
-    Invalid primary spans or overlapping primary spans exclude the record; invalid non-primary
-    spans are dropped and counted. Returns primary `entities` plus every valid `source_spans`.
-    """
-    text = row.get('text')
-    if not isinstance(text, str) or not text.strip():
-        raise InvalidRecord('missing_text')
-    valid, dropped = [], 0
-    for span in parse_spans(row.get('spans')):
-        a, b, label = span.get('start'), span.get('end'), span.get('label')
-        primary = label in PRIMARY
-        ok = (type(a) is int and type(b) is int and isinstance(label, str) and 0 <= a < b <= len(text)
-              and ('text' not in span or span['text'] == text[a:b]))
-        if not ok:
-            if primary or not isinstance(label, str):
-                raise InvalidRecord('invalid_primary_span' if primary else 'malformed_spans')
-            dropped += 1
-            continue
-        valid.append({'start': a, 'end': b, 'label': label})
-    valid = [dict(start=a, end=b, label=l) for a, b, l in sorted({(s['start'], s['end'], s['label']) for s in valid})]
-    canonical = sorted({(s['start'], s['end'], PRIMARY[s['label']]) for s in valid if s['label'] in PRIMARY})
-    merged = []
-    for a, b, label in canonical:
-        if merged and a < merged[-1]['end']:
-            raise InvalidRecord('overlapping_primary_spans')
-        if (merged and label == merged[-1]['label'] == 'PERSON'
-                and POLICY['merge_adjacent_person_parts'] and text[merged[-1]['end']:a].isspace()):
-            merged[-1]['end'] = b
-        else:
-            merged.append({'start': a, 'end': b, 'label': label})
-    return {'uid': row['uid'], 'group_id': group_id(text), 'text': text, 'entities': merged,
-            'source_spans': valid, 'dropped_source_spans': dropped,
-            'domain': row.get('domain'), 'locale': row.get('locale'),
-            'document_type': row.get('document_type'), 'document_format': row.get('document_format')}
 
 
 # ---------------------------------------------------------------- near-duplicate detection

@@ -7,8 +7,8 @@ from pathlib import Path
 
 import spacy
 
-import backend.v3.spacy_ext  # noqa: F401  (scorers and readers named in the checkpoint config)
-from backend.v4_eval import bootstrap_f1, counts_for, summarize
+import backend.v5.spacy_ext  # noqa: F401  (scorers and readers named in the checkpoint config)
+from backend.v5.scoring import bootstrap_f1, counts_for, summarize
 from backend.v5.data import LABELS, read_jsonl
 
 

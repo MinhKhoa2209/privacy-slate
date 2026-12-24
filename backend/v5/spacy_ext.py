@@ -1,4 +1,4 @@
-"""spaCy registrations for v3 training; loaded with `spacy train --code backend/v3/spacy_ext.py`.
+"""spaCy registrations for v3 training; loaded with `spacy train --code backend/v5/spacy_ext.py`.
 Self-contained (no project imports) so spaCy can import it as a standalone module."""
 from pathlib import Path
 import random

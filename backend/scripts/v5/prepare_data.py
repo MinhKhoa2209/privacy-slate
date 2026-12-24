@@ -22,7 +22,7 @@ import sys
 import pyarrow.parquet as pq
 import spacy
 
-from backend.data_v3 import InvalidRecord, NearDuplicateIndex, group_id
+from backend.v5.records import InvalidRecord, NearDuplicateIndex, group_id
 from backend.v5.data import POLICY_PATH, clean_and_align, normalize
 
 SEED = 'holdout-v5-20261223'

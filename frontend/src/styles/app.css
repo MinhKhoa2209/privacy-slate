@@ -164,8 +164,7 @@ svg {
   top: 8px;
 }
 
-.text-secondary,
-.muted {
+.text-secondary {
   color: var(--secondary);
 }
 
@@ -1932,21 +1931,6 @@ table.data tbody tr:last-child td {
 .metric-definitions strong {
   font-weight: 500;
   color: var(--ink);
-}
-
-details.sub {
-  border-top: 1px solid var(--line-soft);
-  padding-top: var(--space-3);
-}
-
-details.sub summary {
-  cursor: pointer;
-  font-size: 13px;
-  font-weight: 500;
-}
-
-details.sub > :not(summary) {
-  margin-top: 14px;
 }
 
 .facts {

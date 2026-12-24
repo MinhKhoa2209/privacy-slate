@@ -24,7 +24,7 @@ def uids(path, *keys):
 def build_corpus(target):
     import pyarrow.parquet as pq
     import spacy
-    from backend.data_v3 import group_id
+    from backend.v5.records import group_id
     excluded = (uids('artifacts/v5/holdout_manifest.json') | uids('artifacts/v3/holdout_manifest.json')
                 | uids('artifacts/v5/split_manifest.json', 'splits', 'validation')
                 | uids('artifacts/v3/split_manifest.json', 'splits', 'validation'))

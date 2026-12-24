@@ -16,8 +16,7 @@ cd frontend; npm test; npm run build; npm run test:e2e
 |---|---|
 | `backend/app/` | API, document reading and export, NLP engine, model loading |
 | `backend/app/nlp/` | `engine.py` (pipeline), `postprocess.py` (Catch more rules), `language.py` (non-English warning), `pseudonymizer.py` (masking) |
-| `backend/v3/`, `backend/scripts/v3/` | v3 training and the config builder that v5 reuses |
-| `backend/v5/`, `backend/scripts/v5/` | v5 data, vectors, experiments and promotion |
+| `backend/v5/`, `backend/scripts/v5/` | Training: data, vectors, config, experiments, scoring and promotion |
 | `configs/` | `rules.json` (served types and modes), label policies and selection rules |
 | `artifacts/ner/` | The model the app loads, with its training manifest |
 | `artifacts/v3/`, `artifacts/v5/` | Locked manifests and the result of every run |
